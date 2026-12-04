@@ -294,7 +294,23 @@ const videoSuggestions = {
   problem639Energy: { title: "Problema 6.39 — Balance de energías", url: "https://www.youtube.com/watch?v=Mjo6tz8PiUg" },
   problem673: { title: "Problema 6.73", url: "https://www.youtube.com/watch?v=cNno9cZVZP0" },
   problem681Balance: { title: "Problema 6.81 — Balance de energías", url: "https://www.youtube.com/watch?v=PCpgtnPy9Sk" },
-  problem681WorkEnergy: { title: "Problema 6.81 — Teorema trabajo-energía", url: "https://www.youtube.com/watch?v=1AEc_QIV2R0" }
+  problem681WorkEnergy: { title: "Problema 6.81 — Teorema trabajo-energía", url: "https://www.youtube.com/watch?v=1AEc_QIV2R0" },
+  momentumLinear: { title: "Momento lineal — Curso de Física, Tema 4", url: "https://www.youtube.com/watch?v=SMeiUbshy6I" },
+  momentumConservation: { title: "Conservación del momento lineal — Curso de Física, Tema 4", url: "https://www.youtube.com/watch?v=v6DnpQnTXMo" },
+  momentumExamples: { title: "Conservación del momento lineal: ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc" },
+  collisions: { title: "Colisiones — Curso de Física, Tema 4", url: "https://www.youtube.com/watch?v=x71ILZI0vOw" },
+  collisionExamples: { title: "Colisiones: ejemplos", url: "https://www.youtube.com/watch?v=95GzlW2_-Eg" },
+  collision2DExample1: { title: "Colisiones en 2D: ejemplo 1", url: "https://www.youtube.com/watch?v=RY67wrD5jTs" },
+  collision2DExample2: { title: "Colisiones en 2D: ejemplo 2", url: "https://www.youtube.com/watch?v=UZo19MTDlCY" },
+  impulse: { title: "Impulso — Curso de Física, Tema 4", url: "https://www.youtube.com/watch?v=ECH2gLh9040" },
+  centerOfMass: { title: "Centro de masas — Curso de Física, Tema 4", url: "https://www.youtube.com/watch?v=vINZwneWWYY" },
+  centerOfMassMotion: { title: "Movimiento del centro de masas — Curso de Física, Tema 4", url: "https://www.youtube.com/watch?v=16WWtgleJBI" },
+  ballisticPendulum: { title: "Problema: péndulo balístico", url: "https://www.youtube.com/watch?v=1BwuRBNi634" },
+  disintegration: { title: "Problema: desintegración", url: "https://www.youtube.com/watch?v=v3Qb37lmbOc" },
+  inclinedPlaneCollision: { title: "Problema: choque en un plano inclinado", url: "https://www.youtube.com/watch?v=eUshLvf1JbY" },
+  verticalElasticCollision: { title: "Problema: choque elástico vertical", url: "https://www.youtube.com/watch?v=WUi4O5z6lYI" },
+  pendulumsElasticCollision: { title: "Problema: colisión elástica de péndulos", url: "https://www.youtube.com/watch?v=_Jp_Bs_fN-4" },
+  projectileFragmentation: { title: "Problema: fragmentación de un proyectil", url: "https://www.youtube.com/watch?v=7sJe_MSP9qY" }
 };
 
 const exercises = {
@@ -1922,6 +1938,202 @@ const exercises = {
   answer: "a) 3.87 m/s.\nb) Se acerca hasta 0.10 m de la pared.",
   diagram: "pulled_spring_block"
 }
+],
+"Capitulo 8": [
+{
+  id: "8.14",
+  title: "Ejercicio 8.14 — Astronauta y herramienta",
+  problem: "Un astronauta de 68.5 kg, inicialmente en reposo respecto a una estación espacial, lanza una herramienta de 2.25 kg a 3.20 m/s respecto a la estación. ¿Con qué rapidez y en qué dirección comienza a moverse el astronauta?",
+  tips: "El momento total inicial es cero. Define positiva la dirección de lanzamiento: el momento del astronauta debe tener igual magnitud y signo opuesto al de la herramienta.",
+  videos: [],
+  steps: [
+    {title: "Conservación del momento", body: "Antes del lanzamiento, pᵢ = 0. Después, 0 = mₐvₐ + mₕvₕ."},
+    {title: "Despejar la velocidad del astronauta", body: "vₐ = −mₕvₕ/mₐ = −(2.25 kg)(3.20 m/s)/(68.5 kg).", formula: "vₐ = −0.105 m/s"},
+    {title: "Interpretar el signo", body: "El signo negativo indica que se mueve en sentido contrario a la herramienta.", formula: "Rapidez: 0.105 m/s"}
+  ],
+  answer: "0.105 m/s, en dirección opuesta a la herramienta.",
+  diagram: "momentum_astronaut"
+},
+{
+  id: "8.16",
+  title: "Ejercicio 8.16 — Balón y persona sobre hielo",
+  problem: "Una persona de 70.0 kg está de pie sobre hielo, con fricción despreciable. Un amigo lanza hacia ella un balón de fútbol americano de 0.400 kg a 10.0 m/s. a) Si atrapa el balón, ¿con qué rapidez se mueven juntos? b) Si el balón rebota y sale a 8.0 m/s en sentido opuesto, ¿qué rapidez adquiere la persona?",
+  tips: "Toma como positiva la dirección inicial del balón. Al atraparlo, ambos comparten velocidad final; al rebotar, la velocidad final del balón tiene signo negativo.",
+  videos: [],
+  steps: [
+    {title: "a) Atrapa el balón: momento inicial", body: "pᵢ = (0.400 kg)(10.0 m/s) + (70.0 kg)(0). Después del choque, ambos se mueven juntos."},
+    {title: "Velocidad conjunta", body: "v_f = m_bvᵢ/(m_p + m_b) = (4.00 kg·m/s)/(70.4 kg).", formula: "v_f = 0.0568 m/s, en la dirección del balón"},
+    {title: "b) El balón rebota", body: "Con v_bf = −8.0 m/s: m_bvᵢ = m_pv_pf + m_bv_bf. Entonces v_pf = m_b(vᵢ − v_bf)/m_p."},
+    {title: "Velocidad de la persona", body: "v_pf = (0.400 kg)[10.0 − (−8.0)] m/s/(70.0 kg).", formula: "v_pf = 0.103 m/s, en la dirección inicial del balón"}
+  ],
+  answer: "a) 0.0568 m/s con el balón atrapado.\nb) 0.103 m/s en la dirección inicial del balón cuando rebota.",
+  diagram: "momentum_ball"
+},
+{
+  id: "8.18",
+  title: "Ejercicio 8.18 — Choque de dos automóviles",
+  problem: "Un automóvil de 1750 kg viaja hacia la derecha a 1.50 m/s y choca con otro de 1450 kg que viaja hacia la izquierda a 1.10 m/s. Después del choque, el automóvil más pesado se mueve a 0.250 m/s en su dirección original. Desprecie la fricción durante el choque. a) Halle la velocidad del automóvil ligero. b) Calcule el cambio de energía cinética del sistema.",
+  tips: "Elige positiva la dirección inicial del automóvil pesado. Conserva el momento con signo y calcula ΔK = K_f − K_i; un resultado negativo significa energía cinética disipada.",
+  videos: [],
+  steps: [
+    {title: "a) Datos con signo", body: "m₁ = 1750 kg, v₁ᵢ = +1.50 m/s, v₁f = +0.250 m/s; m₂ = 1450 kg, v₂ᵢ = −1.10 m/s."},
+    {title: "Conservar el momento para hallar v₂f", body: "m₁v₁ᵢ + m₂v₂ᵢ = m₁v₁f + m₂v₂f. v₂f = [1750(1.50) + 1450(−1.10) − 1750(0.250)]/1450.", formula: "v₂f = +0.409 m/s (hacia la derecha)"},
+    {title: "Energía cinética inicial", body: "Kᵢ = ½(1750)(1.50²) + ½(1450)(1.10²) = 2846 J."},
+    {title: "Cambio en energía cinética", body: "K_f = ½(1750)(0.250²) + ½(1450)(0.4086²) ≈ 176 J. ΔK = K_f − Kᵢ.", formula: "ΔK ≈ −2.67 × 10³ J"}
+  ],
+  answer: "a) El automóvil ligero sale a 0.409 m/s hacia la derecha.\nb) ΔK = −2.67 × 10³ J; esa energía cinética se disipa.",
+  diagram: "momentum_cars"
+},
+{
+  id: "8.20",
+  title: "Ejercicio 8.20 — Bloques separados por un resorte",
+  problem: "Los bloques A (1.00 kg) y B (3.00 kg) comprimen un resorte ligero entre ellos. El sistema se suelta desde el reposo sobre una superficie horizontal sin fricción. Después de extenderse, el resorte cae y el bloque B se mueve a 1.20 m/s. a) ¿Qué rapidez tiene A? b) ¿Qué energía potencial almacenaba el resorte?",
+  figureRef: "8.35",
+  tips: "El momento inicial es cero, así que los bloques salen en sentidos opuestos. La energía potencial inicial del resorte se convierte en energía cinética de ambos bloques.",
+  videos: [],
+  steps: [
+    {title: "a) Conservación del momento", body: "0 = m_Av_A + m_Bv_B. Si B se mueve a la derecha, A debe moverse a la izquierda."},
+    {title: "Rapidez del bloque A", body: "v_A = −m_Bv_B/m_A = −(3.00 kg)(1.20 m/s)/(1.00 kg).", formula: "v_A = −3.60 m/s; rapidez 3.60 m/s"},
+    {title: "b) Energía del resorte", body: "U_el = K_A + K_B = ½m_Av_A² + ½m_Bv_B²."},
+    {title: "Evaluar", body: "U_el = ½(1.00)(3.60²) + ½(3.00)(1.20²).", formula: "U_el = 8.64 J"}
+  ],
+  answer: "a) A se mueve a 3.60 m/s en dirección opuesta a B.\nb) El resorte almacenaba 8.64 J.",
+  diagram: "momentum_spring_blocks"
+},
+{
+  id: "8.29",
+  title: "Ejercicio 8.29 — Un pez se come a otro",
+  problem: "Un pez de 15.0 kg nada a 1.10 m/s y engulle de repente a un pez de 4.50 kg que estaba en reposo. Desprecie el arrastre del agua. a) Halle la rapidez del pez grande justo después. b) ¿Cuánta energía mecánica se disipa?",
+  tips: "Al engullirlo, los peces quedan unidos: es un choque totalmente inelástico. Primero conserva el momento; luego compara las energías cinéticas antes y después.",
+  videos: [],
+  steps: [
+    {title: "a) Momento antes y después", body: "m₁v₁ + m₂v₂ = (m₁ + m₂)v_f, con v₂ = 0."},
+    {title: "Rapidez conjunta", body: "v_f = (15.0 kg)(1.10 m/s)/(15.0 kg + 4.50 kg).", formula: "v_f = 0.846 m/s"},
+    {title: "b) Energía cinética inicial", body: "Kᵢ = ½(15.0 kg)(1.10 m/s)² = 9.075 J."},
+    {title: "Energía disipada", body: "K_f = ½(19.5 kg)(0.84615 m/s)² = 6.981 J. E_disipada = Kᵢ − K_f.", formula: "E_disipada = 2.09 J"}
+  ],
+  answer: "a) 0.846 m/s.\nb) Se disipan 2.09 J de energía mecánica.",
+  diagram: "momentum_fish"
+},
+{
+  id: "8.31",
+  title: "Ejercicio 8.31 — Misión Deep Impact",
+  problem: "En julio de 2005, una sonda de 372 kg chocó directamente contra el cometa Tempel 1. La rapidez de la sonda respecto al cometa antes del impacto era 37 000 km/h. La masa del cometa se estimó entre (0.10–2.5) × 10¹⁴ kg; use el menor valor. a) ¿Qué cambio de velocidad produjo el choque en el cometa? ¿Es perceptible? b) Si el cometa chocara con la Tierra y se fusionara con ella, ¿cuánto cambiaría la velocidad terrestre? ¿Sería apreciable? Use M_Tierra = 5.97 × 10²⁴ kg y la rapidez relativa de impacto del cometa de 40 000 km/h.",
+  tips: "La sonda y el cometa se mueven en el mismo marco de referencia; para el inciso a) usa la rapidez relativa de la sonda respecto al cometa. La masa del proyectil es diminuta frente a la del objetivo.",
+  videos: [],
+  steps: [
+    {title: "a) Cambio en la velocidad del cometa", body: "Para un choque inelástico, Δv_cometa = [m_s/(m_s + m_c)](v_s − v_c). La rapidez relativa tiene magnitud 37 000 km/h y el cambio reduce la rapidez del cometa."},
+    {title: "Sustitución para Tempel 1", body: "m_c = 0.10 × 10¹⁴ kg = 1.0 × 10¹³ kg. Δv ≈ (372 kg/1.0 × 10¹³ kg)(−37 000 km/h).", formula: "Δv_cometa = −1.4 × 10⁻⁶ km/h = −3.8 × 10⁻⁷ m/s"},
+    {title: "b) Choque del cometa con la Tierra", body: "Δv_T = [m_c/(m_c + M_T)](−40 000 km/h). Como M_T ≫ m_c, Δv_T ≈ (1.0 × 10¹³/5.97 × 10²⁴)(−40 000 km/h).", formula: "Δv_T = −6.7 × 10⁻⁸ km/h = −1.9 × 10⁻⁸ m/s"},
+    {title: "Interpretar los cambios", body: "Ambos cambios son despreciables frente a las velocidades originales; ninguno sería perceptible."}
+  ],
+  answer: "a) El cometa reduce su rapidez en 1.4 × 10⁻⁶ km/h (3.8 × 10⁻⁷ m/s), imperceptible.\nb) La Tierra cambia su velocidad en 6.7 × 10⁻⁸ km/h (1.9 × 10⁻⁸ m/s), también imperceptible.",
+  diagram: "momentum_impact"
+},
+{
+  id: "8.33",
+  title: "Ejercicio 8.33 — Tacleada en dos dimensiones",
+  problem: "En un campo lodoso, un apoyador de 110 kg se desliza hacia el norte a 8.8 m/s y taclea a un corredor de 85 kg que se mueve hacia el este a 7.2 m/s. Si quedan unidos, ¿con qué velocidad (magnitud y dirección) se mueven inmediatamente después del choque?",
+  tips: "El momento se conserva por separado en los ejes este-oeste y norte-sur. Suma las componentes resultantes vectorialmente para obtener magnitud y rumbo.",
+  videos: [],
+  steps: [
+    {title: "Momento inicial en cada eje", body: "Este: pₓ = (85 kg)(7.2 m/s) = 612 kg·m/s. Norte: pᵧ = (110 kg)(8.8 m/s) = 968 kg·m/s. La masa conjunta es 195 kg."},
+    {title: "Componentes de la velocidad final", body: "vₓ = 612/195 = 3.138 m/s hacia el este; vᵧ = 968/195 = 4.964 m/s hacia el norte."},
+    {title: "Magnitud", body: "v = √(vₓ² + vᵧ²) = √(3.138² + 4.964²).", formula: "v = 5.87 m/s"},
+    {title: "Dirección", body: "θ = tan⁻¹(vᵧ/vₓ) = tan⁻¹(4.964/3.138).", formula: "θ = 58° al norte del este"}
+  ],
+  answer: "5.87 m/s, a 58° al norte del este.",
+  diagram: "momentum_tackle"
+},
+{
+  id: "8.35",
+  title: "Ejercicio 8.35 — Cambios de momento en un choque",
+  problem: "Un automóvil compacto de 1200 kg y un automóvil grande de 3000 kg chocan de frente. a) ¿Cuál experimenta el mayor cambio de magnitud en su momento lineal? ¿Cuál experimenta mayor cambio de velocidad? b) Si el auto grande cambia su velocidad en Δv, exprese el cambio de velocidad del compacto en términos de Δv. c) ¿En cuál auto se esperan lesiones más graves y por qué?",
+  tips: "Durante el choque, los impulsos que se ejercen mutuamente son iguales y opuestos. Relaciona el cambio de velocidad con Δp = mΔv.",
+  videos: [],
+  steps: [
+    {title: "a) Comparar cambios de momento", body: "Por la tercera ley de Newton, los impulsos tienen igual magnitud y sentidos opuestos. Por tanto, |Δp_compacto| = |Δp_grande|."},
+    {title: "Comparar cambios de velocidad", body: "Como |Δv| = |Δp|/m, el auto de menor masa experimenta el mayor cambio de velocidad."},
+    {title: "b) Relación entre cambios", body: "m_c|Δv_c| = m_g|Δv_g|. Así, |Δv_c| = (3000 kg/1200 kg)|Δv|.", formula: "|Δv_c| = 2.50|Δv|"},
+    {title: "c) Consecuencia para los ocupantes", body: "En el modelo del problema, el compacto sufre una desaceleración mayor (2.50 veces para el mismo intervalo de choque), por lo que se esperan lesiones más graves en sus ocupantes."}
+  ],
+  answer: "a) Ambos tienen igual magnitud de cambio de momento; el compacto tiene mayor cambio de velocidad.\nb) |Δv_compacto| = 2.50|Δv_grande|.\nc) Se esperan lesiones más graves en el automóvil compacto por su mayor cambio de velocidad.",
+  diagram: "momentum_car_impulse"
+},
+{
+  id: "8.37",
+  title: "Ejercicio 8.37 — Choque en una intersección",
+  problem: "Un automóvil subcompacto de 950 kg viaja al este y choca con una camioneta de 1900 kg que viaja al norte. Quedan pegados y se deslizan a 16.0 m/s, a 24.0° al este del norte. Desprecie la fricción durante el choque. Calcule la rapidez de cada vehículo antes de la colisión (figura 8.37).",
+  figureRef: "8.37",
+  tips: "Descompón la velocidad final: la componente este es 16.0 sin 24.0° y la componente norte es 16.0 cos 24.0°. Conserva momento en cada eje.",
+  videos: [],
+  steps: [
+    {title: "Masa conjunta y componentes finales", body: "M = 950 + 1900 = 2850 kg. Vₓ = 16.0 sin 24.0° = 6.51 m/s; Vᵧ = 16.0 cos 24.0° = 14.62 m/s."},
+    {title: "Rapidez inicial del subcompacto", body: "En x: m_c v_c = M Vₓ. v_c = (2850 kg)(6.51 m/s)/(950 kg).", formula: "v_c = 19.5 m/s hacia el este"},
+    {title: "Rapidez inicial de la camioneta", body: "En y: m_p v_p = M Vᵧ. v_p = (2850 kg)(14.62 m/s)/(1900 kg).", formula: "v_p = 21.9 m/s hacia el norte"}
+  ],
+  answer: "Subcompacto: 19.5 m/s al este.\nCamioneta: 21.9 m/s al norte.",
+  diagram: "momentum_intersection"
+},
+{
+  id: "8.41",
+  title: "Ejercicio 8.41 — Bloques con protectores de resorte",
+  problem: "Los bloques A (2.00 kg) y B (10.00 kg) se mueven sobre una superficie horizontal sin fricción. B parte del reposo y A se mueve hacia él a 2.00 m/s. Sus protectores de resorte ideal chocan de frente. a) Halle la energía máxima almacenada en los resortes y la velocidad de cada bloque en ese instante. b) Halle las velocidades después de separarse.",
+  tips: "En la compresión máxima ambos bloques tienen la misma velocidad: la velocidad del centro de masa. Para la separación, el choque es elástico: se conservan momento y energía cinética.",
+  videos: [],
+  steps: [
+    {title: "a) Velocidad común en compresión máxima", body: "v_cm = (m_Av_Aᵢ + m_Bv_Bᵢ)/(m_A + m_B) = (2.00·2.00)/12.00.", formula: "v_cm = 0.333 m/s hacia delante"},
+    {title: "Energía almacenada", body: "Kᵢ = ½(2.00)(2.00²) = 4.00 J. K_cm = ½(12.00)(0.333²) = 0.667 J. U_max = Kᵢ − K_cm.", formula: "U_max = 3.33 J"},
+    {title: "b) Velocidad final de A", body: "Para un choque elástico con B inicialmente en reposo: v_Af = [(m_A − m_B)/(m_A + m_B)]v_Aᵢ.", formula: "v_Af = −1.33 m/s"},
+    {title: "Velocidad final de B", body: "v_Bf = [2m_A/(m_A + m_B)]v_Aᵢ.", formula: "v_Bf = +0.667 m/s"}
+  ],
+  answer: "a) U_max = 3.33 J; en ese instante ambos se mueven a 0.333 m/s en la dirección inicial de A.\nb) v_A = −1.33 m/s y v_B = +0.667 m/s.",
+  diagram: "momentum_spring_collision"
+},
+{
+  id: "8.42",
+  title: "Ejercicio 8.42 — Choque elástico de deslizadores",
+  problem: "Un deslizador de 0.150 kg se mueve a la derecha a 0.80 m/s sobre un riel de aire sin fricción y choca de frente con otro de 0.300 kg que se mueve a la izquierda a 2.20 m/s. Si el choque es elástico, calcule la velocidad final (magnitud y dirección) de cada deslizador.",
+  tips: "Asigna signo positivo a la derecha. En un choque elástico unidimensional, se conserva el momento y la rapidez relativa de separación iguala la de aproximación.",
+  videos: [],
+  steps: [
+    {title: "Convención y momento inicial", body: "v_Aᵢ = +0.80 m/s; v_Bᵢ = −2.20 m/s. pᵢ = (0.150)(0.80) + (0.300)(−2.20) = −0.540 kg·m/s."},
+    {title: "Relación de velocidades relativas", body: "v_Bf − v_Af = −(v_Bᵢ − v_Aᵢ) = 3.00 m/s."},
+    {title: "Resolver con conservación del momento", body: "v_Af + 2v_Bf = −3.60 m/s. Junto con v_Bf − v_Af = 3.00 m/s, resulta:", formula: "v_Af = −3.20 m/s; v_Bf = −0.20 m/s"}
+  ],
+  answer: "Deslizador de 0.150 kg: 3.20 m/s hacia la izquierda.\nDeslizador de 0.300 kg: 0.20 m/s hacia la izquierda.",
+  diagram: "momentum_gliders"
+},
+{
+  id: "8.43",
+  title: "Ejercicio 8.43 — Choque elástico de dos canicas",
+  problem: "Una canica de 10.0 g se desliza a la izquierda a 0.400 m/s y choca elásticamente de frente con una canica de 30.0 g que se mueve a la derecha a 0.200 m/s (figura 8.38). a) Halle la velocidad final de cada una. b) Calcule y compare el cambio de momento lineal de cada canica. c) Calcule y compare el cambio de energía cinética de cada una.",
+  figureRef: "8.38",
+  tips: "Convierte gramos a kilogramos y conserva el signo de las velocidades. En un choque elástico, el momento y la energía cinética totales se conservan, aunque se intercambian entre las canicas.",
+  videos: [],
+  steps: [
+    {title: "a) Datos y relación elástica", body: "Canica A: m_A = 0.0300 kg, v_Aᵢ = +0.200 m/s. Canica B: m_B = 0.0100 kg, v_Bᵢ = −0.400 m/s. v_Bf − v_Af = 0.600 m/s."},
+    {title: "Conservar el momento", body: "0.0300v_Af + 0.0100v_Bf = 0.00200 kg·m/s. Al resolver junto con la relación de velocidades:", formula: "v_Af = −0.100 m/s; v_Bf = +0.500 m/s"},
+    {title: "b) Cambios de momento", body: "Δp_A = 0.0300(−0.100 − 0.200) = −0.00900 kg·m/s. Δp_B = 0.0100(0.500 − (−0.400)) = +0.00900 kg·m/s."},
+    {title: "c) Cambios de energía cinética", body: "ΔK_A = ½(0.0300)[(−0.100)² − 0.200²] = −4.5 × 10⁻⁴ J. ΔK_B = ½(0.0100)[0.500² − (−0.400)²] = +4.5 × 10⁻⁴ J."}
+  ],
+  answer: "a) Canica de 30.0 g: 0.100 m/s a la izquierda; canica de 10.0 g: 0.500 m/s a la derecha.\nb) Δp_30g = −0.00900 kg·m/s; Δp_10g = +0.00900 kg·m/s.\nc) ΔK_30g = −4.5 × 10⁻⁴ J; ΔK_10g = +4.5 × 10⁻⁴ J.",
+  diagram: "momentum_marbles"
+},
+{
+  id: "8.45",
+  title: "Ejercicio 8.45 — Moderadores y neutrones",
+  problem: "En los reactores nucleares canadienses se usan moderadores de agua pesada, donde ocurren choques elásticos entre neutrones y deuterones de masa 2.0 u. a) ¿Qué rapidez tiene un neutrón, como fracción de su rapidez original, después de un choque frontal con un deuterón inicialmente en reposo? b) ¿Qué energía cinética conserva como fracción de su energía original? c) ¿Cuántos choques sucesivos como éste reducen su rapidez a 1/59 000 del valor inicial?",
+  tips: "Para un choque elástico frontal contra un blanco en reposo, v_f/v_i = (m_n − m_d)/(m_n + m_d). El signo negativo indica rebote; la rapidez usa su valor absoluto.",
+  videos: [],
+  steps: [
+    {title: "a) Rapidez del neutrón tras el choque", body: "Con m_n = 1.0 u y m_d = 2.0 u: v_nf/v_ni = (m_n − m_d)/(m_n + m_d) = (1.0 − 2.0)/(1.0 + 2.0).", formula: "v_nf/v_ni = −1/3; rapidez = 1/3 de la inicial"},
+    {title: "b) Fracción de energía cinética", body: "K es proporcional a v² para el mismo neutrón. K_f/K_i = (v_nf/v_ni)².", formula: "K_f/K_i = 1/9"},
+    {title: "c) Número de choques", body: "Tras n choques, (1/3)ⁿ = 1/59 000. Por tanto n = log(59 000)/log(3).", formula: "n ≈ 10 choques"}
+  ],
+  answer: "a) Rapidez final = 1/3 de la inicial (rebota).\nb) Energía cinética final = 1/9 de la inicial.\nc) Se requieren 10 choques.",
+  diagram: "momentum_neutron"
+}
 ]
 };
 
@@ -1965,7 +2177,20 @@ const videoSuggestionsByExercise = {
   "7.68": [videoSuggestions.exampleVariableForce, videoSuggestions.exampleCurvedPath],
   "7.70": [videoSuggestions.exampleSpring, videoSuggestions.mechanical],
   "7.74": [videoSuggestions.exampleSpring, videoSuggestions.workNoFriction],
-  "7.75": [videoSuggestions.exampleSpring, videoSuggestions.mechanical]
+  "7.75": [videoSuggestions.exampleSpring, videoSuggestions.mechanical],
+  "8.14": [videoSuggestions.momentumLinear, videoSuggestions.momentumConservation, videoSuggestions.projectileFragmentation],
+  "8.16": [videoSuggestions.momentumExamples, videoSuggestions.collisions],
+  "8.18": [videoSuggestions.collisions, videoSuggestions.collisionExamples],
+  "8.20": [videoSuggestions.momentumConservation, videoSuggestions.momentumExamples],
+  "8.29": [videoSuggestions.collisions, videoSuggestions.collisionExamples],
+  "8.31": [videoSuggestions.momentumLinear, videoSuggestions.momentumConservation],
+  "8.33": [videoSuggestions.collision2DExample1, videoSuggestions.collision2DExample2],
+  "8.35": [videoSuggestions.impulse, videoSuggestions.momentumLinear],
+  "8.37": [videoSuggestions.collision2DExample1, videoSuggestions.collision2DExample2],
+  "8.41": [videoSuggestions.collisions, videoSuggestions.centerOfMass],
+  "8.42": [videoSuggestions.collisions, videoSuggestions.collisionExamples],
+  "8.43": [videoSuggestions.collisions, videoSuggestions.collisionExamples],
+  "8.45": [videoSuggestions.collisions, videoSuggestions.collisionExamples]
 };
 
 Object.values(exercises).flat().forEach(exercise => {
@@ -2378,6 +2603,76 @@ const formulaRef = [
           { label: "Altura inicial mínima", eq: "mgh = mg(2R) + ½m(gR) → h = 5R/2" }
         ],
         when: "En el límite de perder contacto en la parte superior, la normal es cero y la gravedad aporta toda la aceleración centrípeta."
+      }
+    ]
+  },
+  {
+    topic: "Impulso y momento lineal (Capítulo 8)",
+    formulas: [
+      {
+        name: "Momento lineal",
+        main: "p = m v",
+        despejes: [
+          { label: "Velocidad", eq: "v = p / m" },
+          { label: "Masa", eq: "m = p / v" }
+        ],
+        when: "p y v son vectores. La dirección del momento es la misma que la velocidad."
+      },
+      {
+        name: "Conservación del momento lineal",
+        main: "Σp<sub>i</sub> = Σp<sub>f</sub>",
+        despejes: [
+          { label: "Dos cuerpos en 1D", eq: "m₁v₁ᵢ + m₂v₂ᵢ = m₁v₁f + m₂v₂f" },
+          { label: "Condición", eq: "ΣF_ext = 0 (o impulso externo neto despreciable)" }
+        ],
+        when: "Se aplica al sistema completo. En una dimensión, asigna signos según el sentido de cada velocidad."
+      },
+      {
+        name: "Choque totalmente inelástico",
+        main: "v<sub>f</sub> = (m₁v₁ᵢ + m₂v₂ᵢ) / (m₁ + m₂)",
+        despejes: [
+          { label: "Cuerpos inicialmente en reposo", eq: "v_f = m₁v₁ᵢ / (m₁ + m₂)" },
+          { label: "Energía disipada", eq: "E_disipada = K_i − K_f" }
+        ],
+        when: "Los cuerpos quedan unidos y comparten la velocidad final. Se conserva el momento, pero no necesariamente la energía cinética."
+      },
+      {
+        name: "Conservación del momento en dos dimensiones",
+        main: "Σp<sub>xi</sub> = Σp<sub>xf</sub> &nbsp;&nbsp; Σp<sub>yi</sub> = Σp<sub>yf</sub>",
+        despejes: [
+          { label: "Componentes de la velocidad", eq: "v_x = p_x / M; &nbsp; v_y = p_y / M" },
+          { label: "Magnitud", eq: "v = √(v_x² + v_y²)" },
+          { label: "Dirección", eq: "θ = arctan(v_y / v_x), ajustando el cuadrante" }
+        ],
+        when: "Conserva el momento por separado en cada eje; usa signos coherentes con los ejes elegidos."
+      },
+      {
+        name: "Impulso y cambio de momento",
+        main: "J = Δp = F<sub>prom</sub> Δt",
+        despejes: [
+          { label: "Cambio de momento", eq: "Δp = p_f − p_i = m(v_f − v_i)" },
+          { label: "Interacción entre dos cuerpos", eq: "Δp₁ = −Δp₂" }
+        ],
+        when: "El impulso neto cambia el momento. En un choque, las fuerzas internas producen cambios de momento iguales en magnitud y opuestos en dirección."
+      },
+      {
+        name: "Choque elástico unidimensional",
+        main: "K<sub>i</sub> = K<sub>f</sub> &nbsp;&nbsp; v₂f − v₁f = −(v₂ᵢ − v₁ᵢ)",
+        despejes: [
+          { label: "Velocidad final del cuerpo 1", eq: "v₁f = [(m₁ − m₂)v₁ᵢ + 2m₂v₂ᵢ] / (m₁ + m₂)" },
+          { label: "Velocidad final del cuerpo 2", eq: "v₂f = [2m₁v₁ᵢ + (m₂ − m₁)v₂ᵢ] / (m₁ + m₂)" },
+          { label: "Blanco 2 inicialmente en reposo", eq: "v₁f/v₁ᵢ = (m₁ − m₂)/(m₁ + m₂); &nbsp; v₂f/v₁ᵢ = 2m₁/(m₁ + m₂)" }
+        ],
+        when: "En un choque elástico se conservan el momento y la energía cinética. Las velocidades son algebraicas, por lo que su signo indica dirección."
+      },
+      {
+        name: "Choques sucesivos con la misma razón de rapidez",
+        main: "|v<sub>n</sub>| / |v<sub>0</sub>| = |r|<sup>n</sup>",
+        despejes: [
+          { label: "Número de choques", eq: "n = ln(|v_n|/|v_0|) / ln(|r|)" },
+          { label: "Choque elástico con blanco en reposo", eq: "r = (m₁ − m₂)/(m₁ + m₂)" }
+        ],
+        when: "Usa la magnitud de r cuando el cuerpo rebota; el signo negativo indica inversión de dirección, no rapidez negativa."
       }
     ]
   }
@@ -3703,6 +3998,125 @@ function defaultDiagram(type) { return `<svg viewBox="0 0 200 100" xmlns="http:/
   <text x="50%" y="50%" text-anchor="middle" fill="#94a3b8" font-size="12">Diagrama del ejercicio</text>
 </svg>`; }
 
+function escapeSvgText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+  })[char]);
+}
+
+function svgMomentumPair(config) {
+  const drawObject = (item, y, xOffset) => {
+    const color = item.color || "#38bdf8";
+    const direction = item.direction || 0;
+    const arrowStart = xOffset + 92;
+    const arrowEnd = arrowStart + direction * 38;
+    const arrow = direction === 0 ? "" : `<line x1="${arrowStart}" y1="${y + 22}" x2="${arrowEnd}" y2="${y + 22}" stroke="${color}" stroke-width="3"/><polygon points="${arrowEnd},${y + 22} ${arrowEnd - direction * 8},${y + 17} ${arrowEnd - direction * 8},${y + 27}" fill="${color}"/>`;
+    return `<text x="${xOffset + 12}" y="${y + 4}" fill="#e2e8f0" font-size="12">${escapeSvgText(item.label)}</text><rect x="${xOffset + 74}" y="${y + 10}" width="36" height="24" rx="5" fill="${color}" opacity="0.8"/><text x="${xOffset + 92}" y="${y + 27}" fill="#0f172a" font-size="11" text-anchor="middle">${escapeSvgText(item.symbol || "")}</text>${arrow}<text x="${xOffset + 119}" y="${y + 25}" fill="#cbd5e1" font-size="11">${escapeSvgText(item.value)}</text>`;
+  };
+  const panel = (title, items, xOffset) => `<rect x="${xOffset}" y="42" width="226" height="144" rx="10" fill="#1e293b" stroke="#475569"/><text x="${xOffset + 113}" y="64" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">${escapeSvgText(title)}</text>${items.map((item, index) => drawObject(item, 82 + index * 48, xOffset + 4)).join("")}`;
+  return `<svg viewBox="0 0 480 220" role="img" aria-label="${escapeSvgText(config.title)}"><text x="240" y="24" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">${escapeSvgText(config.title)}</text>${panel(config.beforeTitle || "ANTES", config.before, 8)}${panel(config.afterTitle || "DESPUÉS", config.after, 246)}<text x="240" y="207" fill="#94a3b8" font-size="11" text-anchor="middle">${escapeSvgText(config.note || "Esquema de conservación del momento lineal")}</text></svg>`;
+}
+
+function svgMomentumVector(config) {
+  const arrow = (x1, y1, x2, y2, color, label) => {
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    const size = 8;
+    const p1 = `${x2},${y2}`;
+    const p2 = `${x2 - size * Math.cos(angle - Math.PI / 6)},${y2 - size * Math.sin(angle - Math.PI / 6)}`;
+    const p3 = `${x2 - size * Math.cos(angle + Math.PI / 6)},${y2 - size * Math.sin(angle + Math.PI / 6)}`;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="3"/><polygon points="${p1} ${p2} ${p3}" fill="${color}"/><text x="${x2 + 5}" y="${y2 - 5}" fill="${color}" font-size="11">${escapeSvgText(label)}</text>`;
+  };
+  return `<svg viewBox="0 0 480 220" role="img" aria-label="${escapeSvgText(config.title)}"><text x="240" y="24" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">${escapeSvgText(config.title)}</text><rect x="14" y="42" width="218" height="144" rx="10" fill="#1e293b" stroke="#475569"/><rect x="248" y="42" width="218" height="144" rx="10" fill="#1e293b" stroke="#475569"/><text x="123" y="64" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">ANTES</text><text x="357" y="64" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">DESPUÉS</text><line x1="42" y1="148" x2="204" y2="148" stroke="#64748b"/><line x1="112" y1="174" x2="112" y2="80" stroke="#64748b"/><text x="197" y="164" fill="#94a3b8" font-size="10">este</text><text x="117" y="84" fill="#94a3b8" font-size="10">norte</text>${arrow(112, 148, 112 + config.a.x, 148 - config.a.y, "#38bdf8", config.a.label)}${arrow(112, 148, 112 + config.b.x, 148 - config.b.y, "#f87171", config.b.label)}<text x="112" y="180" fill="#cbd5e1" font-size="10" text-anchor="middle">${escapeSvgText(config.beforeCaption)}</text><line x1="276" y1="148" x2="438" y2="148" stroke="#64748b"/><line x1="346" y1="174" x2="346" y2="80" stroke="#64748b"/><text x="431" y="164" fill="#94a3b8" font-size="10">este</text><text x="351" y="84" fill="#94a3b8" font-size="10">norte</text>${arrow(346, 148, 346 + config.result.x, 148 - config.result.y, "#a78bfa", config.result.label)}<text x="346" y="180" fill="#cbd5e1" font-size="10" text-anchor="middle">${escapeSvgText(config.afterCaption)}</text></svg>`;
+}
+
+const momentumPairDiagrams = {
+  astronaut: {
+    title: "Lanzamiento en el espacio",
+    before: [{label: "Astronauta", symbol: "A", value: "0 m/s", color: "#38bdf8"}, {label: "Herramienta", symbol: "H", value: "0 m/s", color: "#fbbf24"}],
+    after: [{label: "Astronauta", symbol: "A", value: "0.105 m/s ←", direction: -1, color: "#38bdf8"}, {label: "Herramienta", symbol: "H", value: "3.20 m/s →", direction: 1, color: "#fbbf24"}],
+    note: "Los momentos finales son iguales y opuestos."
+  },
+  ball: {
+    title: "Balón sobre hielo",
+    before: [{label: "Persona", symbol: "P", value: "0 m/s", color: "#38bdf8"}, {label: "Balón", symbol: "B", value: "10.0 m/s →", direction: 1, color: "#fbbf24"}],
+    after: [{label: "Persona + balón", symbol: "P+B", value: "0.0568 m/s →", direction: 1, color: "#a78bfa"}, {label: "Rebote: persona", symbol: "P", value: "0.103 m/s →", direction: 1, color: "#38bdf8"}],
+    note: "En el rebote, el balón sale a 8.0 m/s hacia atrás."
+  },
+  cars: {
+    title: "Choque de automóviles",
+    before: [{label: "Auto pesado", symbol: "A", value: "1.50 m/s →", direction: 1, color: "#38bdf8"}, {label: "Auto ligero", symbol: "B", value: "1.10 m/s ←", direction: -1, color: "#f87171"}],
+    after: [{label: "Auto pesado", symbol: "A", value: "0.250 m/s →", direction: 1, color: "#38bdf8"}, {label: "Auto ligero", symbol: "B", value: "0.409 m/s →", direction: 1, color: "#f87171"}],
+    note: "Use signos para representar los sentidos."
+  },
+  springBlocks: {
+    title: "Bloques y resorte",
+    before: [{label: "Bloque A", symbol: "A", value: "reposo", color: "#38bdf8"}, {label: "Bloque B", symbol: "B", value: "reposo", color: "#f87171"}],
+    after: [{label: "Bloque A", symbol: "A", value: "3.60 m/s ←", direction: -1, color: "#38bdf8"}, {label: "Bloque B", symbol: "B", value: "1.20 m/s →", direction: 1, color: "#f87171"}],
+    note: "El resorte expulsa los bloques en sentidos opuestos."
+  },
+  fish: {
+    title: "Choque totalmente inelástico",
+    before: [{label: "Pez grande", symbol: "A", value: "1.10 m/s →", direction: 1, color: "#38bdf8"}, {label: "Pez pequeño", symbol: "B", value: "reposo", color: "#fbbf24"}],
+    after: [{label: "Peces unidos", symbol: "A+B", value: "0.846 m/s →", direction: 1, color: "#a78bfa"}, {label: "Sistema", symbol: "M", value: "19.5 kg", color: "#fbbf24"}],
+    note: "El pez grande engulle al pequeño."
+  },
+  impact: {
+    title: "Sonda y cometa Tempel 1",
+    before: [{label: "Cometa", symbol: "C", value: "referencia", color: "#38bdf8"}, {label: "Sonda", symbol: "S", value: "37 000 km/h →", direction: 1, color: "#fbbf24"}],
+    after: [{label: "Cometa", symbol: "C", value: "Δv = −1.4×10⁻⁶ km/h", direction: -1, color: "#38bdf8"}, {label: "Sonda", symbol: "S", value: "impacto", color: "#fbbf24"}],
+    note: "La variación es imperceptible."
+  },
+  carImpulse: {
+    title: "Impulsos iguales y opuestos",
+    before: [{label: "Auto compacto", symbol: "C", value: "choque frontal", direction: 1, color: "#38bdf8"}, {label: "Auto grande", symbol: "G", value: "choque frontal", direction: -1, color: "#f87171"}],
+    after: [{label: "Δp compacto", symbol: "C", value: "misma magnitud", direction: -1, color: "#38bdf8"}, {label: "Δp grande", symbol: "G", value: "sentido opuesto", direction: 1, color: "#f87171"}],
+    note: "El compacto experimenta mayor cambio de velocidad."
+  },
+  springCollision: {
+    title: "Compresión de protectores elásticos",
+    before: [{label: "Bloque A", symbol: "A", value: "2.00 m/s →", direction: 1, color: "#38bdf8"}, {label: "Bloque B", symbol: "B", value: "reposo", color: "#f87171"}],
+    after: [{label: "A y B juntos", symbol: "A+B", value: "0.333 m/s →", direction: 1, color: "#a78bfa"}, {label: "Resortes", symbol: "U", value: "3.33 J", color: "#fbbf24"}],
+    note: "En compresión máxima ambos comparten v_cm."
+  },
+  gliders: {
+    title: "Choque elástico de deslizadores",
+    before: [{label: "0.150 kg", symbol: "A", value: "0.80 m/s →", direction: 1, color: "#38bdf8"}, {label: "0.300 kg", symbol: "B", value: "2.20 m/s ←", direction: -1, color: "#f87171"}],
+    after: [{label: "0.150 kg", symbol: "A", value: "3.20 m/s ←", direction: -1, color: "#38bdf8"}, {label: "0.300 kg", symbol: "B", value: "0.20 m/s ←", direction: -1, color: "#f87171"}],
+    note: "La rapidez relativa de separación iguala la de aproximación."
+  },
+  marbles: {
+    title: "Choque elástico de canicas",
+    before: [{label: "30.0 g", symbol: "A", value: "0.200 m/s →", direction: 1, color: "#38bdf8"}, {label: "10.0 g", symbol: "B", value: "0.400 m/s ←", direction: -1, color: "#f87171"}],
+    after: [{label: "30.0 g", symbol: "A", value: "0.100 m/s ←", direction: -1, color: "#38bdf8"}, {label: "10.0 g", symbol: "B", value: "0.500 m/s →", direction: 1, color: "#f87171"}],
+    note: "Δp y ΔK de las canicas tienen signos opuestos."
+  },
+  neutron: {
+    title: "Neutrón y deuterón",
+    before: [{label: "Neutrón", symbol: "n", value: "vᵢ →", direction: 1, color: "#38bdf8"}, {label: "Deuterón", symbol: "d", value: "reposo", color: "#f87171"}],
+    after: [{label: "Neutrón", symbol: "n", value: "vᵢ/3 ←", direction: -1, color: "#38bdf8"}, {label: "Deuterón", symbol: "d", value: "se aleja →", direction: 1, color: "#f87171"}],
+    note: "El neutrón rebota y conserva 1/9 de su energía cinética."
+  }
+};
+
+const momentumVectorDiagrams = {
+  tackle: {
+    title: "Tacleada: momento en dos dimensiones",
+    a: {x: 0, y: 58, label: "apoyador: norte"},
+    b: {x: 58, y: 0, label: "corredor: este"},
+    result: {x: 48, y: 76, label: "5.87 m/s"},
+    beforeCaption: "Se mueven en ejes perpendiculares",
+    afterCaption: "Se desplazan unidos a 58° N del E"
+  },
+  intersection: {
+    title: "Choque en una intersección",
+    a: {x: 0, y: 64, label: "camioneta: norte"},
+    b: {x: 58, y: 0, label: "auto: este"},
+    result: {x: 28, y: 64, label: "24° E del N"},
+    beforeCaption: "Vehículos llegan desde norte y este",
+    afterCaption: "Vehículos unidos: 16.0 m/s"
+  }
+};
+
 const diagramMap = {
   vectors: svgVectors, vectors4: svgVectors4, rocket: svgRocket, runner: svgRunner,
   xt_graph: svgXTGraph, vt_graph: svgVTGraph, three_phase: svgThreePhase,
@@ -3737,7 +4151,20 @@ const diagramMap = {
   skier_sphere: svgSkierSphere, package_quarter_circle: svgPackageQuarterCircle,
   runaway_truck_ramp: svgRunawayTruckRamp, semicircle_spring: svgSemicircleSpring,
   opposing_springs: svgOpposingSprings, incline_spring_package: svgInclineSpringPackage,
-  pulled_spring_block: svgPulledSpringBlock
+  pulled_spring_block: svgPulledSpringBlock,
+  momentum_astronaut: () => svgMomentumPair(momentumPairDiagrams.astronaut),
+  momentum_ball: () => svgMomentumPair(momentumPairDiagrams.ball),
+  momentum_cars: () => svgMomentumPair(momentumPairDiagrams.cars),
+  momentum_spring_blocks: () => svgMomentumPair(momentumPairDiagrams.springBlocks),
+  momentum_fish: () => svgMomentumPair(momentumPairDiagrams.fish),
+  momentum_impact: () => svgMomentumPair(momentumPairDiagrams.impact),
+  momentum_car_impulse: () => svgMomentumPair(momentumPairDiagrams.carImpulse),
+  momentum_spring_collision: () => svgMomentumPair(momentumPairDiagrams.springCollision),
+  momentum_gliders: () => svgMomentumPair(momentumPairDiagrams.gliders),
+  momentum_marbles: () => svgMomentumPair(momentumPairDiagrams.marbles),
+  momentum_neutron: () => svgMomentumPair(momentumPairDiagrams.neutron),
+  momentum_tackle: () => svgMomentumVector(momentumVectorDiagrams.tackle),
+  momentum_intersection: () => svgMomentumVector(momentumVectorDiagrams.intersection)
 };
 
 // ====== FLASHCARD DATA ======
@@ -3809,6 +4236,19 @@ const flashcardData = [
       { name: "Conservación mecánica", formula: "K<sub>i</sub> + U<sub>i</sub> = K<sub>f</sub> + U<sub>f</sub>", despejes: "Solo si Wnc = 0", hint: "La energía cambia de forma, pero la suma permanece constante" },
       { name: "Fuerza de resorte", formula: "F<sub>x</sub> = −kx", despejes: "|F| = k|x| &nbsp;|&nbsp; Paralelo: keff = k1 + k2", hint: "El signo menos indica que el resorte tira hacia el equilibrio" },
       { name: "Contacto en la cima de un rizo", formula: "v<sub>mín</sub>² = gR", despejes: "vmin = √(gR) &nbsp;|&nbsp; hmin = 5R/2", hint: "En el límite de contacto, la normal en la cima vale cero" }
+    ]
+  },
+  {
+    group: "Momento lineal (Cap. 8)",
+    cards: [
+      { name: "Conservación del momento", formula: "Σp<sub>i</sub> = Σp<sub>f</sub> &nbsp;|&nbsp; p = m v", despejes: "1D: m₁v₁ᵢ + m₂v₂ᵢ = m₁v₁f + m₂v₂f", hint: "Astronauta y herramienta (8.14) o sonda y cometa (8.31): el momento inicial determina el cambio del sistema." },
+      { name: "Choque totalmente inelástico", formula: "v<sub>f</sub> = (m₁v₁ᵢ + m₂v₂ᵢ)/(m₁ + m₂)", despejes: "Si el segundo cuerpo parte del reposo: v_f = m₁v₁ᵢ/(m₁ + m₂)", hint: "Si quedan unidos, comparten velocidad final. Úsala en el balón atrapado, los peces y las tacleadas (8.16, 8.29, 8.33)." },
+      { name: "Momento en dos dimensiones", formula: "Σp<sub>xi</sub> = Σp<sub>xf</sub> &nbsp;|&nbsp; Σp<sub>yi</sub> = Σp<sub>yf</sub>", despejes: "v_x = p_x/M &nbsp;|&nbsp; v_y = p_y/M &nbsp;|&nbsp; v = √(v_x² + v_y²)", hint: "Resuelve x e y por separado en la tacleada y el choque de la intersección (8.33, 8.37)." },
+      { name: "Choque elástico: velocidad relativa", formula: "v₂f − v₁f = −(v₂ᵢ − v₁ᵢ)", despejes: "Se conserva también K: ½m₁v₁ᵢ² + ½m₂v₂ᵢ² = ½m₁v₁f² + ½m₂v₂f²", hint: "La velocidad relativa cambia de sentido; conserva los signos. Aplica en los bloques (8.41), deslizadores (8.42) y canicas (8.43)." },
+      { name: "Impulso y cambio de momento", formula: "J = Δp = F<sub>prom</sub>Δt = m(v<sub>f</sub> − v<sub>i</sub>)", despejes: "En la interacción de dos cuerpos: Δp₁ = −Δp₂", hint: "Los autos del ejercicio 8.35 reciben cambios de momento iguales en magnitud y opuestos en dirección." },
+      { name: "Cambio y disipación de energía cinética", formula: "ΔK = K<sub>f</sub> − K<sub>i</sub> &nbsp;|&nbsp; K = ½mv²", despejes: "En un choque inelástico: E_disipada = K_i − K_f = −ΔK", hint: "Un ΔK negativo indica energía cinética perdida, como en los autos y los peces (8.18, 8.29)." },
+      { name: "Resorte que separa dos bloques", formula: "U<sub>el,i</sub> = ½m₁v₁f² + ½m₂v₂f²", despejes: "Si parte del reposo y no hay pérdidas, la energía elástica inicial pasa a energía cinética.", hint: "En el ejercicio 8.20, combina esta conservación de energía con conservación del momento para hallar la rapidez del otro bloque." },
+      { name: "Choques repetidos con la misma razón", formula: "|v<sub>n</sub>|/|v<sub>0</sub>| = |r|ⁿ", despejes: "n = ln(|v_n|/|v_0|)/ln(|r|)", hint: "Para el neutrón y un deuterón en reposo (8.45), |r| = 1/3; cada choque deja un tercio de la rapidez." }
     ]
   }
 ];
@@ -4100,6 +4540,59 @@ const mnemoData = [
         phrase: "<strong>F</strong>ede <strong>K</strong>orta e<strong>X</strong>cesos",
         decode: "Fx = −k·x → el signo menos indica que la fuerza apunta de regreso al equilibrio.",
         text: "Fede corrige cualquier exceso: estires o comprimas, el resorte intenta volver al centro."
+      }
+    ]
+  },
+  {
+    group: "Momento lineal (Cap. 8)",
+    cards: [
+      {
+        emoji: "🏃",
+        name: "Momento lineal",
+        formula: "p = m v",
+        phrase: "<strong>P</strong>aco <strong>M</strong>ide <strong>V</strong>elocidad",
+        decode: "P = M·V → momento lineal = masa por velocidad.",
+        text: "Más masa o más velocidad significa más momento. Como p es vector, conserva también su dirección."
+      },
+      {
+        emoji: "⚖️",
+        name: "Conservación del momento",
+        formula: "Σpᵢ = Σp_f",
+        phrase: "<strong>Lo que entra en momento, sale en momento</strong>",
+        decode: "El momento total inicial del sistema iguala el momento total final si el impulso externo neto es despreciable.",
+        text: "Define primero el sistema y los sentidos positivos; luego suma cada momento con su signo."
+      },
+      {
+        emoji: "🤝",
+        name: "Choque totalmente inelástico",
+        formula: "v_f = (m₁v₁ᵢ + m₂v₂ᵢ)/(m₁ + m₂)",
+        phrase: "<strong>M</strong>omento <strong>J</strong>unto entre <strong>M</strong>asa <strong>J</strong>unta",
+        decode: "Suma el momento inicial y divídelo entre la masa total que queda unida.",
+        text: "Si los cuerpos se pegan, comparten una sola velocidad final; el momento se conserva, la energía cinética puede disminuir."
+      },
+      {
+        emoji: "💥",
+        name: "Impulso y cambio de momento",
+        formula: "J = Δp",
+        phrase: "<strong>I</strong>mpulso <strong>C</strong>ambia el momento",
+        decode: "J = Δp = F_prom·Δt → una fuerza durante un intervalo cambia el momento.",
+        text: "En el mismo choque, los dos cuerpos reciben impulsos iguales y opuestos: Δp₁ = −Δp₂."
+      },
+      {
+        emoji: "↔️",
+        name: "Choque elástico",
+        formula: "rapidez relativa de salida = rapidez relativa de entrada",
+        phrase: "<strong>Se acercan; se separan igual</strong>",
+        decode: "v₂f − v₁f = −(v₂ᵢ − v₁ᵢ), junto con la conservación del momento.",
+        text: "En un choque elástico se conservan el momento y la energía cinética; el signo de cada velocidad conserva la dirección."
+      },
+      {
+        emoji: "🔁",
+        name: "Choques repetidos",
+        formula: "|v_n|/|v_0| = |r|ⁿ",
+        phrase: "<strong>Cada choque multiplica la misma razón</strong>",
+        decode: "Después de n choques iguales, la fracción de rapidez restante es |r|ⁿ; despeja n con logaritmos.",
+        text: "Para un neutrón que choca frontalmente con un deuterón en reposo, |r| = 1/3; cada choque deja un tercio de la rapidez."
       }
     ]
   }
