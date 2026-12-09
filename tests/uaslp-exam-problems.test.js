@@ -91,6 +91,27 @@ test("exercise headers expand reg/tit IDs without showing the UASLP prefix", () 
   assert.equal(formatExerciseId("uaslp-extra-p04"), "Examen extraordinario · Problema 4");
 });
 
+test("all implemented Título 2 problems warn about scan quality and P5 stays omitted", () => {
+  const title2 = uaslpExercises.filter((exercise) => exercise.id.startsWith("uaslp-tit2-"));
+  assert.deepEqual(
+    Array.from(title2, (exercise) => exercise.id).sort(),
+    [
+      "uaslp-tit2-p01",
+      "uaslp-tit2-p02",
+      "uaslp-tit2-p03",
+      "uaslp-tit2-p04",
+      "uaslp-tit2-p06",
+      "uaslp-tit2-p07",
+    ],
+  );
+  for (const exercise of title2) {
+    assert.match(exercise.warning, /La calidad de la imagen puede causar errores de lectura/);
+  }
+  assert.match(html, /const imageWarning = ex\.warning \?/);
+  assert.match(html, /\$\{imageWarning\}/, "the rendered card displays the warning");
+  assert.match(html, /ex\.warning/, "the exercise renderer displays the optional warning");
+});
+
 test("meteorite recoil direction follows momentum conservation", () => {
   const meteorite = uaslpExercises.find((exercise) => exercise.id === "uaslp-reg4-p05");
   assert.ok(meteorite, "the meteorite recoil exercise exists");

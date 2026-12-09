@@ -5,12 +5,12 @@
 
 ### S1 — Problems from the supplied exams
 User request: "Utiliza las imagenes de @docs/ para que añadas nuevos problemas, resuelvelos como lo has hecho con los otros."
-Acceptance: Add every distinct, legible problem from the 13 supplied scans to a dedicated UASLP exam section. Preserve the exam/problem source in each title or statement. Exclude exact duplicate scans/problems (`reg1`/`reg6`, `reg8`/`tit1`, and `reg2` P2/`reg3` P6) rather than creating duplicate cards; retain distinct variants even when they share a topic. Ignore student handwriting and marks. Do not invent unreadable values.
-Checks: Confirm all 67 distinct source problems and the duplicate mapping; add every legible problem, and leave an illegible item pending clarification rather than inventing its data. Verify unique IDs and complete card fields.
+Acceptance: Add the distinct, legible problems from the 13 supplied scans to a dedicated UASLP exam section. Preserve the exam/problem source in each title or statement. Exclude exact duplicate scans/problems (`reg1`/`reg6`, `reg8`/`tit1`, and `reg2` P2/`reg3` P6) rather than creating duplicate cards; retain distinct variants even when they share a topic. The user explicitly excluded `tit2.jpeg` P5 because no clearer image is available; do not add a placeholder or infer its data. Ignore student handwriting and marks.
+Checks: Confirm 67 distinct source problems and the duplicate mapping, then verify the 66 cards remaining after the explicit exclusion, their unique IDs, and complete fields.
 
 ### S2 — Worked solutions and diagrams
 User request: "resuelvelos como lo has hecho con los otros."
-Acceptance: Follow the existing `exercises` card structure in `index.html`; each card has a faithful problem statement, a useful tip, a step-by-step solution, and a final answer. Add diagrams for source figures when they materially help; every referenced diagram resolves to a registered SVG. Show assumptions only when necessary and state them explicitly. UASLP card titles use the user's selected `Categoría + tema` format: a concise Spanish topic category, an em dash, and a concise problem-specific title, without repeated exam-name boilerplate. Render internal `reg`, `tit`, and `extra` IDs as readable exam labels without displaying the institution or changing stable IDs.
+Acceptance: Follow the existing `exercises` card structure in `index.html`; each card has a faithful problem statement, a useful tip, a step-by-step solution, and a final answer. Add diagrams for source figures when they materially help; every referenced diagram resolves to a registered SVG. Show assumptions only when necessary and state them explicitly. UASLP card titles use the user's selected `Categoría + tema` format: a concise Spanish topic category, an em dash, and a concise problem-specific title, without repeated exam-name boilerplate. Render internal `reg`, `tit`, and `extra` IDs as readable exam labels without displaying the institution or changing stable IDs. Every implemented Título 2 card carries a warning that image quality may cause reading errors.
 Checks: JavaScript syntax; per-card structural validation; manually check arithmetic, units, directions, signs, and final answers.
 
 ### S3 — Video suggestions
@@ -20,12 +20,13 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 
 ## Tasks
 - T1 — S1–S3: Add vector, kinematics, and projectile exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `5de4c21`.
-- T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: partial (one figure needs clarification); commit: `a5be0d7`.
+- T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete (tit2 P5 explicitly omitted); commit: `a5be0d7`.
 - T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `80c038b`.
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `6f07522`.
-- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: `b8682d9`.
+- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: complete (66 cards after explicit P5 exclusion); commit: `b8682d9`.
 - T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: `601faab`.
 - T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: `12abfcf`.
+- T8 — S2: Omit tit2 P5 per user direction and add an image-quality warning to all six implemented Título 2 cards; route: inline; status: complete; commit: pending.
 
 ## Log
 
@@ -108,3 +109,13 @@ The header and diagram label use the readable exam label formatter; `node --test
 
 ### L26 — T7 work-unit commit and native assessment
 Committed the human-readable exam labels and regression test as `12abfcf` (`fix: display readable exam labels`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget`. No review lifecycle was started.
+
+### L27 — User disposition for Título 2
+User correction: "bien, omite ese del tit2, ya que no tengo una mejor imagen. y a todos los problmas de tit2 le indicas una advertencia de que puede tener errores debido a la calidad de la imagen."
+The user explicitly authorizes omitting `tit2.jpeg` P5 and requests a visible image-quality caution on every remaining Título 2 problem.
+
+### L28 — T8 started
+T8 is in progress. Keep the six existing Título 2 cards and their solutions, add a clear warning about possible image-reading errors, and leave the omitted P5 without a card.
+
+### L29 — T8 verified
+Added a visible warning about image-reading errors to all six implemented Título 2 problems and kept P5 omitted per user direction. `node --test tests/uaslp-exam-problems.test.js` passes all six tests, inline JavaScript syntax passes, and `git diff --check` is clean.

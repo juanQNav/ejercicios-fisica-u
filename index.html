@@ -2232,6 +2232,7 @@ const exercises = {
   title: "Vectores — Operaciones en tres dimensiones",
   problem: "Dados A = 3i + 2j + k, B = 2i + 4j − 2k y C = 3i − 2k: (a) obtenga la magnitud de cada vector; (b) calcule E = 2A + B − 3C y |E|.",
   tips: "Calcula magnitudes con la raíz de la suma de cuadrados y opera E componente por componente.",
+  warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [],
   steps: [
     {title: "Magnitudes", body: "|A| = √14 = 3.74; |B| = √24 = 4.90; |C| = √13 = 3.61."},
@@ -2498,6 +2499,7 @@ const exercises = {
   title: "Cinemática — Distancia de frenado",
   problem: "Un vehículo frena hasta detenerse con aceleración de magnitud 5 m/s². Si su rapidez inicial es 15 m/s, ¿cuál es la distancia de frenado?",
   tips: "Usa la ecuación sin tiempo porque se conocen las velocidades inicial y final.",
+  warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [],
   steps: [
     {title: "Aplicar cinemática", body: "v_f² = v_i² + 2aΔx. Con v_f = 0 y a = −5 m/s²: 0 = 15² − 10Δx."},
@@ -2511,6 +2513,7 @@ const exercises = {
   title: "Tiro parabólico — Perdigón de aire comprimido",
   problem: "Una escopeta dispara un perdigón a 52 m/s y 75° sobre la horizontal desde 1.9 m de altura. El terreno es plano. Determine (a) el tiempo hasta la altura máxima, (b) la altura máxima sobre el suelo y (c) el alcance horizontal.",
   tips: "La componente vertical fija el tiempo de subida; usa la posición vertical para calcular el tiempo total.",
+  warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [],
   steps: [
     {title: "Componentes y ascenso", body: "vₓ = 52cos75° = 13.46 m/s; vᵧ₀ = 52sin75° = 50.23 m/s. t_subida = 50.23/9.80 = 5.13 s."},
@@ -2845,6 +2848,7 @@ const exercises = {
   title: "Trabajo — Sierra que corta un leño",
   problem: "Al cortar un leño con una sierra, usted la empuja hacia adelante y luego tira de ella hacia atrás sucesivamente. ¿Realiza trabajo (a) al empujar hacia adelante, (b) al tirar hacia atrás y (c) mientras la sierra no se mueve?",
   tips: "El signo del trabajo depende del ángulo entre la fuerza y el desplazamiento, no de que el movimiento sea hacia adelante o hacia atrás.",
+  warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [{title: "Ejemplo 6.1 — trabajo realizado por una fuerza constante", url: "https://www.youtube.com/watch?v=onufZlYktDQ"}],
   steps: [
     {title: "Empujar y tirar", body: "Al empujar, fuerza y desplazamiento apuntan hacia adelante: W = Fd > 0. Al tirar hacia atrás, ambos apuntan hacia atrás: W = Fd > 0."},
@@ -2858,6 +2862,7 @@ const exercises = {
   title: "Potencia — Elevación de una carga con grúa",
   problem: "Una grúa levanta lentamente una carga de 6000 toneladas a 1.2 m de altura en 1 min. Use 1 ton = 1000 kg. Determine (a) el trabajo y (b) la potencia desarrollada.",
   tips: "Convierte toneladas a kilogramos. Como la carga sube lentamente a velocidad constante, la grúa realiza trabajo contra la gravedad.",
+  warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [{title: "Ejemplo 6.9 — fuerza y potencia", url: "https://www.youtube.com/watch?v=qHrCIA6GInw"}],
   steps: [
     {title: "Masa y trabajo", body: "m = 6000(1000) = 6.00 × 10⁶ kg. W = mgh = (6.00 × 10⁶)(9.80)(1.2) = 7.056 × 10⁷ J."},
@@ -3008,6 +3013,7 @@ const exercises = {
   title: "Colisiones — Choque frontal con un bloque inmóvil después",
   problem: "Un cuerpo de 5 kg se mueve a 4 m/s y choca frontalmente con otro de 10 kg que se mueve hacia él a 3 m/s. Si el bloque de 10 kg queda inmóvil después del choque, ¿cuál es la velocidad final del cuerpo de 5 kg?",
   tips: "Toma como positiva la dirección inicial del cuerpo de 5 kg y conserva el momento lineal.",
+  warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
   steps: [
     {title: "Momento inicial", body: "p_i = 5(4) + 10(−3) = −10 kg·m/s."},
@@ -5789,12 +5795,14 @@ function renderExercise(ex, idx) {
   const isSolved = solved.includes(ex.id);
   const diagFn = diagramMap[ex.diagram] || defaultDiagram;
   const figureNote = ex.figureRef ? `<div class="figure-note"><strong>⚠ Nota:</strong> Este ejercicio hace referencia a la <strong>Figura ${ex.figureRef}</strong> del libro. Se recomienda verificar la figura original en el texto para mayor contexto.</div>` : '';
+  const imageWarning = ex.warning ? `<div class="figure-note"><strong>⚠ Advertencia:</strong> ${ex.warning}</div>` : '';
   return `<div class="exercise-card ${isSolved ? 'solved' : ''}" id="ex-${ex.id.replace('.','_')}">
     <div class="exercise-header" onclick="this.parentElement.classList.toggle('open')">
       <h3>${formatExerciseId(ex.id)} — ${ex.title.replace(/^Ejercicio \d+\.\d+ — /, '')}</h3>
       <span class="toggle">${isSolved ? '✓' : '▼'}</span>
     </div>
     <div class="exercise-body">
+      ${imageWarning}
       <div class="problem-statement"><strong>Problema:</strong><br>${ex.problem.replace(/\n/g, '<br>')}</div>
       <div class="diagram-container">
         ${diagFn()}
