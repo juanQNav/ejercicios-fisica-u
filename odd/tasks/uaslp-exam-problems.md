@@ -25,7 +25,7 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `6f07522`.
 - T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: `b8682d9`.
 - T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: `601faab`.
-- T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: pending.
+- T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: `12abfcf`.
 
 ## Log
 
@@ -105,3 +105,6 @@ T7 replaces visible internal IDs with `Examen de Regularización N · Problema N
 
 ### L25 — T7 verified
 The header and diagram label use the readable exam label formatter; `node --test tests/uaslp-exam-problems.test.js` passes all five tests, inline JavaScript syntax passes, and `git diff --check` is clean.
+
+### L26 — T7 work-unit commit and native assessment
+Committed the human-readable exam labels and regression test as `12abfcf` (`fix: display readable exam labels`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget`. No review lifecycle was started.
