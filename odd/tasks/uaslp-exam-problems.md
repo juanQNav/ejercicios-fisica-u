@@ -10,7 +10,7 @@ Checks: Confirm all 67 distinct source problems and the duplicate mapping; add e
 
 ### S2 — Worked solutions and diagrams
 User request: "resuelvelos como lo has hecho con los otros."
-Acceptance: Follow the existing `exercises` card structure in `index.html`; each card has a faithful problem statement, a useful tip, a step-by-step solution, and a final answer. Add diagrams for source figures when they materially help; every referenced diagram resolves to a registered SVG. Show assumptions only when necessary and state them explicitly.
+Acceptance: Follow the existing `exercises` card structure in `index.html`; each card has a faithful problem statement, a useful tip, a step-by-step solution, and a final answer. Add diagrams for source figures when they materially help; every referenced diagram resolves to a registered SVG. Show assumptions only when necessary and state them explicitly. UASLP card titles use the user's selected `Categoría + tema` format: a concise Spanish topic category, an em dash, and a concise problem-specific title, without repeated exam-name boilerplate.
 Checks: JavaScript syntax; per-card structural validation; manually check arithmetic, units, directions, signs, and final answers.
 
 ### S3 — Video suggestions
@@ -24,6 +24,7 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `80c038b`.
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `6f07522`.
 - T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: `b8682d9`.
+- T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: pending.
 
 ## Log
 
@@ -87,3 +88,9 @@ The verifier's offline-only URL check could not re-fetch NotebookLM sources; the
 
 ### L20 — Correction commit and native assessment
 Committed the meteorite direction/diagram correction and regression tests as `b8682d9` (`fix: correct meteorite recoil direction`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget` for the committed range from `main`. No review lifecycle was started.
+
+### L21 — User title-style choice and T6 start
+User selected: "Categoría + tema". T6 is in progress; preserve stable exercise IDs while simplifying the displayed title text.
+
+### L22 — T6 verified
+Retitled all 66 implemented cards with a Spanish category and concise topic while preserving IDs and problem content. The new title-format regression test was observed RED before the changes; `node --test tests/uaslp-exam-problems.test.js` now passes all four tests, no `UASLP` exam boilerplate remains in card titles, and `git diff --check` is clean. One illegible source problem remains pending clarification.

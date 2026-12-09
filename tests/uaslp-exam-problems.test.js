@@ -72,6 +72,14 @@ test("UASLP video suggestions are direct YouTube watch URLs", () => {
   }
 });
 
+test("UASLP titles use the selected category-plus-topic format", () => {
+  const titlePattern = /^(Vectores|Fuerzas|Cinemática|Tiro parabólico|Energía|Energía cinética|Potencia|Trabajo y energía|Trabajo|Colisiones|Momento lineal|Movimiento circular|Dinámica|Fricción|Equilibrio|Resortes) — .+/;
+  for (const exercise of uaslpExercises) {
+    assert.match(exercise.title, titlePattern, `${exercise.id} title`);
+    assert.doesNotMatch(exercise.title, /UASLP|Regularización|Título|Extraordinario/);
+  }
+});
+
 test("meteorite recoil direction follows momentum conservation", () => {
   const meteorite = uaslpExercises.find((exercise) => exercise.id === "uaslp-reg4-p05");
   assert.ok(meteorite, "the meteorite recoil exercise exists");
