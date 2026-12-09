@@ -18,6 +18,16 @@ User request: "recuerda que te puede apoyar de notebook lm para encontrar la lis
 Acceptance: Use relevant video sources from NotebookLM only when their original direct YouTube URLs are retrieved and verified. Do not invent URLs, use search-result pages, or attach a merely topical video where no matching source exists.
 Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source; otherwise leave the optional video list empty.
 
+### S4 — Exam group ordering
+User request: "okey y ahora. solo necesito que ordenes los problemas. primero son los de extraordinario, luego los de titulo y luego los de regularización"
+Acceptance: Display the UASLP problems in this order: Extraordinario, Título (`tit` IDs), then Regularización (`reg` IDs). Within each group, sort by exam number and problem number ascending. Preserve all stable IDs and card content.
+Checks: Verify the rendered exercise sequence has the requested group order and numeric order within each group.
+
+### S5 — Self-contained worked steps
+User request: "por ultimo quiero que revise nuevamente los pasos y te asegures que no obvias cosas. tienen que ser más descriptivos para que cada paso se entienda sin necesidas se ir a investigar por mi cuenta que fue lo que hiciste."
+Acceptance: Review all 66 implemented problems and expand their worked steps so a student can follow the physics reasoning without outside research. Explain the chosen principle/equation, relevant known values and assumptions, substitutions, sign/direction choices, units, intermediate results, and each requested subpart; retain correct answers and do not invent data for omitted tit2 P5.
+Checks: Confirm every problem subpart is addressed by the steps and answer; check all numerical and directional conclusions independently.
+
 ## Tasks
 - T1 — S1–S3: Add vector, kinematics, and projectile exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `5de4c21`.
 - T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete (tit2 P5 explicitly omitted); commit: `a5be0d7`.
@@ -27,6 +37,11 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: `601faab`.
 - T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: `12abfcf`.
 - T8 — S2: Omit tit2 P5 per user direction and add an image-quality warning to all six implemented Título 2 cards; route: inline; status: complete; commit: `153a842`.
+- T9 — S4: Order UASLP exercise cards as Extraordinario, Título, then Regularización; preserve IDs and card content; route: inline; status: complete; commit: pending.
+- T10 — S5: Expand vector, kinematics, and projectile solution steps (30 cards); route: inline; status: in progress; commit: pending.
+- T11 — S5: Expand dynamics, equilibrium, friction, work, energy, power, and spring solution steps (26 cards); route: inline; status: pending; commit: pending.
+- T12 — S5: Expand momentum and collision solution steps (10 cards); route: inline; status: pending; commit: pending.
+- T13 — S5: Independently audit all 66 revised solutions for omitted subparts, reasoning gaps, calculations, signs, units, and rendered/test integrity; route: delegated verifier + inline checks; status: pending; commit: pending.
 
 ## Log
 
@@ -122,3 +137,14 @@ Added a visible warning about image-reading errors to all six implemented Títul
 
 ### L30 — T8 work-unit commit and native assessment
 Committed the Título 2 image-quality warnings and regression test as `153a842` (`feat: warn on Título 2 scan quality`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget`. No review lifecycle was started.
+
+### L31 — User ordering request and T9 start
+User request: "okey y ahora. solo necesito que ordenes los problemas. primero son los de extraordinario, luego los de titulo y luego los de regularización"
+T9 is in progress; sort the displayed exam cards by `extra`, then `tit`, then `reg`, preserving exam/problem-number order and stable IDs.
+
+### L32 — T9 verified
+The rendered UASLP section now sorts Extraordinary first, then Title, then Regularization, with numeric exam/problem order within each group. The ordering regression test, full test file, and `git diff --check` pass; card data and stable IDs are unchanged.
+
+### L33 — User request and T10 start
+User request: "por ultimo quiero que revise nuevamente los pasos y te asegures que no obvias cosas. tienen que ser más descriptivos para que cada paso se entienda sin necesidas se ir a investigar por mi cuenta que fue lo que hiciste."
+T10 is in progress; all 66 implemented solution sets are in scope, with omitted tit2 P5 retained as an explicit exclusion.

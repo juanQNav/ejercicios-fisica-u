@@ -112,6 +112,40 @@ test("all implemented Título 2 problems warn about scan quality and P5 stays om
   assert.match(html, /ex\.warning/, "the exercise renderer displays the optional warning");
 });
 
+test("UASLP problems display in Extraordinario, Título, Regularización order", () => {
+  const sorterMatch = html.match(/function sortUaslpExamProblems\(problems\) \{[\s\S]*?^\}/m);
+  assert.ok(sorterMatch, "UASLP display sorter exists");
+  assert.match(html, /sortUaslpExamProblems\(exercises\[ch\]\)/, "renderAll uses the sorter");
+  const sortUaslpExamProblems = vm.runInNewContext(`(${sorterMatch[0]})`);
+  const sortedIds = Array.from(sortUaslpExamProblems(uaslpExercises), (exercise) => exercise.id);
+
+  assert.equal(sortedIds.length, 66);
+  assert.deepEqual(sortedIds.slice(0, 4), [
+    "uaslp-extra-p01", "uaslp-extra-p02", "uaslp-extra-p03", "uaslp-extra-p04",
+  ]);
+  assert.deepEqual(sortedIds.slice(4, 10), [
+    "uaslp-tit2-p01", "uaslp-tit2-p02", "uaslp-tit2-p03",
+    "uaslp-tit2-p04", "uaslp-tit2-p06", "uaslp-tit2-p07",
+  ]);
+
+  const groupOrder = {extra: 0, tit: 1, reg: 2};
+  const orderParts = (id) => {
+    const match = id.match(/^uaslp-(extra|tit|reg)(\d*)-p(\d+)$/);
+    assert.ok(match, `${id} has a recognized exam ID`);
+    return [groupOrder[match[1]], Number(match[2] || 0), Number(match[3])];
+  };
+  for (let index = 1; index < sortedIds.length; index += 1) {
+    const previous = orderParts(sortedIds[index - 1]);
+    const current = orderParts(sortedIds[index]);
+    assert.ok(
+      previous[0] < current[0]
+        || (previous[0] === current[0] && previous[1] < current[1])
+        || (previous[0] === current[0] && previous[1] === current[1] && previous[2] <= current[2]),
+      `${sortedIds[index - 1]} precedes ${sortedIds[index]} in requested order`,
+    );
+  }
+});
+
 test("meteorite recoil direction follows momentum conservation", () => {
   const meteorite = uaslpExercises.find((exercise) => exercise.id === "uaslp-reg4-p05");
   assert.ok(meteorite, "the meteorite recoil exercise exists");

@@ -5833,12 +5833,37 @@ function renderExercise(ex, idx) {
   </div>`;
 }
 
+function sortUaslpExamProblems(problems) {
+  const orderFor = (id) => {
+    const match = id.match(/^uaslp-(extra|tit|reg)(\d*)-p(\d+)$/);
+    if (!match) return [3, 0, 0];
+    const group = match[1] === "extra" ? 0 : match[1] === "tit" ? 1 : 2;
+    return [group, Number(match[2] || 0), Number(match[3])];
+  };
+
+  return [...problems].sort((left, right) => {
+    const leftOrder = orderFor(left.id);
+    const rightOrder = orderFor(right.id);
+    for (let index = 0; index < leftOrder.length; index += 1) {
+      if (leftOrder[index] !== rightOrder[index]) {
+        return leftOrder[index] - rightOrder[index];
+      }
+    }
+    return 0;
+  });
+}
+
 function renderAll() {
   const main = document.getElementById('mainContent');
   const chapters = Object.keys(exercises);
-  main.innerHTML = chapters.map(ch => `<div class="chapter-section ${ch===chapters[0]?'active':''}" id="ch-${ch.replace(/ /g,'_')}">
-    ${exercises[ch].map((ex, i) => renderExercise(ex, i)).join('')}
-  </div>`).join('') + `<div class="mnemo-section" id="mnemoSection"></div>` + `<div class="flashcard-section" id="flashcardSection"></div>` + `<div class="formula-ref-section" id="formulaRef"></div>`;
+  main.innerHTML = chapters.map(ch => {
+    const chapterExercises = ch === "Exámenes UASLP"
+      ? sortUaslpExamProblems(exercises[ch])
+      : exercises[ch];
+    return `<div class="chapter-section ${ch===chapters[0]?'active':''}" id="ch-${ch.replace(/ /g,'_')}">
+      ${chapterExercises.map((ex, i) => renderExercise(ex, i)).join('')}
+    </div>`;
+  }).join('') + `<div class="mnemo-section" id="mnemoSection"></div>` + `<div class="flashcard-section" id="flashcardSection"></div>` + `<div class="formula-ref-section" id="formulaRef"></div>`;
   renderMnemos();
   renderFlashcards();
   renderFormulaRef();
