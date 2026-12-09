@@ -2878,6 +2878,143 @@ const exercises = {
   ],
   answer: "μₖ ≈ 0.328.",
   diagram: "uaslp_spring_track"
+},
+{
+  id: "uaslp-reg1-p08",
+  title: "UASLP Regularización 1 — Tacleada inelástica en dos dimensiones",
+  problem: "Un corredor de 90 kg corre al este a 5 m/s y es tacleado por un oponente de 95 kg que corre al norte a 3 m/s. Se mueven juntos después del choque. Determine (a) su velocidad y (b) la energía mecánica que desaparece.",
+  tips: "Conserva el momento por componentes. La energía cinética no se conserva en una colisión perfectamente inelástica.",
+  videos: [{title: "Colisiones en 2D — Ejemplo 1", url: "https://www.youtube.com/watch?v=RY67wrD5jTs"}],
+  steps: [
+    {title: "Momento inicial", body: "pₓ = 90(5) = 450 kg·m/s; pᵧ = 95(3) = 285 kg·m/s. La masa conjunta es 185 kg."},
+    {title: "Velocidad conjunta", body: "vₓ = 450/185 = 2.43 m/s; vᵧ = 285/185 = 1.54 m/s. |v| = 2.88 m/s a 32.3° al norte del este."},
+    {title: "Energía cinética perdida", body: "K_i = ½(90)(5²) + ½(95)(3²) = 1552.5 J. K_f = ½(185)(2.88²) ≈ 766.5 J; ΔK ≈ 786 J."},
+    {title: "Interpretar la pérdida", body: "La energía cinética convertida en deformación, sonido y energía interna no desaparece de la energía total del sistema."}
+  ],
+  answer: "(a) v ≈ 2.88 m/s a 32.3° al norte del este. (b) Se pierden ≈ 786 J de energía cinética.",
+  diagram: "uaslp_collision_2d"
+},
+{
+  id: "uaslp-reg2-p08",
+  title: "UASLP Regularización 2 — Colisión perfectamente inelástica en una mesa",
+  problem: "Sobre una mesa sin fricción, un cuerpo de 3 kg se mueve a 4 m/s hacia la derecha y choca con uno de 8 kg que se mueve a 1.5 m/s hacia la izquierda. Se mantienen unidos. Determine su velocidad final.",
+  tips: "Elige la derecha como positiva y conserva el momento lineal total.",
+  videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
+  steps: [
+    {title: "Momento antes del choque", body: "p_i = 3(4) + 8(−1.5) = 12 − 12 = 0 kg·m/s."},
+    {title: "Velocidad común", body: "p_f = (3 + 8)v_f = 0; por tanto v_f = 0 m/s."}
+  ],
+  answer: "Los dos cuerpos quedan en reposo inmediatamente después del choque.",
+  diagram: "uaslp_collision_1d"
+},
+{
+  id: "uaslp-reg3-p07",
+  title: "UASLP Regularización 3 — Choque elástico entre canicas idénticas",
+  problem: "Una canica se mueve a 30 cm/s y choca elástica y frontalmente con otra canica idéntica inicialmente en reposo. Determine las velocidades finales de ambas.",
+  tips: "En un choque elástico frontal entre masas idénticas, las velocidades se intercambian.",
+  videos: [{title: "Colisiones — Ejemplos", url: "https://www.youtube.com/watch?v=95GzlW2_-Eg"}],
+  steps: [
+    {title: "Aplicar conservación", body: "Para masas iguales, conservar momento y energía cinética equivale a intercambiar las velocidades iniciales."},
+    {title: "Velocidades finales", body: "La canica que llegaba se detiene; la canica inicialmente en reposo sale con la rapidez de 30 cm/s."}
+  ],
+  answer: "Canica inicial: 0 m/s. Canica golpeada: 30 cm/s en la dirección original.",
+  diagram: "uaslp_marbles"
+},
+{
+  id: "uaslp-reg4-p05",
+  title: "UASLP Regularización 4 — Retroceso de la Tierra por un meteorito",
+  problem: "Un meteorito de 2000 kg se mueve a 120 m/s justo antes de chocar de frente con la Tierra. Dada la masa terrestre M_T = 5.98 × 10²⁴ kg, determine la velocidad de retroceso de la Tierra. Suponga que el meteorito queda incorporado a la Tierra.",
+  tips: "Antes del choque la Tierra está en reposo. Conserva el momento total y usa la hipótesis de que el meteorito queda unido al planeta.",
+  videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
+  steps: [
+    {title: "Momento inicial", body: "p_i = (2000)(120) = 2.40 × 10⁵ kg·m/s en la dirección del meteorito."},
+    {title: "Velocidad común tras el impacto", body: "v_f = p_i/(M_T + m) ≈ (2.40 × 10⁵)/(5.98 × 10²⁴) = 4.01 × 10⁻²⁰ m/s."},
+    {title: "Dirección de retroceso", body: "El signo de la velocidad terrestre es opuesto al momento del meteorito para que el centro de masa permanezca en reposo."}
+  ],
+  answer: "La Tierra retrocede a aproximadamente 4.01 × 10⁻²⁰ m/s, opuesta al movimiento del meteorito.",
+  diagram: "uaslp_recoil"
+},
+{
+  id: "uaslp-reg5-p06",
+  title: "UASLP Regularización 5 — Choque perpendicular entre un auto y un camión",
+  problem: "Un auto de 1400 kg viaja al oeste a 35 km/h y choca con un camión de 2800 kg que viaja al sur a 50 km/h. Quedan enganchados. Determine la magnitud y dirección de su velocidad; desprecie la fricción con la calle helada.",
+  tips: "Convierte ambas velocidades a m/s y conserva el momento por separado en los ejes oeste y sur.",
+  videos: [{title: "Colisiones en 2D — Ejemplo 1", url: "https://www.youtube.com/watch?v=RY67wrD5jTs"}],
+  steps: [
+    {title: "Velocidades y momento", body: "v_auto = 9.72 m/s al oeste; v_camión = 13.89 m/s al sur. p_x = 1400(−9.72), p_y = 2800(−13.89)."},
+    {title: "Velocidad común", body: "M_total = 4200 kg. vₓ = −3.24 m/s; vᵧ = −9.26 m/s. |v| = √(3.24² + 9.26²) = 9.81 m/s."},
+    {title: "Dirección", body: "θ = tan⁻¹(3.24/9.26) = 19.3° hacia el oeste desde el sur."}
+  ],
+  answer: "9.81 m/s a 19.3° al oeste del sur.",
+  diagram: "uaslp_collision_2d"
+},
+{
+  id: "uaslp-reg7-p06",
+  title: "UASLP Regularización 7 — Bala que se incrusta en una pelota",
+  problem: "Una bala de 30 g se dispara verticalmente hacia arriba a 200 m/s y se incrusta en una pelota de béisbol de 150 g inicialmente en reposo. Determine (a) la velocidad inmediatamente después del choque y (b) la altura que alcanza la combinación.",
+  tips: "Durante el choque conserva el momento; después, la energía mecánica determina la altura de subida.",
+  videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
+  steps: [
+    {title: "Choque inelástico", body: "m_b = 0.030 kg, m_p = 0.150 kg. v_f = m_bv_b/(m_b + m_p) = 0.030(200)/0.180 = 33.3 m/s hacia arriba."},
+    {title: "Subida después del choque", body: "½v_f² = gh; h = 33.3²/[2(9.80)] = 56.7 m."}
+  ],
+  answer: "(a) 33.3 m/s hacia arriba. (b) 56.7 m sobre el punto del choque.",
+  diagram: "uaslp_bullet_ball"
+},
+{
+  id: "uaslp-reg8-p05",
+  title: "UASLP Título/Regularización 8 — Choque de dos camiones",
+  problem: "Un camión vacío de 10 000 kg viaja a 2 m/s por un carril horizontal y choca con otro camión cargado de 20 000 kg en reposo. Si quedan empotrados, determine (a) la velocidad final y (b) la disminución de energía cinética.",
+  tips: "Es una colisión perfectamente inelástica: conserva el momento, pero no la energía cinética.",
+  videos: [{title: "Colisiones — Ejemplos", url: "https://www.youtube.com/watch?v=95GzlW2_-Eg"}],
+  steps: [
+    {title: "Velocidad final", body: "v_f = (10 000·2 + 20 000·0)/(30 000) = 0.667 m/s hacia adelante."},
+    {title: "Cambio de energía cinética", body: "K_i = ½(10 000)(2²) = 20 000 J. K_f = ½(30 000)(0.667²) = 6667 J."},
+    {title: "Disminución", body: "ΔK_perdida = K_i − K_f = 13 333 J."}
+  ],
+  answer: "(a) 0.667 m/s hacia adelante. (b) Disminuye aproximadamente 1.33 × 10⁴ J.",
+  diagram: "uaslp_collision_1d"
+},
+{
+  id: "uaslp-reg9-p06",
+  title: "UASLP Regularización 9 — Errores sobre momento lineal",
+  problem: "Encuentre los errores, si los hay, en estos enunciados: (a) una partícula de 2 kg se mueve a 10 m/s hacia −x y se afirma que la magnitud de su momento es −20 kg·m/s; (b) momentos de 20 kg·m/s al norte y 10 kg·m/s al oeste se suman como 30 kg·m/s; (c) una partícula con v = 10 m/s y p = 5 kg·m/s tiene masa 0.5 kg.",
+  tips: "El momento es vectorial; su magnitud nunca es negativa y los componentes perpendiculares se combinan con Pitágoras.",
+  videos: [{title: "Momento lineal", url: "https://www.youtube.com/watch?v=SMeiUbshy6I"}],
+  steps: [
+    {title: "a) Signo de la magnitud", body: "pₓ = mvₓ = −20 kg·m/s y pᵧ = 0, pero |p| = 20 kg·m/s; el signo negativo solo indica dirección."},
+    {title: "b) Suma vectorial", body: "p_total = (−10, 20) kg·m/s. |p_total| = √(10² + 20²) = 22.4 kg·m/s, no 30."},
+    {title: "c) Masa", body: "m = p/v = 5/10 = 0.5 kg; la afirmación es correcta."}
+  ],
+  answer: "(a) Incorrecto: la magnitud es +20 kg·m/s. (b) Incorrecto: la magnitud es 22.4 kg·m/s. (c) Correcto: m = 0.5 kg.",
+  diagram: "uaslp_momentum_vectors"
+},
+{
+  id: "uaslp-reg10-p05",
+  title: "UASLP Regularización 10 — Choque inelástico entre dos autos",
+  problem: "Un automóvil de 2000 kg se mueve a la derecha a 30 m/s y alcanza a otro de igual masa que va a la derecha a 10 m/s. Quedan unidos en el choque. Determine (a) la velocidad final y (b) la energía cinética perdida.",
+  tips: "Ambos autos se mueven en la misma dirección. Conserva el momento y compara las energías cinéticas antes y después.",
+  videos: [{title: "Colisiones — Ejemplos", url: "https://www.youtube.com/watch?v=95GzlW2_-Eg"}],
+  steps: [
+    {title: "Velocidad común", body: "v_f = (2000·30 + 2000·10)/(4000) = 20 m/s hacia la derecha."},
+    {title: "Energía inicial y final", body: "K_i = ½(2000)(30² + 10²) = 1.00 × 10⁶ J. K_f = ½(4000)(20²) = 8.00 × 10⁵ J."},
+    {title: "Energía perdida", body: "K_i − K_f = 2.00 × 10⁵ J."}
+  ],
+  answer: "(a) 20 m/s hacia la derecha. (b) 2.00 × 10⁵ J de energía cinética perdida.",
+  diagram: "uaslp_collision_1d"
+},
+{
+  id: "uaslp-tit2-p07",
+  title: "UASLP Título 2 — Choque frontal con un bloque que se detiene",
+  problem: "Un cuerpo de 5 kg se mueve a 4 m/s y choca frontalmente con otro de 10 kg que se mueve hacia él a 3 m/s. Si el bloque de 10 kg queda inmóvil después del choque, ¿cuál es la velocidad final del cuerpo de 5 kg?",
+  tips: "Toma como positiva la dirección inicial del cuerpo de 5 kg y conserva el momento lineal.",
+  videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
+  steps: [
+    {title: "Momento inicial", body: "p_i = 5(4) + 10(−3) = −10 kg·m/s."},
+    {title: "Usar el estado final conocido", body: "−10 = 5v_f + 10(0), por lo que v_f = −2.0 m/s."}
+  ],
+  answer: "2.0 m/s en sentido contrario a la velocidad inicial del cuerpo de 5 kg.",
+  diagram: "uaslp_collision_1d"
 }
 ]
 };
@@ -5041,6 +5178,47 @@ function svgUaslpSpringTrackSketch() { return `<svg viewBox="0 0 360 210" xmlns=
   <text x="38" y="47" fill="#cbd5e1" font-size="10">A, h</text><text x="286" y="194" fill="#fbbf24" font-size="10">resorte</text>
 </svg>`; }
 
+function svgUaslpCollision2DSketch() { return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dos cuerpos que chocan en direcciones perpendiculares y quedan unidos">
+  <line x1="28" y1="150" x2="330" y2="150" stroke="#64748b" stroke-width="2"/><line x1="180" y1="195" x2="180" y2="20" stroke="#64748b" stroke-width="2"/>
+  <rect x="70" y="126" width="46" height="38" rx="5" fill="#38bdf8"/><line x1="116" y1="145" x2="164" y2="145" stroke="#38bdf8" stroke-width="3"/><polygon points="164,145 152,139 152,151" fill="#38bdf8"/>
+  <rect x="158" y="48" width="44" height="38" rx="5" fill="#fbbf24"/><line x1="180" y1="88" x2="180" y2="132" stroke="#fbbf24" stroke-width="3"/><polygon points="180,132 174,120 186,120" fill="#fbbf24"/>
+  <text x="60" y="117" fill="#38bdf8" font-size="10">este</text><text x="190" y="42" fill="#fbbf24" font-size="10">norte</text><text x="210" y="179" fill="#cbd5e1" font-size="10">momento por componentes</text>
+</svg>`; }
+
+function svgUaslpCollision1DSketch() { return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colisión unidimensional de dos bloques">
+  <line x1="25" y1="145" x2="335" y2="145" stroke="#64748b" stroke-width="3"/>
+  <rect x="80" y="93" width="58" height="46" rx="5" fill="#38bdf8"/><rect x="230" y="93" width="58" height="46" rx="5" fill="#fbbf24"/>
+  <line x1="138" y1="112" x2="194" y2="112" stroke="#34d399" stroke-width="3"/><polygon points="194,112 182,106 182,118" fill="#34d399"/>
+  <line x1="230" y1="128" x2="175" y2="128" stroke="#f87171" stroke-width="3"/><polygon points="175,128 187,122 187,134" fill="#f87171"/>
+  <text x="95" y="119" fill="#0f172a" font-size="12">m₁</text><text x="245" y="119" fill="#0f172a" font-size="12">m₂</text>
+</svg>`; }
+
+function svgUaslpMarblesSketch() { return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Canica móvil que choca elásticamente con una canica en reposo">
+  <line x1="30" y1="132" x2="330" y2="132" stroke="#64748b" stroke-width="3"/><circle cx="95" cy="112" r="20" fill="#38bdf8"/><circle cx="255" cy="112" r="20" fill="#fbbf24"/>
+  <line x1="116" y1="78" x2="195" y2="78" stroke="#34d399" stroke-width="3"/><polygon points="195,78 183,72 183,84" fill="#34d399"/>
+  <text x="59" y="57" fill="#38bdf8" font-size="11">v₀</text><text x="235" y="57" fill="#fbbf24" font-size="11">inicialmente en reposo</text>
+</svg>`; }
+
+function svgUaslpRecoilSketch() { return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Meteorito que impacta la Tierra y produce retroceso">
+  <circle cx="230" cy="112" r="48" fill="#38bdf8" opacity="0.8"/><path d="M199 93 Q213 79 229 94 Q243 82 260 98" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="72" cy="112" r="11" fill="#fbbf24"/><line x1="87" y1="112" x2="174" y2="112" stroke="#f87171" stroke-width="3"/><polygon points="174,112 162,106 162,118" fill="#f87171"/>
+  <line x1="280" y1="112" x2="190" y2="112" stroke="#34d399" stroke-width="3"/><polygon points="190,112 202,106 202,118" fill="#34d399"/>
+  <text x="45" y="85" fill="#fbbf24" font-size="10">meteorito</text><text x="200" y="175" fill="#cbd5e1" font-size="10">retroceso opuesto</text>
+</svg>`; }
+
+function svgUaslpBulletBallSketch() { return `<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bala que se incrusta en una pelota y ambas ascienden">
+  <circle cx="180" cy="120" r="33" fill="#fbbf24"/><line x1="180" y1="192" x2="180" y2="158" stroke="#38bdf8" stroke-width="5"/><polygon points="180,158 173,170 187,170" fill="#38bdf8"/>
+  <line x1="180" y1="80" x2="180" y2="30" stroke="#34d399" stroke-width="3"/><polygon points="180,30 174,42 186,42" fill="#34d399"/>
+  <text x="190" y="190" fill="#38bdf8" font-size="10">bala</text><text x="220" y="55" fill="#34d399" font-size="10">subida después del choque</text>
+</svg>`; }
+
+function svgUaslpMomentumVectorsSketch() { return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suma vectorial de momentos lineales perpendiculares">
+  <line x1="178" y1="188" x2="178" y2="25" stroke="#64748b" stroke-width="2"/><line x1="30" y1="130" x2="330" y2="130" stroke="#64748b" stroke-width="2"/>
+  <line x1="178" y1="130" x2="95" y2="130" stroke="#f87171" stroke-width="3"/><polygon points="95,130 108,124 108,136" fill="#f87171"/><text x="50" y="120" fill="#f87171" font-size="11">p oeste</text>
+  <line x1="178" y1="130" x2="178" y2="55" stroke="#38bdf8" stroke-width="3"/><polygon points="178,55 172,68 184,68" fill="#38bdf8"/><text x="186" y="62" fill="#38bdf8" font-size="11">p norte</text>
+  <line x1="178" y1="130" x2="115" y2="63" stroke="#34d399" stroke-width="3"/><polygon points="115,63 127,68 119,77" fill="#34d399"/><text x="75" y="58" fill="#34d399" font-size="11">resultante</text>
+</svg>`; }
+
 const diagramMap = {
   vectors: svgVectors, vectors4: svgVectors4, rocket: svgRocket, runner: svgRunner,
   xt_graph: svgXTGraph, vt_graph: svgVTGraph, three_phase: svgThreePhase,
@@ -5101,7 +5279,10 @@ const diagramMap = {
   uaslp_pump: svgUaslpPumpSketch, uaslp_ski_tow: svgUaslpSkiTowSketch,
   uaslp_bounce: svgUaslpBounceSketch, uaslp_cart_work: svgUaslpCartWorkSketch,
   uaslp_saw: svgUaslpSawSketch, uaslp_crane: svgUaslpCraneSketch,
-  uaslp_spring_track: svgUaslpSpringTrackSketch
+  uaslp_spring_track: svgUaslpSpringTrackSketch, uaslp_collision_2d: svgUaslpCollision2DSketch,
+  uaslp_collision_1d: svgUaslpCollision1DSketch, uaslp_marbles: svgUaslpMarblesSketch,
+  uaslp_recoil: svgUaslpRecoilSketch, uaslp_bullet_ball: svgUaslpBulletBallSketch,
+  uaslp_momentum_vectors: svgUaslpMomentumVectorsSketch
 };
 
 // ====== FLASHCARD DATA ======

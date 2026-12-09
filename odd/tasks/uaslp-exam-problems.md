@@ -21,9 +21,9 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 ## Tasks
 - T1 — S1–S3: Add vector, kinematics, and projectile exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `5de4c21`.
 - T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: partial (one figure needs clarification); commit: `a5be0d7`.
-- T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: pending.
-- T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: pending; commit: pending.
-- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: pending; commit: pending.
+- T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `80c038b`.
+- T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: pending.
+- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: in progress; commit: pending.
 
 ## Log
 
@@ -63,3 +63,15 @@ T3 is in progress on the feature branch. T2 remains partial only for the unreada
 
 ### L12 — T3 verified
 Added 10 work, energy, power, and spring cards. Structural smoke check passed: 56 total new cards, unique IDs, all required fields/steps, registered diagrams, valid direct video URL shapes, and all 115 original cards unchanged. Inline JavaScript syntax, `git diff --check`, and 10 numerical spot checks passed. NotebookLM source URLs were retrieved directly for the applicable work, energy, and power suggestions. Risk: item 6; feature-level independent verification remains planned.
+
+### L13 — T3 work-unit commit and native assessment
+Committed the T3 cards as `80c038b` (`feat: add UASLP work and energy exercises`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget` for the committed range from `main`. No review lifecycle was started.
+
+### L14 — T4 started
+T4 is in progress; momentum and collision cards are the remaining clear exam set.
+
+### L15 — T4 verified
+Added 10 momentum and collision cards. Structural smoke check passed: 66 total new cards, unique IDs, all required fields/steps, registered diagrams, valid direct video URL shapes, and all 115 original cards unchanged. Inline JavaScript syntax, `git diff --check`, and 13 numerical spot checks passed. NotebookLM direct URLs were retrieved for the relevant one- and two-dimensional collision lessons.
+
+### L16 — T5 started
+The final audit is in progress. One distinct source item (`tit2.jpeg` P5) remains deliberately omitted pending a clearer diagram; do not infer its force directions.
