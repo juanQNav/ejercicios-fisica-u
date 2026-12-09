@@ -23,7 +23,7 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: partial (one figure needs clarification); commit: `a5be0d7`.
 - T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `80c038b`.
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `6f07522`.
-- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: pending.
+- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: `b8682d9`.
 
 ## Log
 
@@ -84,3 +84,6 @@ The independent verifier found that `uaslp-reg4-p05` had the Earth's post-impact
 
 ### L19 — Final scope and targeted recheck
 The verifier's offline-only URL check could not re-fetch NotebookLM sources; the parent had already retrieved the direct source URLs with `get_source`. `node --test tests/uaslp-exam-problems.test.js` passes all three focused regression checks, including the corrected meteorite direction and diagram. `git diff --check` passes. T5 remains partial until the user clarifies the unreadable `tit2.jpeg` P5 diagram; the feature currently contains 66 of 67 distinct source problems.
+
+### L20 — Correction commit and native assessment
+Committed the meteorite direction/diagram correction and regression tests as `b8682d9` (`fix: correct meteorite recoil direction`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget` for the committed range from `main`. No review lifecycle was started.
