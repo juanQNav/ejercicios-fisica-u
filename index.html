@@ -2532,6 +2532,217 @@ const exercises = {
   ],
   answer: "(a) 3.34 m/s horizontalmente. (b) 50.8° bajo la horizontal.",
   diagram: "uaslp_projectile"
+},
+{
+  id: "uaslp-reg1-p05",
+  title: "UASLP Regularización 1 — Máquina de Atwood con fricción",
+  problem: "Un bloque de 5 kg sobre una mesa horizontal (μₖ = 0.20) está unido por una cuerda ligera, que pasa por una polea ligera sin fricción, a un bloque colgante de 9 kg. Al liberar el sistema del reposo, determine la tensión y la aceleración de cada bloque.",
+  tips: "El bloque de 9 kg desciende y el de 5 kg se mueve hacia la polea. La fricción cinética se opone al movimiento del bloque sobre la mesa.",
+  videos: [{title: "Problema 6.65 — sistema de dos bloques y polea", url: "https://www.youtube.com/watch?v=Eei_805fsLc"}],
+  steps: [
+    {title: "Fricción y ecuaciones", body: "fₖ = μₖm₁g = 0.20(5)(9.80) = 9.80 N. Para la mesa: T − fₖ = 5a. Para el bloque colgante: 9g − T = 9a."},
+    {title: "Aceleración", body: "Al sumar las ecuaciones, a = (9g − fₖ)/(5 + 9) = (88.2 − 9.80)/14 = 5.60 m/s²."},
+    {title: "Tensión", body: "T = 5a + fₖ = 5(5.60) + 9.80 = 37.8 N."}
+  ],
+  answer: "a = 5.60 m/s² (bloque de 9 kg hacia abajo); T = 37.8 N.",
+  diagram: "uaslp_atwood"
+},
+{
+  id: "uaslp-reg2-p02",
+  title: "UASLP Regularización 2 — Gravedad artificial en una estación espacial",
+  problem: "Una estación espacial en forma de anillo tiene 400 m de diámetro y gira para producir una aceleración centrípeta de 9.8 m/s² en sus ocupantes. ¿Cuántas revoluciones por minuto necesita?",
+  tips: "El radio es la mitad del diámetro. Relaciona aceleración centrípeta con velocidad angular y convierte de rad/s a rpm.",
+  videos: [],
+  steps: [
+    {title: "Encontrar la velocidad angular", body: "r = 200 m y a_c = ω²r; por tanto ω = √(9.8/200) = 0.221 rad/s."},
+    {title: "Convertir a revoluciones por minuto", body: "rpm = ω(60)/(2π) = 0.221(60)/(2π) = 2.11 rpm."}
+  ],
+  answer: "2.11 rpm.",
+  diagram: "uaslp_satellite"
+},
+{
+  id: "uaslp-reg3-p04",
+  title: "UASLP Regularización 3 — Tensión en una nave que acelera",
+  problem: "Un instrumento de 6.50 kg cuelga de un alambre vertical dentro de una nave espacial. La nave parte del reposo y alcanza 276 m de altura en 15.0 s con aceleración constante. Determine la fuerza que el alambre ejerce sobre el instrumento.",
+  tips: "Usa el desplazamiento desde el reposo para hallar la aceleración; la tensión sostiene el peso y acelera el instrumento hacia arriba.",
+  videos: [],
+  steps: [
+    {title: "Aceleración", body: "276 = ½a(15.0²), así que a = 552/225 = 2.45 m/s²."},
+    {title: "Segunda ley de Newton", body: "T − mg = ma; T = 6.50(9.80 + 2.45) = 79.6 N."}
+  ],
+  answer: "79.6 N hacia arriba.",
+  diagram: "uaslp_spaceship"
+},
+{
+  id: "uaslp-reg4-p03",
+  title: "UASLP Regularización 4 — Ángulo para que resbalen los huevos",
+  problem: "El coeficiente de fricción estática entre teflón y huevos revueltos es aproximadamente 0.04. ¿Cuál es el ángulo mínimo desde la horizontal que hará que los huevos resbalen al inclinar la sartén?",
+  tips: "En el umbral de deslizamiento, la componente del peso paralela a la sartén iguala la fricción estática máxima.",
+  videos: [],
+  steps: [
+    {title: "Condición de deslizamiento inminente", body: "mg sinθ = μₛN y N = mg cosθ."},
+    {title: "Despejar el ángulo", body: "tanθ = μₛ = 0.04; θ = tan⁻¹(0.04) = 2.29°."}
+  ],
+  answer: "θ_min ≈ 2.3° sobre la horizontal.",
+  diagram: "uaslp_incline"
+},
+{
+  id: "uaslp-reg4-p04",
+  title: "UASLP Regularización 4 — Piedra sobre un resorte vertical",
+  problem: "Una piedra de 7.94 kg comprime 10.2 cm un resorte vertical. (a) Calcule k. (b) La piedra se empuja 28.6 cm adicionales hacia abajo y se suelta; calcule la energía elástica almacenada. (c) ¿A qué altura sobre la posición más baja subirá?",
+  tips: "La compresión total al soltarla es 10.2 + 28.6 = 38.8 cm. En el punto más alto, toda la energía inicial del resorte se convirtió en energía gravitatoria.",
+  videos: [{title: "Problema 6.47 — trabajo y energía con resorte", url: "https://www.youtube.com/watch?v=qYkhJQ87Dwg"}],
+  steps: [
+    {title: "Constante del resorte", body: "En equilibrio mg = kx, de modo que k = (7.94)(9.80)/0.102 = 763 N/m."},
+    {title: "Energía antes de soltar", body: "x_total = 0.102 + 0.286 = 0.388 m. U_s = ½kx_total² = ½(763)(0.388²) = 57.4 J."},
+    {title: "Altura máxima", body: "Tomando la posición más baja como referencia: mgh = U_s. h = 57.4/[7.94(9.80)] = 0.737 m."}
+  ],
+  answer: "(a) k ≈ 763 N/m. (b) U_s ≈ 57.4 J. (c) h ≈ 0.737 m sobre la posición más baja.",
+  diagram: "uaslp_spring"
+},
+{
+  id: "uaslp-reg5-p01",
+  title: "UASLP Regularización 5 — Aceleración de un satélite",
+  problem: "Un satélite se mueve alrededor de la Tierra en una órbita circular uniforme. ¿Cuál afirmación es correcta? (a) Su aceleración es cero porque su rapidez es constante. (b) Su aceleración es cero porque su velocidad es constante. (c) Su rapidez varía porque su aceleración es constante. (d) rapidez y velocidad son constantes. (e) aceleración y velocidad son ambas no constantes.",
+  tips: "Rapidez es escalar; velocidad y aceleración son vectores. En movimiento circular uniforme cambian sus direcciones.",
+  videos: [],
+  steps: [
+    {title: "Velocidad", body: "La magnitud de la velocidad (rapidez) es constante, pero su dirección cambia continuamente; por eso el vector velocidad no es constante."},
+    {title: "Aceleración centrípeta", body: "La aceleración apunta hacia el centro. Su dirección también gira con el satélite, así que el vector aceleración cambia aunque su magnitud sea constante."}
+  ],
+  answer: "e) La aceleración y la velocidad vectorial son ambas no constantes.",
+  diagram: "uaslp_satellite"
+},
+{
+  id: "uaslp-reg5-p04",
+  title: "UASLP Regularización 5 — Tensión en una polea con masa colgante",
+  problem: "Un bloque de 4 kg reposa sobre una superficie horizontal sin fricción y está unido, mediante una cuerda ligera sobre una polea ideal, a un bloque colgante de masa m. Al soltarlos, la tensión es 10 N. Determine (a) la aceleración y (b) la masa m.",
+  tips: "La tensión es la fuerza horizontal neta sobre el bloque de 4 kg. Para el bloque colgante, el peso supera la tensión.",
+  videos: [{title: "Problema 6.65 — sistema de dos bloques y polea", url: "https://www.youtube.com/watch?v=Eei_805fsLc"}],
+  steps: [
+    {title: "Aceleración del bloque de 4 kg", body: "T = m₁a, así que a = 10/4 = 2.50 m/s²."},
+    {title: "Masa colgante", body: "mg − T = ma; m(g − a) = T. Entonces m = 10/(9.80 − 2.50) = 1.37 kg."}
+  ],
+  answer: "(a) 2.50 m/s². (b) m ≈ 1.37 kg.",
+  diagram: "uaslp_atwood"
+},
+{
+  id: "uaslp-reg7-p03",
+  title: "UASLP Regularización 7 — Disco de hockey que se detiene por fricción",
+  problem: "Un palo golpea un disco de hockey de 0.15 kg y le da una rapidez inicial de 10 m/s. El coeficiente de fricción cinética entre el hielo y el disco es 0.10. ¿Qué distancia recorre antes de detenerse?",
+  tips: "La fuerza de fricción produce una desaceleración de magnitud μₖg. La masa se cancela.",
+  videos: [{title: "Problema 6.31 — trabajo y energía al frenar", url: "https://www.youtube.com/watch?v=jSfSGX40xAU"}],
+  steps: [
+    {title: "Aceleración por fricción", body: "a = −μₖg = −0.10(9.80) = −0.980 m/s²."},
+    {title: "Distancia de frenado", body: "0 = v₀² + 2aΔx; Δx = 10²/[2(0.980)] = 51.0 m."}
+  ],
+  answer: "51.0 m.",
+  diagram: "uaslp_friction"
+},
+{
+  id: "uaslp-reg7-p05",
+  title: "UASLP Regularización 7 — Bloque que desliza por un plano sin fricción",
+  problem: "Un bloque de 1 kg se libera desde el reposo en la parte alta de un plano inclinado 30° sin fricción. Calcule su aceleración y realice el diagrama de fuerzas.",
+  tips: "El peso se descompone en mg sinθ paralelo al plano y mg cosθ perpendicular. La normal cancela la componente perpendicular.",
+  videos: [{title: "Problema 6.11 — trabajo sobre un plano inclinado", url: "https://www.youtube.com/watch?v=ljdVokfsvek"}],
+  steps: [
+    {title: "Fuerzas paralelas al plano", body: "La componente que acelera el bloque cuesta abajo es mg sin30°. No hay fricción."},
+    {title: "Segunda ley de Newton", body: "ma = mg sin30°, por lo que a = g sin30° = 9.80(0.5) = 4.90 m/s²."}
+  ],
+  answer: "4.90 m/s² cuesta abajo. El diagrama de cuerpo libre incluye mg hacia abajo y N perpendicular al plano.",
+  diagram: "uaslp_incline"
+},
+{
+  id: "uaslp-reg8-p02",
+  title: "UASLP Título/Regularización 8 — Caja que baja una rampa a velocidad constante",
+  problem: "Hay que bajar una caja fuerte de 2000 N a velocidad constante por una rampa de 4 m de longitud desde un camión de 2 m de altura. Si μₖ = 0.30, determine (a) si hay que empujar o retener la caja y (b) la fuerza paralela necesaria.",
+  tips: "La rampa forma 30° porque sinθ = 2/4. Compara la componente del peso cuesta abajo con la fricción cuesta arriba.",
+  videos: [{title: "Problema 6.23 — trabajo y energía con fricción en una rampa", url: "https://www.youtube.com/watch?v=eyEEV9nT5vI"}],
+  steps: [
+    {title: "Componentes del peso y fricción", body: "W∥ = 2000sin30° = 1000 N cuesta abajo. N = 2000cos30° = 1732 N; fₖ = μₖN = 520 N cuesta arriba."},
+    {title: "Fuerza para velocidad constante", body: "Sin intervención, la caja aceleraría cuesta abajo con fuerza neta 1000 − 520 = 480 N. Para mantener velocidad constante hay que aplicar esa fuerza cuesta arriba."}
+  ],
+  answer: "(a) Hay que retener la caja. (b) 480 N aproximadamente, paralela y cuesta arriba.",
+  diagram: "uaslp_incline"
+},
+{
+  id: "uaslp-reg9-p02",
+  title: "UASLP Regularización 9 — Tensión en la cuerda superior",
+  problem: "Un objeto A de 1 kg cuelga en reposo de la cuerda ideal A, sujeta al techo. Un objeto B de 2 kg cuelga en reposo de la cuerda B, conectada debajo de A. Determine la tensión de la cuerda A.",
+  tips: "La cuerda superior sostiene ambos objetos; considera el sistema completo o suma las tensiones en equilibrio.",
+  videos: [],
+  steps: [
+    {title: "Diagrama de cuerpo libre del sistema", body: "La tensión superior T_A equilibra los pesos de A y B: T_A − (m_A + m_B)g = 0."},
+    {title: "Calcular la tensión", body: "T_A = (1 + 2)(9.80) = 29.4 N."}
+  ],
+  answer: "T_A = 29.4 N.",
+  diagram: "uaslp_hanging_masses"
+},
+{
+  id: "uaslp-reg9-p04",
+  title: "UASLP Regularización 9 — Normal en un plano inclinado",
+  problem: "Verdadero o falso: la magnitud de la fuerza normal sobre una caja en un plano inclinado es igual al peso de la caja. Explique.",
+  tips: "La normal equilibra solo la componente del peso perpendicular a la superficie, no necesariamente el peso completo.",
+  videos: [],
+  steps: [
+    {title: "Descomponer el peso", body: "Para una inclinación θ, la componente perpendicular del peso es mg cosθ."},
+    {title: "Comparar con la normal", body: "Si no hay otras fuerzas perpendiculares, N = mg cosθ. Para θ > 0, cosθ < 1, por lo que N < mg."}
+  ],
+  answer: "Falso para un plano inclinado: N = mg cosθ (si no hay otras fuerzas perpendiculares). Solo en una superficie horizontal N = mg.",
+  diagram: "uaslp_incline"
+},
+{
+  id: "uaslp-reg10-p03",
+  title: "UASLP Regularización 10 — Aceleración por dos fuerzas",
+  problem: "Un objeto de 4 kg, inicialmente en reposo, está sometido a F₁ = (2i − 3j) N y F₂ = (4i − 11j) N. Determine (a) el vector aceleración y (b) su magnitud.",
+  tips: "Suma las fuerzas como vectores y divide cada componente de la fuerza neta entre la masa.",
+  videos: [],
+  steps: [
+    {title: "Fuerza neta", body: "F_net = (2 + 4)i + (−3 − 11)j = (6i − 14j) N."},
+    {title: "Aceleración vectorial y magnitud", body: "a = F_net/m = (1.50i − 3.50j) m/s². |a| = √(1.50² + 3.50²) = 3.81 m/s²."}
+  ],
+  answer: "(a) a = (1.50i − 3.50j) m/s². (b) |a| = 3.81 m/s².",
+  diagram: "uaslp_vectors"
+},
+{
+  id: "uaslp-reg10-p04",
+  title: "UASLP Regularización 10 — Bloque que sube una rampa con fricción",
+  problem: "Un bloque de 150 g sube una rampa a 7 m/s. La rampa está a 25° sobre la horizontal y μₖ = 0.23. ¿Qué distancia recorre sobre la rampa antes de detenerse?",
+  tips: "Mientras sube, tanto la componente del peso como la fricción apuntan cuesta abajo.",
+  videos: [{title: "Problema 6.23 — trabajo y energía con fricción en una rampa", url: "https://www.youtube.com/watch?v=eyEEV9nT5vI"}],
+  steps: [
+    {title: "Aceleración cuesta abajo", body: "a = −g(sin25° + μₖcos25°) = −9.80(0.4226 + 0.23·0.9063) = −6.18 m/s²."},
+    {title: "Distancia hasta detenerse", body: "0 = v₀² + 2aΔx. Δx = 7²/[2(6.18)] = 3.96 m."}
+  ],
+  answer: "3.96 m cuesta arriba desde el punto de partida.",
+  diagram: "uaslp_incline"
+},
+{
+  id: "uaslp-extra-p03",
+  title: "UASLP Extraordinario — Distancia mínima de frenado",
+  problem: "Un automóvil viaja a 100 km/h por una autopista horizontal. Si μₖ = 0.25 entre la carretera y los neumáticos, ¿cuál es la distancia mínima para detenerse?",
+  tips: "Convierte la rapidez a m/s. En una superficie horizontal, la desaceleración de frenado tiene magnitud μₖg.",
+  videos: [{title: "Problema 6.31 — trabajo y energía al frenar", url: "https://www.youtube.com/watch?v=jSfSGX40xAU"}],
+  steps: [
+    {title: "Convertir rapidez y encontrar desaceleración", body: "v₀ = 100/3.6 = 27.78 m/s. a = −μₖg = −0.25(9.80) = −2.45 m/s²."},
+    {title: "Distancia de frenado", body: "0 = v₀² + 2aΔx; Δx = 27.78²/[2(2.45)] = 157.5 m."}
+  ],
+  answer: "Aproximadamente 158 m.",
+  diagram: "uaslp_braking"
+},
+{
+  id: "uaslp-reg2-p01",
+  title: "UASLP Regularización 2 — Tensiones y masa en equilibrio",
+  problem: "Determine las tensiones T₁ y T₂ y la masa desconocida del sistema en equilibrio mostrado: una fuerza de 80 N apunta hacia arriba y a la derecha a 60° sobre la horizontal; la cuerda T₁ va desde el nudo hacia la pared, a 60° de la vertical; T₂ sostiene la masa verticalmente.",
+  tips: "En el nudo, T₁ tira hacia la pared (abajo-izquierda), la fuerza de 80 N apunta arriba-derecha y T₂ tira hacia abajo.",
+  videos: [],
+  steps: [
+    {title: "Equilibrio horizontal", body: "80cos60° − T₁sin60° = 0; por tanto T₁ = 40/sin60° = 46.2 N."},
+    {title: "Equilibrio vertical", body: "80sin60° − T₁cos60° − T₂ = 0. T₂ = 69.3 − 23.1 = 46.2 N."},
+    {title: "Masa suspendida", body: "T₂ = mg; m = 46.2/9.80 = 4.71 kg."}
+  ],
+  answer: "T₁ = 46.2 N; T₂ = 46.2 N; m = 4.71 kg.",
+  diagram: "uaslp_reg2_equilibrium"
 }
 ]
 };
@@ -4584,6 +4795,63 @@ function svgUaslpBrakingSketch() { return `<svg viewBox="0 0 360 180" xmlns="htt
   <text x="118" y="48" fill="#f87171" font-size="12">a opuesta a v</text><text x="245" y="111" fill="#cbd5e1" font-size="11">Δx</text>
 </svg>`; }
 
+function svgUaslpAtwoodSketch() { return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dos bloques unidos por una cuerda sobre una polea">
+  <line x1="25" y1="150" x2="235" y2="150" stroke="#64748b" stroke-width="3"/><rect x="70" y="106" width="62" height="42" rx="4" fill="#38bdf8"/><text x="89" y="132" fill="#0f172a">m₁</text>
+  <line x1="132" y1="127" x2="260" y2="127" stroke="#fbbf24" stroke-width="2"/><path d="M260 127 A28 28 0 0 1 288 155" fill="none" stroke="#fbbf24" stroke-width="2"/><line x1="288" y1="155" x2="288" y2="176" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="264" y="176" width="48" height="30" rx="4" fill="#f87171"/><text x="278" y="196" fill="#0f172a">m₂</text><text x="70" y="85" fill="#cbd5e1" font-size="11">mesa / fricción según el problema</text>
+</svg>`; }
+
+function svgUaslpSatelliteSketch() { return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Movimiento circular con aceleración centrípeta">
+  <circle cx="180" cy="108" r="66" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="180" cy="108" r="14" fill="#fbbf24"/><text x="166" y="112" fill="#0f172a" font-size="9">centro</text>
+  <circle cx="246" cy="108" r="8" fill="#f87171"/><line x1="246" y1="108" x2="192" y2="108" stroke="#34d399" stroke-width="3"/><polygon points="192,108 204,102 204,114" fill="#34d399"/>
+  <line x1="246" y1="108" x2="246" y2="56" stroke="#fbbf24" stroke-width="2"/><polygon points="246,56 241,67 251,67" fill="#fbbf24"/>
+  <text x="197" y="99" fill="#34d399" font-size="10">a_c</text><text x="252" y="60" fill="#fbbf24" font-size="10">v</text>
+</svg>`; }
+
+function svgUaslpSpaceshipSketch() { return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Instrument colgado dentro de una nave que acelera hacia arriba">
+  <rect x="65" y="38" width="230" height="132" rx="10" fill="none" stroke="#64748b" stroke-width="3"/><line x1="180" y1="40" x2="180" y2="100" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="160" y="100" width="40" height="38" rx="4" fill="#38bdf8"/><text x="169" y="124" fill="#0f172a">m</text>
+  <line x1="180" y1="190" x2="180" y2="163" stroke="#34d399" stroke-width="3"/><polygon points="180,163 174,176 186,176" fill="#34d399"/><text x="190" y="185" fill="#34d399">a↑</text>
+</svg>`; }
+
+function svgUaslpInclineSketch() { return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloque y fuerzas sobre un plano inclinado">
+  <line x1="45" y1="170" x2="315" y2="170" stroke="#64748b" stroke-width="2"/><line x1="70" y1="165" x2="280" y2="55" stroke="#64748b" stroke-width="4"/>
+  <rect x="166" y="96" width="48" height="36" rx="4" transform="rotate(-27.6 190 114)" fill="#38bdf8"/>
+  <line x1="190" y1="114" x2="190" y2="175" stroke="#f87171" stroke-width="2"/><polygon points="190,175 185,164 195,164" fill="#f87171"/><text x="197" y="172" fill="#f87171" font-size="11">mg</text>
+  <line x1="190" y1="114" x2="165" y2="65" stroke="#34d399" stroke-width="2"/><polygon points="165,65 164,78 175,72" fill="#34d399"/><text x="145" y="61" fill="#34d399" font-size="11">N</text>
+  <text x="54" y="108" fill="#fbbf24" font-size="10">fₖ opuesta al movimiento (si aplica)</text>
+</svg>`; }
+
+function svgUaslpSpringSketch() { return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Masa que comprime un resorte vertical">
+  <line x1="120" y1="28" x2="240" y2="28" stroke="#94a3b8" stroke-width="5"/><path d="M180 30 L164 48 L196 66 L164 84 L196 102 L180 120" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="145" y="120" width="70" height="54" rx="5" fill="#38bdf8"/><text x="172" y="151" fill="#0f172a">m</text>
+  <line x1="260" y1="120" x2="260" y2="172" stroke="#f87171" stroke-width="2"/><polygon points="260,172 255,160 265,160" fill="#f87171"/><text x="270" y="153" fill="#f87171" font-size="11">x</text>
+  <line x1="110" y1="187" x2="250" y2="187" stroke="#64748b" stroke-width="3"/>
+</svg>`; }
+
+function svgUaslpFrictionSketch() { return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloque que se desliza sobre una superficie con fricción">
+  <line x1="30" y1="145" x2="330" y2="145" stroke="#64748b" stroke-width="3"/><rect x="130" y="96" width="72" height="46" rx="5" fill="#38bdf8"/>
+  <line x1="204" y1="112" x2="278" y2="112" stroke="#34d399" stroke-width="3"/><polygon points="278,112 265,105 265,119" fill="#34d399"/>
+  <line x1="128" y1="128" x2="65" y2="128" stroke="#f87171" stroke-width="3"/><polygon points="65,128 78,121 78,135" fill="#f87171"/>
+  <text x="276" y="108" fill="#34d399" font-size="11">v</text><text x="58" y="120" fill="#f87171" font-size="11">fₖ</text>
+</svg>`; }
+
+function svgUaslpHangingMassesSketch() { return `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dos masas suspendidas en serie por cuerdas">
+  <line x1="110" y1="35" x2="250" y2="35" stroke="#94a3b8" stroke-width="5"/><line x1="180" y1="37" x2="180" y2="82" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="145" y="82" width="70" height="42" rx="4" fill="#38bdf8"/><text x="174" y="108" fill="#0f172a">A</text>
+  <line x1="180" y1="124" x2="180" y2="155" stroke="#34d399" stroke-width="3"/><rect x="145" y="155" width="70" height="42" rx="4" fill="#fbbf24"/><text x="174" y="181" fill="#0f172a">B</text>
+  <text x="222" y="70" fill="#fbbf24" font-size="10">T_A</text><text x="222" y="146" fill="#34d399" font-size="10">T_B</text>
+</svg>`; }
+
+function svgUaslpReg2Equilibrium() { return `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nudo en equilibrio con cuerda inclinada, fuerza de 80 N y masa suspendida">
+  <line x1="35" y1="30" x2="35" y2="185" stroke="#64748b" stroke-width="5"/><line x1="35" y1="30" x2="320" y2="30" stroke="#64748b" stroke-width="5"/>
+  <circle cx="185" cy="105" r="6" fill="#e2e8f0"/><line x1="90" y1="160" x2="185" y2="105" stroke="#fbbf24" stroke-width="3"/><line x1="185" y1="105" x2="265" y2="30" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="185" y1="105" x2="185" y2="170" stroke="#34d399" stroke-width="3"/><rect x="158" y="170" width="54" height="38" rx="4" fill="#f87171"/><text x="179" y="194" fill="#0f172a">m</text>
+  <line x1="185" y1="105" x2="120" y2="143" stroke="#fbbf24" stroke-width="2"/><polygon points="120,143 133,142 127,132" fill="#fbbf24"/><text x="92" y="121" fill="#fbbf24" font-size="11">T₁</text>
+  <line x1="185" y1="105" x2="236" y2="57" stroke="#38bdf8" stroke-width="2"/><polygon points="236,57 223,61 231,69" fill="#38bdf8"/><text x="237" y="77" fill="#38bdf8" font-size="11">80 N</text>
+  <text x="175" y="143" fill="#34d399" font-size="11">T₂</text><text x="78" y="163" fill="#cbd5e1" font-size="10">60° a la vertical</text><text x="224" y="45" fill="#cbd5e1" font-size="10">60°</text>
+</svg>`; }
+
 const diagramMap = {
   vectors: svgVectors, vectors4: svgVectors4, rocket: svgRocket, runner: svgRunner,
   xt_graph: svgXTGraph, vt_graph: svgVTGraph, three_phase: svgThreePhase,
@@ -4636,7 +4904,11 @@ const diagramMap = {
   uaslp_reg2_vectors: svgUaslpReg2Vectors, uaslp_extra_vectors: svgUaslpExtraVectors,
   uaslp_motion: svgUaslpMotionSketch, uaslp_pursuit: svgUaslpPursuitSketch,
   uaslp_projectile: svgUaslpProjectileSketch, uaslp_valley: svgUaslpValleySketch,
-  uaslp_braking: svgUaslpBrakingSketch
+  uaslp_braking: svgUaslpBrakingSketch, uaslp_atwood: svgUaslpAtwoodSketch,
+  uaslp_satellite: svgUaslpSatelliteSketch, uaslp_spaceship: svgUaslpSpaceshipSketch,
+  uaslp_incline: svgUaslpInclineSketch, uaslp_spring: svgUaslpSpringSketch,
+  uaslp_friction: svgUaslpFrictionSketch, uaslp_hanging_masses: svgUaslpHangingMassesSketch,
+  uaslp_reg2_equilibrium: svgUaslpReg2Equilibrium
 };
 
 // ====== FLASHCARD DATA ======

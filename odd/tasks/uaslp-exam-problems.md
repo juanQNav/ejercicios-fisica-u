@@ -6,7 +6,7 @@
 ### S1 — Problems from the supplied exams
 User request: "Utiliza las imagenes de @docs/ para que añadas nuevos problemas, resuelvelos como lo has hecho con los otros."
 Acceptance: Add every distinct, legible problem from the 13 supplied scans to a dedicated UASLP exam section. Preserve the exam/problem source in each title or statement. Exclude exact duplicate scans/problems (`reg1`/`reg6`, `reg8`/`tit1`, and `reg2` P2/`reg3` P6) rather than creating duplicate cards; retain distinct variants even when they share a topic. Ignore student handwriting and marks. Do not invent unreadable values.
-Checks: Confirm the 66-card source inventory, unique exercise IDs, complete card fields, and source/duplicate mapping.
+Checks: Confirm the 67-card source inventory, unique exercise IDs, complete card fields, and source/duplicate mapping.
 
 ### S2 — Worked solutions and diagrams
 User request: "resuelvelos como lo has hecho con los otros."
@@ -19,8 +19,8 @@ Acceptance: Use relevant video sources from NotebookLM only when their original 
 Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source; otherwise leave the optional video list empty.
 
 ## Tasks
-- T1 — S1–S3: Add vector, kinematics, and projectile exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: pending.
-- T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: pending; commit: pending.
+- T1 — S1–S3: Add vector, kinematics, and projectile exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `5de4c21`.
+- T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: partial (one figure needs clarification); commit: pending.
 - T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: pending; commit: pending.
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: pending; commit: pending.
 - T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: pending; commit: pending.
@@ -32,7 +32,7 @@ Utiliza las imagenes de @docs/ para que añadas nuevos problemas, resuelvelos co
 recuerda que te puede apoyar de notebook lm para encontrar la lista de videos que pueden ser sugeridos.
 
 ### L2 — Exploration and scope
-The 13 scans contain 66 distinct problem statements after excluding the exact duplicate exam pairs and the repeated space-station problem. Existing exercise data and rendering live in `index.html`; cards are grouped by keys in `exercises`, diagrams use registered SVG generators, and video links are optional. `docs/` is pre-existing untracked user material and must not be staged or modified.
+The 13 scans contain 67 distinct problem statements after excluding the exact duplicate exam pairs and the repeated space-station problem. Existing exercise data and rendering live in `index.html`; cards are grouped by keys in `exercises`, diagrams use registered SVG generators, and video links are optional. `docs/` is pre-existing untracked user material and must not be staged or modified.
 
 ### L3 — NotebookLM video-source research
 NotebookLM source retrieval verified direct URLs for relevant work/energy/power and momentum/collision videos. The broad “Videos FISICA” notebook has no matching sources for several requested topics; only attach links whose exact source title and URL are directly retrieved. Risk: item 6 (authored numerical solutions need independent correctness review; no existing automated physics-answer oracle).
@@ -42,3 +42,15 @@ T1 is in progress on the feature branch. Source scans are transcribed; exact dup
 
 ### L5 — T1 verified
 Added 30 vector, kinematics, and projectile cards. Structural smoke check passed: 30 new cards, all required fields and nonempty steps, unique IDs, all referenced diagrams registered, and all 115 pre-existing cards unchanged. Inline JavaScript syntax and `git diff --check` passed. Thirteen independent numerical spot checks passed. Risk: item 6 (numerical worked solutions have no existing automated correctness oracle); one feature-level independent verification remains planned.
+
+### L6 — T1 work-unit commit
+Committed the first 30 cards, their nine schematic SVGs, and the feature task document as `5de4c21` (`feat: add UASLP vector and motion exercises`). The 517-line commit is larger than the advisory 400-line planning heuristic because the coherent T1 scope contains 30 complete worked cards.
+
+### L7 — Native assessment limitation and T2 start
+RDD is globally enabled. `gentle-ai review assess --cwd . --agent opencode --base-ref main --committed-only --json` exited nonzero with `unassessable` because the 13 user-supplied `docs/*.jpeg` files are untracked. The exact STATUS returned `collect/intended_untracked_selection_required`; its named capture operation `external.select_intended_untracked` is not available in this runtime. No review was started and no PASS is claimed. Preserve `docs/` as source-only and continue independent authorized work; retry no review lifecycle from prose. T2 is now in progress.
+
+### L8 — Inventory count correction
+Recounted the unique exam/problem pairs directly from the transcribed lists: the correct total is 67, not 66. The earlier exploration summary undercounted by one; the exact duplicate scan pairs and repeated station problem are still excluded.
+
+### L9 — T2 verified and blocked on one source figure
+Added 16 force, equilibrium, circular-motion, pulley, and friction cards. Structural smoke check passed: 46 total new cards, unique IDs, all required fields/steps, registered diagrams, verified direct video URL shapes, and all 115 original cards unchanged. Inline JavaScript syntax, `git diff --check`, and 18 numerical spot checks passed. `tit2.jpeg` P5 remains omitted: its force labels/directions cannot be read confidently, so no values are invented. Risk: item 6; feature-level independent verification remains planned.
