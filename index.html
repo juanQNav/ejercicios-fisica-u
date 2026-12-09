@@ -2929,9 +2929,9 @@ const exercises = {
   steps: [
     {title: "Momento inicial", body: "p_i = (2000)(120) = 2.40 × 10⁵ kg·m/s en la dirección del meteorito."},
     {title: "Velocidad común tras el impacto", body: "v_f = p_i/(M_T + m) ≈ (2.40 × 10⁵)/(5.98 × 10²⁴) = 4.01 × 10⁻²⁰ m/s."},
-    {title: "Dirección de retroceso", body: "El signo de la velocidad terrestre es opuesto al momento del meteorito para que el centro de masa permanezca en reposo."}
+    {title: "Dirección del movimiento conjunto", body: "El momento total inicial apunta en la dirección del meteorito. Como el meteorito queda incorporado, la Tierra y el meteorito se mueven juntos en esa misma dirección."}
   ],
-  answer: "La Tierra retrocede a aproximadamente 4.01 × 10⁻²⁰ m/s, opuesta al movimiento del meteorito.",
+  answer: "La Tierra y el meteorito avanzan juntos a aproximadamente 4.01 × 10⁻²⁰ m/s en la dirección original del meteorito.",
   diagram: "uaslp_recoil"
 },
 {
@@ -5202,8 +5202,8 @@ function svgUaslpMarblesSketch() { return `<svg viewBox="0 0 360 190" xmlns="htt
 function svgUaslpRecoilSketch() { return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Meteorito que impacta la Tierra y produce retroceso">
   <circle cx="230" cy="112" r="48" fill="#38bdf8" opacity="0.8"/><path d="M199 93 Q213 79 229 94 Q243 82 260 98" fill="none" stroke="#0f172a" stroke-width="2"/>
   <circle cx="72" cy="112" r="11" fill="#fbbf24"/><line x1="87" y1="112" x2="174" y2="112" stroke="#f87171" stroke-width="3"/><polygon points="174,112 162,106 162,118" fill="#f87171"/>
-  <line x1="280" y1="112" x2="190" y2="112" stroke="#34d399" stroke-width="3"/><polygon points="190,112 202,106 202,118" fill="#34d399"/>
-  <text x="45" y="85" fill="#fbbf24" font-size="10">meteorito</text><text x="200" y="175" fill="#cbd5e1" font-size="10">retroceso opuesto</text>
+  <line x1="280" y1="112" x2="342" y2="112" stroke="#34d399" stroke-width="3"/><polygon points="342,112 330,106 330,118" fill="#34d399"/>
+  <text x="45" y="85" fill="#fbbf24" font-size="10">meteorito</text><text x="205" y="175" fill="#cbd5e1" font-size="10">misma dirección</text>
 </svg>`; }
 
 function svgUaslpBulletBallSketch() { return `<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bala que se incrusta en una pelota y ambas ascienden">

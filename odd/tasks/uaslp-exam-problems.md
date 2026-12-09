@@ -6,7 +6,7 @@
 ### S1 — Problems from the supplied exams
 User request: "Utiliza las imagenes de @docs/ para que añadas nuevos problemas, resuelvelos como lo has hecho con los otros."
 Acceptance: Add every distinct, legible problem from the 13 supplied scans to a dedicated UASLP exam section. Preserve the exam/problem source in each title or statement. Exclude exact duplicate scans/problems (`reg1`/`reg6`, `reg8`/`tit1`, and `reg2` P2/`reg3` P6) rather than creating duplicate cards; retain distinct variants even when they share a topic. Ignore student handwriting and marks. Do not invent unreadable values.
-Checks: Confirm the 67-card source inventory, unique exercise IDs, complete card fields, and source/duplicate mapping.
+Checks: Confirm all 67 distinct source problems and the duplicate mapping; add every legible problem, and leave an illegible item pending clarification rather than inventing its data. Verify unique IDs and complete card fields.
 
 ### S2 — Worked solutions and diagrams
 User request: "resuelvelos como lo has hecho con los otros."
@@ -22,8 +22,8 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T1 — S1–S3: Add vector, kinematics, and projectile exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `5de4c21`.
 - T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: partial (one figure needs clarification); commit: `a5be0d7`.
 - T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `80c038b`.
-- T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: pending.
-- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: in progress; commit: pending.
+- T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `6f07522`.
+- T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: pending.
 
 ## Log
 
@@ -75,3 +75,12 @@ Added 10 momentum and collision cards. Structural smoke check passed: 66 total n
 
 ### L16 — T5 started
 The final audit is in progress. One distinct source item (`tit2.jpeg` P5) remains deliberately omitted pending a clearer diagram; do not infer its force directions.
+
+### L17 — T4 work-unit commit and native assessment
+Committed the T4 cards as `6f07522` (`feat: add UASLP momentum and collision exercises`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget` for the committed range from `main`. No review lifecycle was started.
+
+### L18 — Independent verification correction
+The independent verifier found that `uaslp-reg4-p05` had the Earth's post-impact velocity pointing opposite the meteorite, contrary to momentum conservation. Corrected the worked step, answer, and recoil diagram so the combined Earth–meteorite moves in the meteorite's original direction. Added `tests/uaslp-exam-problems.test.js`; it failed against the incorrect answer (RED) and passed after the fix (GREEN). The verifier confirmed 66 implemented cards and the unique-ID/field/diagram structure; `tit2.jpeg` P5 remains pending because its force directions cannot be read safely.
+
+### L19 — Final scope and targeted recheck
+The verifier's offline-only URL check could not re-fetch NotebookLM sources; the parent had already retrieved the direct source URLs with `get_source`. `node --test tests/uaslp-exam-problems.test.js` passes all three focused regression checks, including the corrected meteorite direction and diagram. `git diff --check` passes. T5 remains partial until the user clarifies the unreadable `tit2.jpeg` P5 diagram; the feature currently contains 66 of 67 distinct source problems.
