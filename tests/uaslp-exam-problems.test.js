@@ -80,6 +80,17 @@ test("UASLP titles use the selected category-plus-topic format", () => {
   }
 });
 
+test("exercise headers expand reg/tit IDs without showing the UASLP prefix", () => {
+  const helper = html.match(/function formatExerciseId\(id\) \{[\s\S]*?^\}/m);
+  assert.ok(helper, "formatExerciseId helper exists");
+  assert.match(html, /formatExerciseId\(ex\.id\)/, "renderExercise uses the display formatter");
+  const formatExerciseId = vm.runInNewContext(`(${helper[0]})`);
+
+  assert.equal(formatExerciseId("uaslp-reg1-p01"), "Examen de Regularización 1 · Problema 1");
+  assert.equal(formatExerciseId("uaslp-tit2-p05"), "Examen a Título 2 · Problema 5");
+  assert.equal(formatExerciseId("uaslp-extra-p04"), "Examen extraordinario · Problema 4");
+});
+
 test("meteorite recoil direction follows momentum conservation", () => {
   const meteorite = uaslpExercises.find((exercise) => exercise.id === "uaslp-reg4-p05");
   assert.ok(meteorite, "the meteorite recoil exercise exists");

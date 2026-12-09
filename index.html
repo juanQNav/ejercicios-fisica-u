@@ -5770,20 +5770,35 @@ function updateProgress() {
   renderStats();
 }
 
+function formatExerciseId(id) {
+  const examMatch = id.match(/^uaslp-(reg|tit)(\d+)-p(\d+)$/);
+  if (examMatch) {
+    const examType = examMatch[1] === "reg" ? "Examen de Regularización" : "Examen a Título";
+    return `${examType} ${examMatch[2]} · Problema ${Number(examMatch[3])}`;
+  }
+
+  const extraordinaryMatch = id.match(/^uaslp-extra-p(\d+)$/);
+  if (extraordinaryMatch) {
+    return `Examen extraordinario · Problema ${Number(extraordinaryMatch[1])}`;
+  }
+
+  return id;
+}
+
 function renderExercise(ex, idx) {
   const isSolved = solved.includes(ex.id);
   const diagFn = diagramMap[ex.diagram] || defaultDiagram;
   const figureNote = ex.figureRef ? `<div class="figure-note"><strong>⚠ Nota:</strong> Este ejercicio hace referencia a la <strong>Figura ${ex.figureRef}</strong> del libro. Se recomienda verificar la figura original en el texto para mayor contexto.</div>` : '';
   return `<div class="exercise-card ${isSolved ? 'solved' : ''}" id="ex-${ex.id.replace('.','_')}">
     <div class="exercise-header" onclick="this.parentElement.classList.toggle('open')">
-      <h3>${ex.id} — ${ex.title.replace(/^Ejercicio \d+\.\d+ — /, '')}</h3>
+      <h3>${formatExerciseId(ex.id)} — ${ex.title.replace(/^Ejercicio \d+\.\d+ — /, '')}</h3>
       <span class="toggle">${isSolved ? '✓' : '▼'}</span>
     </div>
     <div class="exercise-body">
       <div class="problem-statement"><strong>Problema:</strong><br>${ex.problem.replace(/\n/g, '<br>')}</div>
       <div class="diagram-container">
         ${diagFn()}
-        <div class="diagram-label">Figura de referencia — ${ex.id}</div>
+        <div class="diagram-label">Figura de referencia — ${formatExerciseId(ex.id)}</div>
       </div>
       ${figureNote}
       ${ex.videos && ex.videos.length > 0 ? `<div class="videos-section"><h4>🎥 Videos sugeridos:</h4>${ex.videos.map(v => `<a href="${v.url}" target="_blank" rel="noopener" class="video-link"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${v.title}</a>`).join('')}</div>` : ''}

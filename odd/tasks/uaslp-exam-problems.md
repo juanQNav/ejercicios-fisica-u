@@ -10,7 +10,7 @@ Checks: Confirm all 67 distinct source problems and the duplicate mapping; add e
 
 ### S2 — Worked solutions and diagrams
 User request: "resuelvelos como lo has hecho con los otros."
-Acceptance: Follow the existing `exercises` card structure in `index.html`; each card has a faithful problem statement, a useful tip, a step-by-step solution, and a final answer. Add diagrams for source figures when they materially help; every referenced diagram resolves to a registered SVG. Show assumptions only when necessary and state them explicitly. UASLP card titles use the user's selected `Categoría + tema` format: a concise Spanish topic category, an em dash, and a concise problem-specific title, without repeated exam-name boilerplate.
+Acceptance: Follow the existing `exercises` card structure in `index.html`; each card has a faithful problem statement, a useful tip, a step-by-step solution, and a final answer. Add diagrams for source figures when they materially help; every referenced diagram resolves to a registered SVG. Show assumptions only when necessary and state them explicitly. UASLP card titles use the user's selected `Categoría + tema` format: a concise Spanish topic category, an em dash, and a concise problem-specific title, without repeated exam-name boilerplate. Render internal `reg`, `tit`, and `extra` IDs as readable exam labels without displaying the institution or changing stable IDs.
 Checks: JavaScript syntax; per-card structural validation; manually check arithmetic, units, directions, signs, and final answers.
 
 ### S3 — Video suggestions
@@ -25,6 +25,7 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `6f07522`.
 - T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: `b8682d9`.
 - T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: `601faab`.
+- T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: pending.
 
 ## Log
 
@@ -97,3 +98,10 @@ Retitled all 66 implemented cards with a Spanish category and concise topic whil
 
 ### L23 — T6 work-unit commit and native assessment
 Committed the title-format change as `601faab` (`style: clarify UASLP exercise titles`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget`. No review lifecycle was started.
+
+### L24 — User correction and T7
+User correction: "okey pero aun estas indicando en el titulo esto uaslp-reg1-p01 eso no me gusta.\nreg es por Examen de Regularización, tit por Examen Titulo.\nno es necesario indicar que es la uaslp"
+T7 replaces visible internal IDs with `Examen de Regularización N · Problema N`, `Examen a Título N · Problema N`, or `Examen extraordinario · Problema N`; the stored IDs remain unchanged.
+
+### L25 — T7 verified
+The header and diagram label use the readable exam label formatter; `node --test tests/uaslp-exam-problems.test.js` passes all five tests, inline JavaScript syntax passes, and `git diff --check` is clean.
