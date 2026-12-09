@@ -26,7 +26,7 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: complete (66 cards after explicit P5 exclusion); commit: `b8682d9`.
 - T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: `601faab`.
 - T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: `12abfcf`.
-- T8 — S2: Omit tit2 P5 per user direction and add an image-quality warning to all six implemented Título 2 cards; route: inline; status: complete; commit: pending.
+- T8 — S2: Omit tit2 P5 per user direction and add an image-quality warning to all six implemented Título 2 cards; route: inline; status: complete; commit: `153a842`.
 
 ## Log
 
@@ -119,3 +119,6 @@ T8 is in progress. Keep the six existing Título 2 cards and their solutions, ad
 
 ### L29 — T8 verified
 Added a visible warning about image-reading errors to all six implemented Título 2 problems and kept P5 omitted per user direction. `node --test tests/uaslp-exam-problems.test.js` passes all six tests, inline JavaScript syntax passes, and `git diff --check` is clean.
+
+### L30 — T8 work-unit commit and native assessment
+Committed the Título 2 image-quality warnings and regression test as `153a842` (`feat: warn on Título 2 scan quality`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget`. No review lifecycle was started.
