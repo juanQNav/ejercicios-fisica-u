@@ -20,8 +20,8 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 
 ## Tasks
 - T1 — S1–S3: Add vector, kinematics, and projectile exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `5de4c21`.
-- T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: partial (one figure needs clarification); commit: pending.
-- T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: pending; commit: pending.
+- T2 — S1–S3: Add force, equilibrium, circular-motion, pulley, and friction exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: partial (one figure needs clarification); commit: `a5be0d7`.
+- T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: pending.
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: pending; commit: pending.
 - T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: pending; commit: pending.
 
@@ -54,3 +54,12 @@ Recounted the unique exam/problem pairs directly from the transcribed lists: the
 
 ### L9 — T2 verified and blocked on one source figure
 Added 16 force, equilibrium, circular-motion, pulley, and friction cards. Structural smoke check passed: 46 total new cards, unique IDs, all required fields/steps, registered diagrams, verified direct video URL shapes, and all 115 original cards unchanged. Inline JavaScript syntax, `git diff --check`, and 18 numerical spot checks passed. `tit2.jpeg` P5 remains omitted: its force labels/directions cannot be read confidently, so no values are invented. Risk: item 6; feature-level independent verification remains planned.
+
+### L10 — T2 work-unit commit and native assessment
+Committed the 16 verified T2 cards and task evidence as `a5be0d7` (`feat: add UASLP force and friction exercises`). Native assessment with `--untracked-scope=exclude` and the provider-issued inventory digest succeeded: risk `medium`, `review_due: false`, reason `under_budget` for the committed range from `main`. No review lifecycle was started.
+
+### L11 — T3 started
+T3 is in progress on the feature branch. T2 remains partial only for the unreadable `tit2.jpeg` P5 force diagram; other independent exercise groups continue.
+
+### L12 — T3 verified
+Added 10 work, energy, power, and spring cards. Structural smoke check passed: 56 total new cards, unique IDs, all required fields/steps, registered diagrams, valid direct video URL shapes, and all 115 original cards unchanged. Inline JavaScript syntax, `git diff --check`, and 10 numerical spot checks passed. NotebookLM source URLs were retrieved directly for the applicable work, energy, and power suggestions. Risk: item 6; feature-level independent verification remains planned.
