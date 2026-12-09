@@ -37,7 +37,7 @@ Checks: Confirm every problem subpart is addressed by the steps and answer; chec
 - T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: `601faab`.
 - T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: `12abfcf`.
 - T8 — S2: Omit tit2 P5 per user direction and add an image-quality warning to all six implemented Título 2 cards; route: inline; status: complete; commit: `153a842`.
-- T9 — S4: Order UASLP exercise cards as Extraordinario, Título, then Regularización; preserve IDs and card content; route: inline; status: complete; commit: pending.
+- T9 — S4: Order UASLP exercise cards as Extraordinario, Título, then Regularización; preserve IDs and card content; route: inline; status: complete; commit: `28e6509`.
 - T10 — S5: Expand vector, kinematics, and projectile solution steps (30 cards); route: inline; status: in progress; commit: pending.
 - T11 — S5: Expand dynamics, equilibrium, friction, work, energy, power, and spring solution steps (26 cards); route: inline; status: pending; commit: pending.
 - T12 — S5: Expand momentum and collision solution steps (10 cards); route: inline; status: pending; commit: pending.
@@ -145,6 +145,12 @@ T9 is in progress; sort the displayed exam cards by `extra`, then `tit`, then `r
 ### L32 — T9 verified
 The rendered UASLP section now sorts Extraordinary first, then Title, then Regularization, with numeric exam/problem order within each group. The ordering regression test, full test file, and `git diff --check` pass; card data and stable IDs are unchanged.
 
-### L33 — User request and T10 start
+### L33 — T9 work-unit commit and native assessment
+Committed the display ordering as `28e6509` (`fix: order UASLP problems by exam type`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget`. No review lifecycle was started.
+
+### L34 — User request and T10 start
 User request: "por ultimo quiero que revise nuevamente los pasos y te asegures que no obvias cosas. tienen que ser más descriptivos para que cada paso se entienda sin necesidas se ir a investigar por mi cuenta que fue lo que hiciste."
 T10 is in progress; all 66 implemented solution sets are in scope, with omitted tit2 P5 retained as an explicit exclusion.
+
+### L35 — User scope confirmation
+User response: "sí es así, pues continua". Confirmed that the 66 cards are the exam problems from the supplied images, with no textbook problem set added.
