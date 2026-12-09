@@ -24,7 +24,7 @@ Checks: Every added video URL is a verified direct `youtube.com/watch?v=` source
 - T3 — S1–S3: Add work, energy, power, and spring exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `80c038b`.
 - T4 — S1–S3: Add momentum and collision exam cards with worked solutions and any source-backed diagrams/videos; route: inline; status: complete; commit: `6f07522`.
 - T5 — S1–S3: Validate the complete inventory, exercise IDs/fields, diagrams, verified video URLs, inline JavaScript, and rendered section; route: inline; status: partial (one source problem pending clarification); commit: `b8682d9`.
-- T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: pending.
+- T6 — S2: Retitle the 66 implemented cards using the selected category-plus-topic format without changing IDs or problem content; route: inline; status: complete; commit: `601faab`.
 
 ## Log
 
@@ -94,3 +94,6 @@ User selected: "Categoría + tema". T6 is in progress; preserve stable exercise 
 
 ### L22 — T6 verified
 Retitled all 66 implemented cards with a Spanish category and concise topic while preserving IDs and problem content. The new title-format regression test was observed RED before the changes; `node --test tests/uaslp-exam-problems.test.js` now passes all four tests, no `UASLP` exam boilerplate remains in card titles, and `git diff --check` is clean. One illegible source problem remains pending clarification.
+
+### L23 — T6 work-unit commit and native assessment
+Committed the title-format change as `601faab` (`style: clarify UASLP exercise titles`). Native assessment with `--untracked-scope=exclude` succeeded: risk `medium`, `review_due: false`, reason `under_budget`. No review lifecycle was started.
