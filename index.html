@@ -2143,8 +2143,8 @@ const exercises = {
   tips: "Suma las componentes de los tres desplazamientos; el regreso es el vector opuesto a la resultante.",
   videos: [],
   steps: [
-    {title: "Descomponer", body: "Con +x al este y +y al norte: R₁ = (4.13 cos45°, −4.13 sin45°), R₂ = (5.26, 0), R₃ = (5.94 cos64°, 5.94 sin64°)."},
-    {title: "Sumar y regresar", body: "R = (10.78, 2.43) m. El desplazamiento de regreso es −R = (−10.78, −2.43) m; |R| = 11.05 m y θ = tan⁻¹(2.43/10.78) = 12.7° al sur del oeste."}
+    {title: "Definir ejes y convertir desplazamientos a componentes", body: "Elijo +x hacia el este y +y hacia el norte. El desplazamiento sureste forma 45° bajo +x, así que R₁ = (4.13cos45°, −4.13sin45°) = (2.92, −2.92) m. El desplazamiento al este es R₂ = (5.26, 0) m. El tercero está 64° al norte del este: R₃ = (5.94cos64°, 5.94sin64°) = (2.60, 5.35) m."},
+    {title: "Sumar y construir el vector de regreso", body: "La resultante de los tres tramos es Rₓ = 2.92 + 5.26 + 2.60 = 10.78 m y Rᵧ = −2.92 + 0 + 5.35 = 2.43 m. Como termina al noreste del origen, para regresar se necesita el vector opuesto: −R = (−10.78, −2.43) m, que apunta al suroeste. Su magnitud es √(10.78² + 2.43²) = 11.05 m y el ángulo desde el oeste hacia el sur es tan⁻¹(2.43/10.78) = 12.7°."}
   ],
   answer: "11.05 m a 12.7° al sur del oeste.",
   diagram: "uaslp_vectors"
@@ -2156,8 +2156,8 @@ const exercises = {
   tips: "La resultante mínima ocurre cuando las fuerzas son opuestas y la máxima cuando apuntan en la misma dirección.",
   videos: [],
   steps: [
-    {title: "Aplicar los límites vectoriales", body: "|F₂ − F₁| ≤ F_R ≤ F₁ + F₂."},
-    {title: "Evaluar", body: "F_R,min = |51 − 32| = 19 N; F_R,max = 51 + 32 = 83 N."}
+    {title: "Establecer los valores extremo", body: "La resultante es mayor cuando ambas fuerzas apuntan en el mismo sentido: F_R,max = F₁ + F₂. Es menor cuando son opuestas: F_R,min = |F₂ − F₁|. Por tanto, |F₂ − F₁| ≤ F_R ≤ F₁ + F₂."},
+    {title: "Sustituir y elegir el intervalo", body: "F_R,min = |51 − 32| = 19 N y F_R,max = 51 + 32 = 83 N. Solo el inciso c) abarca todas las orientaciones posibles; el inciso d está borroso y, aun si dice 32–51 N, no incluye el mínimo ni el máximo."}
   ],
   answer: "c) 19 N ≤ F_R ≤ 83 N. El inciso d no es el rango correcto.",
   diagram: "uaslp_vectors"
@@ -2169,8 +2169,8 @@ const exercises = {
   tips: "Desde +x, los ángulos son 30°, 120° y 233°. La figura mide el ángulo de C desde −x.",
   videos: [],
   steps: [
-    {title: "Descomponer", body: "A = (86.60, 50.00) N; B = (−40.00, 69.28) N; C = (−24.07, −31.94) N."},
-    {title: "Sumar componentes y obtener la resultante", body: "R = (22.53, 87.34) N. |R| = 90.2 N; θ = atan2(87.34, 22.53) = 75.5° sobre +x."}
+    {title: "Fijar ángulos y calcular componentes", body: "Mido desde +x. A está a 30°: Aₓ = 100cos30° = 86.60 N y Aᵧ = 100sin30° = 50.00 N. B está 30° al oeste de +y, es decir a 120°: B = (−40.00, 69.28) N. C está 53° debajo de −x, es decir a 233°: C = (−24.07, −31.94) N. Los signos indican el cuadrante de cada vector."},
+    {title: "Sumar componentes, magnitud y dirección", body: "Rₓ = 86.60 − 40.00 − 24.07 = 22.53 N; Rᵧ = 50.00 + 69.28 − 31.94 = 87.34 N. Entonces |R| = √(22.53² + 87.34²) = 90.2 N. Como ambas componentes son positivas, R está en el primer cuadrante: θ = atan2(87.34, 22.53) = 75.5° sobre +x."}
   ],
   answer: "R ≈ 90.2 N a 75.5° sobre el eje +x.",
   diagram: "uaslp_reg2_vectors"
@@ -2182,8 +2182,8 @@ const exercises = {
   tips: "Sea F la fuerza menor y 2F la mayor. Sus componentes horizontales se cancelan.",
   videos: [],
   steps: [
-    {title: "Encontrar la dirección de la fuerza menor", body: "F sinφ = 2F sin25°, así que φ = sin⁻¹(2 sin25°) = 57.7° al este del norte."},
-    {title: "Usar la resultante vertical", body: "350 = 2F cos25° + F cos57.7°. Por tanto F = 149 N y 2F = 298 N."}
+    {title: "Cancelar las componentes horizontales", body: "Llamo F a la fuerza menor; la mayor es 2F y apunta 25° al oeste del norte. Su componente horizontal es 2Fsin25° hacia el oeste. Para que la resultante no tenga componente horizontal, la fuerza menor debe apuntar al este del norte con ángulo φ y cumplir Fsinφ = 2Fsin25°. De aquí φ = sin⁻¹(2sin25°) = 57.7°."},
+    {title: "Usar la resultante vertical para hallar las magnitudes", body: "Las componentes norte de las dos fuerzas suman 350 N: 2Fcos25° + Fcos57.7° = 350. Despejando, F = 149 N; por tanto la fuerza mayor, que vale 2F, es 298 N."}
   ],
   answer: "Fuerza menor: 149 N a 57.7° al este del norte. Fuerza mayor: 298 N a 25.0° al oeste del norte.",
   diagram: "uaslp_vectors"
@@ -2195,8 +2195,8 @@ const exercises = {
   tips: "El ángulo negativo de F₃ lo coloca debajo de +x. Suma por separado las componentes.",
   videos: [],
   steps: [
-    {title: "Componentes de la resultante", body: "Rₓ = 6cos45° + 3cos30° + 4cos(−60°) = 8.84 kN. Rᵧ = 6sin45° + 3sin30° + 4sin(−60°) = 2.28 kN."},
-    {title: "Magnitud y dirección", body: "|R| = √(8.84² + 2.28²) = 9.13 kN; θ = atan2(2.28, 8.84) = 14.5° sobre +x."}
+    {title: "Resolver cada fuerza en x e y", body: "Tomo +x a la derecha y +y hacia arriba; el ángulo −60° coloca F₃ debajo del eje x. Rₓ = 6cos45° + 3cos30° + 4cos(−60°) = 8.84 kN. Rᵧ = 6sin45° + 3sin30° + 4sin(−60°) = 2.28 kN."},
+    {title: "Calcular módulo y orientación", body: "La magnitud de la suma vectorial es |R| = √(Rₓ² + Rᵧ²) = √(8.84² + 2.28²) = 9.13 kN. Ambas componentes son positivas, así que la dirección está sobre +x: θ = atan2(2.28, 8.84) = 14.5°."}
   ],
   answer: "R ≈ 9.13 kN a 14.5° sobre el eje +x.",
   diagram: "uaslp_vectors"
@@ -2208,8 +2208,8 @@ const exercises = {
   tips: "La componente vertical de F₂ es negativa porque apunta debajo del eje x.",
   videos: [],
   steps: [
-    {title: "Sumar componentes", body: "Rₓ = 8cos60° + 5cos53° = 7.01 N. Rᵧ = 8sin60° − 5sin53° = 2.94 N."},
-    {title: "Magnitud y dirección", body: "|R| = √(7.01² + 2.94²) = 7.60 N, a 22.7° sobre +x."}
+    {title: "Calcular las componentes con sus signos", body: "F₁ está 60° sobre +x; F₂ está 53° bajo +x, así que solo su componente y es negativa. Rₓ = 8cos60° + 5cos53° = 7.01 N; Rᵧ = 8sin60° − 5sin53° = 2.94 N."},
+    {title: "Obtener la magnitud", body: "|R| = √(Rₓ² + Rᵧ²) = √(7.01² + 2.94²) = 7.60 N. (Como referencia, su dirección es 22.7° sobre +x.)"}
   ],
   answer: "(a) R = (7.01, 2.94) N. (b) |R| = 7.60 N.",
   diagram: "uaslp_vectors"
@@ -2221,8 +2221,8 @@ const exercises = {
   tips: "Calcula ambas posiciones desde el embarcadero y resta r_averiado − r_auxilio.",
   videos: [],
   steps: [
-    {title: "Posiciones en componentes", body: "r_A = (−35sin15°, −35cos15°) = (−9.06, −33.81) km. r_R = (−42cos23°, −42sin23°) = (−38.66, −16.42) km."},
-    {title: "Desplazamiento requerido", body: "Δr = r_A − r_R = (29.60, −17.40) km. |Δr| = 34.34 km y su dirección es 30.4° al sur del este."}
+    {title: "Representar ambas posiciones desde el embarcadero", body: "Uso +x al este y +y al norte. El bote averiado está 15° al oeste del sur: r_A = (−35sin15°, −35cos15°) = (−9.06, −33.81) km. El bote de auxilio está 23° al sur del oeste: r_R = (−42cos23°, −42sin23°) = (−38.66, −16.42) km."},
+    {title: "Restar posiciones para hallar la ruta", body: "El desplazamiento desde el auxilio hasta el averiado es r_A − r_R = (29.60, −17.40) km. Su magnitud es √(29.60² + 17.40²) = 34.34 km; como x es positivo e y negativo, debe viajar 30.4° al sur del este."}
   ],
   answer: "34.34 km a 30.4° al sur del este.",
   diagram: "uaslp_vectors"
@@ -2235,8 +2235,8 @@ const exercises = {
   warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [],
   steps: [
-    {title: "Magnitudes", body: "|A| = √14 = 3.74; |B| = √24 = 4.90; |C| = √13 = 3.61."},
-    {title: "Vector E y magnitud", body: "E = 2(3,2,1) + (2,4,−2) − 3(3,0,−2) = (−1,8,6). |E| = √101 = 10.05."}
+    {title: "Calcular la magnitud de cada vector", body: "Escribo sus componentes: A = (3,2,1), B = (2,4,−2), C = (3,0,−2). La magnitud se obtiene con √(x²+y²+z²): |A| = √14 = 3.74, |B| = √24 = 4.90 y |C| = √13 = 3.61."},
+    {title: "Resolver E componente por componente", body: "E = 2A + B − 3C = 2(3,2,1) + (2,4,−2) − 3(3,0,−2) = (−1,8,6). Luego |E| = √[(−1)²+8²+6²] = √101 = 10.05."}
   ],
   answer: "|A| = 3.74; |B| = 4.90; |C| = 3.61. E = −i + 8j + 6k; |E| = 10.05.",
   diagram: "uaslp_vectors_3d"
@@ -2248,8 +2248,8 @@ const exercises = {
   tips: "La resultante está sobre el eje y cuando la suma de componentes horizontales es cero. Los módulos de la figura no incluyen unidades.",
   videos: [],
   steps: [
-    {title: "Condición horizontal", body: "ΣFₓ = −35 + 10cosθ + 10 + 25cos37° = 0."},
-    {title: "Despejar θ", body: "cosθ = [25 − 25cos37°]/10 = 0.503; θ = cos⁻¹(0.503) = 59.8°."}
+    {title: "Imponer que la resultante no tenga componente horizontal", body: "Si R queda sobre el eje y, debe cumplirse Rₓ = 0. Según el diagrama, A apunta a la izquierda, C a la derecha, B forma θ sobre +x y D forma 37° bajo +x: −35 + 10cosθ + 10 + 25cos37° = 0."},
+    {title: "Despejar el ángulo del vector B", body: "10cosθ = 25 − 25cos37°, de modo que cosθ = 0.503. El dibujo sitúa B en el primer cuadrante; por eso se toma la solución θ = cos⁻¹(0.503) = 59.8°."}
   ],
   answer: "θ ≈ 59.8° sobre el eje +x.",
   diagram: "uaslp_extra_vectors"
@@ -2261,8 +2261,8 @@ const exercises = {
   tips: "Divide el recorrido en tres fases. La rapidez al frenar es la misma que alcanzó durante la aceleración.",
   videos: [],
   steps: [
-    {title: "Aceleración y velocidad constante", body: "v₁ = 1.5(12) = 18 m/s; x₁ = ½(1.5)(12²) = 108 m. x₂ = 18(25) = 450 m."},
-    {title: "Frenado y promedio", body: "t₃ = 18/1.5 = 12 s; x₃ = ½(18)(12) = 108 m. x_total = 666 m y t_total = 49 s; v_media = 666/49 = 13.6 m/s."}
+    {title: "Resolver la fase acelerada y la fase uniforme", body: "El autobús parte del reposo. Durante los primeros 12 s alcanza v₁ = v₀ + at = 0 + 1.5(12) = 18 m/s y recorre x₁ = ½at² = ½(1.5)(12²) = 108 m. Luego mantiene 18 m/s durante 25 s: x₂ = vt = 18(25) = 450 m."},
+    {title: "Resolver el frenado y sumar el recorrido", body: "Para pasar de 18 m/s a 0 con desaceleración de magnitud 1.5 m/s² necesita t₃ = 18/1.5 = 12 s; su distancia es la rapidez media por el tiempo: x₃ = [(18+0)/2](12) = 108 m. Así x_total = 108+450+108 = 666 m y t_total = 12+25+12 = 49 s. La velocidad media es el desplazamiento total entre el tiempo total: 666/49 = 13.6 m/s hacia adelante."}
   ],
   answer: "(a) 666 m. (b) 13.6 m/s en la dirección del movimiento.",
   diagram: "uaslp_motion"
@@ -2274,9 +2274,9 @@ const exercises = {
   tips: "La pelota sale tangente al techo y hacia abajo. Usa +y hacia arriba; vx permanece constante.",
   videos: [],
   steps: [
-    {title: "Velocidad al salir", body: "vₓ₀ = 5cos30° = 4.33 m/s; vᵧ₀ = −5sin30° = −2.50 m/s."},
-    {title: "Tiempo de caída", body: "−7 = −2.50t − 4.90t². La raíz positiva es t = 0.967 s."},
-    {title: "Alcance y velocidad final", body: "x = 4.33(0.967) = 4.19 m. vₓ = 4.33 m/s; vᵧ = −2.50 − 9.80(0.967) = −11.98 m/s."}
+    {title: "Elegir ejes y descomponer la velocidad", body: "Tomo +x horizontal hacia afuera de la casa y +y hacia arriba. La pelota sale tangente al techo, 30° por debajo de +x; por eso vₓ₀ = 5cos30° = 4.33 m/s y vᵧ₀ = −5sin30° = −2.50 m/s."},
+    {title: "Encontrar el tiempo de vuelo", body: "El suelo está 7 m debajo del borde, así que Δy = −7 m. Uso Δy = vᵧ₀t − ½gt²: −7 = −2.50t − 4.90t². La ecuación tiene una raíz positiva y una negativa; el tiempo físico es t = 0.967 s."},
+    {title: "Calcular alcance y velocidad al impactar", body: "El movimiento horizontal es uniforme: x = vₓ₀t = 4.33(0.967) = 4.19 m desde la base. Justo antes de tocar el suelo, vₓ = 4.33 m/s y vᵧ = vᵧ₀ − gt = −2.50 − 9.80(0.967) = −11.98 m/s; el signo negativo indica que baja."}
   ],
   answer: "(a) (4.33, −2.50) m/s. (b) 0.967 s. (c) 4.19 m. (d) (4.33, −11.98) m/s.",
   diagram: "uaslp_projectile"
@@ -2288,8 +2288,8 @@ const exercises = {
   tips: "El componente vertical inicial es negativo. La masa de la piedra no interviene.",
   videos: [],
   steps: [
-    {title: "Componentes iniciales y alcance", body: "vₓ = 8cos20° = 7.52 m/s; vᵧ₀ = −8sin20° = −2.74 m/s. x = 7.52(3) = 22.6 m."},
-    {title: "Altura", body: "−h = vᵧ₀t − ½gt² = −2.74(3) − 4.90(9) = −52.3 m."}
+    {title: "Descomponer la velocidad y hallar el alcance", body: "Tomo +x hacia el edificio y +y hacia arriba. Como la piedra sale 20° bajo la horizontal, vₓ = 8cos20° = 7.52 m/s y vᵧ₀ = −8sin20° = −2.74 m/s. En 3 s, x = vₓt = 7.52(3) = 22.6 m."},
+    {title: "Usar el movimiento vertical para hallar la altura", body: "La piedra termina en el suelo, por lo que su desplazamiento vertical es −h. Con Δy = vᵧ₀t − ½gt²: −h = −2.74(3) − 4.90(3²) = −52.3 m; así h = 52.3 m."}
   ],
   answer: "(a) 22.6 m. (b) 52.3 m sobre el suelo.",
   diagram: "uaslp_projectile"
@@ -2301,8 +2301,8 @@ const exercises = {
   tips: "Iguala las posiciones de ambos. La raíz t = 0 describe el instante en que se encuentran inicialmente.",
   videos: [],
   steps: [
-    {title: "Posiciones", body: "x_auto = 15t. x_moto = ½(2)t² = t²."},
-    {title: "Encuentro", body: "t² = 15t, de donde t = 0 o t = 15 s. Se descarta el instante inicial."}
+    {title: "Escribir las posiciones desde el encuentro inicial", body: "En t=0 ambos están en el mismo punto. El automóvil mantiene v=15 m/s, así que x_auto=15t. El motociclista parte del reposo con a=2 m/s²: x_moto=½at²=½(2)t²=t²."},
+    {title: "Igualar posiciones y escoger el segundo encuentro", body: "Cuando lo alcanza, 15t=t², o t(t−15)=0. t=0 es el instante inicial en que se cruzan; el tiempo positivo posterior es t=15 s."}
   ],
   answer: "15 s.",
   diagram: "uaslp_pursuit"
@@ -2314,8 +2314,8 @@ const exercises = {
   tips: "La rapidez mínima corresponde a llegar a Q con rapidez final igual a cero. Solo importa el cambio vertical de altura.",
   videos: [],
   steps: [
-    {title: "Conservar energía mecánica", body: "½mv₀² + mgy_P = mgy_Q; por tanto v₀ = √(2gΔh)."},
-    {title: "Evaluar", body: "v₀,min = √[2(9.80)(4.5)] = 9.39 m/s."}
+    {title: "Aplicar conservación de energía entre P y Q", body: "No hay rozamiento, así que la energía mecánica se conserva. Para la rapidez mínima, el viajero llega a Q justo con v_Q=0: ½mv₀² + mgy_P = mgy_Q. La masa se cancela y queda v₀=√[2g(y_Q−y_P)]."},
+    {title: "Sustituir el desnivel", body: "La figura y el enunciado dan Δh=y_Q−y_P=4.5 m. Entonces v₀,min=√[2(9.80)(4.5)]=9.39 m/s; la forma de la pista no cambia el resultado, solo la diferencia de altura."}
   ],
   answer: "9.39 m/s.",
   diagram: "uaslp_valley"
@@ -2327,9 +2327,9 @@ const exercises = {
   tips: "Usa primero el desplazamiento del camión para hallar el tiempo; aplica ese tiempo a ambos vehículos.",
   videos: [],
   steps: [
-    {title: "Tiempo", body: "40.0 = ½(2.10)t², de donde t = √(80.0/2.10) = 6.17 s."},
-    {title: "Separación inicial", body: "x_auto = ½(3.40)t² = 64.8 m. La separación era 64.8 − 40.0 = 24.8 m."},
-    {title: "Rapideces", body: "v_camión = 2.10(6.17) = 13.0 m/s; v_auto = 3.40(6.17) = 21.0 m/s."}
+    {title: "Obtener el tiempo con el recorrido del camión", body: "Ambos parten del reposo y el camión recorre 40.0 m con a_T=2.10 m/s². De x_T=½a_Tt²: t=√[2(40.0)/2.10]=6.17 s."},
+    {title: "Calcular la separación inicial", body: "Durante esos mismos 6.17 s, el automóvil recorre x_A=½(3.40)(6.17²)=64.8 m. Como el camión recorrió 40.0 m hasta el encuentro, el automóvil comenzó 64.8−40.0=24.8 m detrás."},
+    {title: "Calcular la rapidez de cada vehículo", body: "Usando v=at desde el reposo: el camión lleva 2.10(6.17)=13.0 m/s y el automóvil 3.40(6.17)=21.0 m/s cuando ocupa la misma posición."}
   ],
   answer: "(a) 6.17 s. (b) 24.8 m. (c) Camión: 13.0 m/s; automóvil: 21.0 m/s.",
   diagram: "uaslp_pursuit"
@@ -2341,8 +2341,8 @@ const exercises = {
   tips: "La trayectoria límite pasa por x = 60.0 m, y = 25.0 m. La masa no afecta la trayectoria ideal.",
   videos: [],
   steps: [
-    {title: "Ecuación de trayectoria", body: "y = x tanθ − gx²/(2v₀²cos²θ). En el límite mínimo, y = 25.0 m cuando x = 60.0 m."},
-    {title: "Despejar v₀", body: "v₀ = √{g x²/[2cos²θ(x tanθ − y)]} = 32.6 m/s."}
+    {title: "Plantear la condición de apenas librar el borde", body: "La salida está a nivel y=0; el borde del risco está en x=60.0 m, y=25.0 m. Al eliminar t entre x=v₀cosθ·t y y=v₀sinθ·t−½gt² se obtiene y=x tanθ−gx²/(2v₀²cos²θ). Para la rapidez mínima, la trayectoria pasa exactamente por el borde."},
+    {title: "Despejar y evaluar la rapidez mínima", body: "Despejando v₀=√{g x²/[2cos²θ(x tanθ−y)]}. Sustituyo x=60.0 m, y=25.0 m y θ=43.0°: v₀=32.6 m/s. La masa no aparece porque la gravedad acelera por igual a todos los cuerpos."}
   ],
   answer: "32.6 m/s.",
   diagram: "uaslp_projectile"
@@ -2354,9 +2354,9 @@ const exercises = {
   tips: "Toma el nivel del mar como y = 0 y conserva y₀ = 50 m en la ecuación vertical.",
   videos: [],
   steps: [
-    {title: "Componentes y tiempo", body: "vₓ₀ = vᵧ₀ = 490cos45° = 346.5 m/s. 0 = 50 + 346.5t − 4.90t²; t = 70.85 s."},
-    {title: "Alcance", body: "x = vₓt = 346.5(70.85) = 2.455 × 10⁴ m."},
-    {title: "Velocidad de impacto", body: "vₓ = 346.5 m/s; vᵧ = 346.5 − 9.80(70.85) = −347.8 m/s. La rapidez es 491.0 m/s a 45.1° bajo la horizontal."}
+    {title: "Definir el movimiento vertical y hallar el impacto", body: "Pongo y=0 al nivel del mar y y₀=50 m en el borde del acantilado. Las componentes iniciales son vₓ₀=vᵧ₀=490cos45°=346.5 m/s. Resuelvo 0=50+346.5t−4.90t² y tomo la raíz positiva: t=70.85 s."},
+    {title: "Calcular la posición horizontal", body: "No hay aceleración horizontal, por lo que x=vₓ₀t=346.5(70.85)=2.455×10⁴ m desde la base del acantilado."},
+    {title: "Calcular las componentes y dirección de impacto", body: "La componente horizontal sigue siendo 346.5 m/s. La vertical es vᵧ=vᵧ₀−gt=346.5−9.80(70.85)=−347.8 m/s; el signo negativo indica que baja. La rapidez es √(346.5²+347.8²)=491.0 m/s y el ángulo atan2(347.8,346.5)=45.1° bajo la horizontal."}
   ],
   answer: "(a) 70.85 s. (b) 24.55 km desde la base. (c) 491 m/s a 45.1° bajo la horizontal.",
   diagram: "uaslp_projectile"
@@ -2368,9 +2368,9 @@ const exercises = {
   tips: "Interpreta 0.8 m/s como su rapidez inicial de persecución. El tiempo disponible lo determina el recorrido de la cucaracha.",
   videos: [],
   steps: [
-    {title: "Tiempo disponible", body: "t = 1.2/1.5 = 0.800 s."},
-    {title: "Cierre de la separación", body: "Sin acelerar, la separación crecería 0.9 + (1.5 − 0.8)(0.800) = 1.46 m. La aceleración debe cerrar esa distancia: ½at² = 1.46."},
-    {title: "Aceleración", body: "a = 2(1.46)/(0.800²) = 4.56 m/s²."}
+    {title: "Calcular el tiempo antes de que escape", body: "La cucaracha recorre 1.2 m a 1.5 m/s, así que el tiempo disponible es t=1.2/1.5=0.800 s."},
+    {title: "Plantear el alcance relativo", body: "Al inicio usted ya va a 0.8 m/s y está 0.9 m detrás. En 0.800 s, la cucaracha avanza 1.5t, mientras usted avanza 0.8t+½at². Igualando posiciones: 0.8t+½at²=0.9+1.5t, es decir, ½at²=0.9+(1.5−0.8)(0.800)=1.46 m."},
+    {title: "Despejar la aceleración", body: "a=2(1.46)/(0.800²)=4.56 m/s² en la dirección de la cucaracha."}
   ],
   answer: "4.56 m/s² en la dirección de la cucaracha.",
   diagram: "uaslp_pursuit"
@@ -2382,9 +2382,9 @@ const exercises = {
   tips: "Para (a), mide la subida desde el punto de lanzamiento; para (b), incluye la caída de 15 m.",
   videos: [],
   steps: [
-    {title: "Altura máxima", body: "vᵧ₀ = 30sin33° = 16.34 m/s. Δh = vᵧ₀²/(2g) = 13.6 m sobre la azotea."},
-    {title: "Rapidez y tiempo de impacto", body: "v² = 30² + 2(9.80)(15), así que v = 34.7 m/s. De 0 = 15 + 16.34t − 4.90t² se obtiene t = 4.08 s."},
-    {title: "Alcance horizontal", body: "x = (30cos33°)(4.08) = 103 m."}
+    {title: "Encontrar la subida sobre la azotea", body: "La componente vertical inicial es vᵧ₀=30sin33°=16.34 m/s. En la altura máxima vᵧ=0, así que 0=vᵧ₀²−2gΔh y Δh=vᵧ₀²/(2g)=13.6 m sobre el punto de lanzamiento."},
+    {title: "Rapidez y tiempo justo antes del impacto", body: "Desde la azotea hasta el suelo hay una caída neta de 15 m; por energía, v²=30²+2(9.80)(15), de donde v=34.7 m/s. Para hallar el tiempo uso 0=15+16.34t−4.90t² y tomo la raíz positiva: t=4.08 s."},
+    {title: "Alcance desde la base", body: "La rapidez horizontal no cambia: vₓ=30cos33°. En 4.08 s recorre x=vₓt=(30cos33°)(4.08)=103 m desde la base del edificio."}
   ],
   answer: "(a) 13.6 m sobre la azotea. (b) 34.7 m/s. (c) 103 m desde la base.",
   diagram: "uaslp_projectile"
@@ -2396,8 +2396,8 @@ const exercises = {
   tips: "Trata aceleración y frenado como dos intervalos; la velocidad inicial del frenado es 7.5 m/s.",
   videos: [],
   steps: [
-    {title: "Primera fase", body: "v₁ = 1.5(5) = 7.5 m/s; x₁ = ½(1.5)(5²) = 18.75 m."},
-    {title: "Frenado y total", body: "v₂ = 7.5 − 2(3) = 1.5 m/s; x₂ = [(7.5 + 1.5)/2](3) = 13.5 m. x_total = 32.25 m."}
+    {title: "Aceleración durante los primeros 5 s", body: "Desde el reposo, v₁=v₀+at=0+1.5(5)=7.5 m/s. El desplazamiento en esta fase es x₁=½at²=½(1.5)(5²)=18.75 m."},
+    {title: "Frenado durante los siguientes 3 s", body: "Con a=−2 m/s², v₂=7.5−2(3)=1.5 m/s, así que el auto aún avanza. La velocidad media de esta fase es (7.5+1.5)/2=4.5 m/s; x₂=4.5(3)=13.5 m. La distancia total es 18.75+13.5=32.25 m."}
   ],
   answer: "(a) 1.5 m/s en la dirección original. (b) 32.25 m.",
   diagram: "uaslp_motion"
@@ -2409,8 +2409,8 @@ const exercises = {
   tips: "La aceleración gravitatoria apunta verticalmente hacia abajo y la componente horizontal de la velocidad permanece constante.",
   videos: [],
   steps: [
-    {title: "Perpendicularidad", body: "En el punto más alto v = (vₓ, 0) y a = (0, −g), así que v·a = 0."},
-    {title: "Paralelismo", body: "Si vₓ ≠ 0, la velocidad nunca es vertical y por tanto no puede ser paralela a la aceleración vertical."}
+    {title: "Comprobar cuándo son perpendiculares", body: "Sin resistencia del aire, a=(0,−g) en toda la trayectoria. En el punto más alto vᵧ=0 y v=(vₓ,0); entonces v·a=vₓ·0+0·(−g)=0, por lo que son perpendiculares."},
+    {title: "Comprobar si pueden ser paralelos", body: "La componente horizontal vₓ permanece constante. Si el lanzamiento tiene vₓ≠0, la velocidad nunca es puramente vertical, mientras a siempre es vertical; por eso no son paralelas en ningún punto. En un lanzamiento estrictamente vertical sí serían paralelas o antiparalelas."}
   ],
   answer: "(a) Sí, en el punto más alto. (b) No para un lanzamiento con componente horizontal no nula.",
   diagram: "uaslp_projectile"
@@ -2422,8 +2422,8 @@ const exercises = {
   tips: "El desplazamiento del camión determina el tiempo de encuentro; luego compara los desplazamientos.",
   videos: [],
   steps: [
-    {title: "Tiempo", body: "75 = ½(2)t², de donde t = √75 = 8.66 s."},
-    {title: "Separación", body: "En ese tiempo el automóvil recorre ½(3)(75) = 112.5 m. La separación inicial era 112.5 − 75 = 37.5 m."}
+    {title: "Tiempo hasta el encuentro", body: "El camión parte del reposo y recorre 75 m con a_T=2 m/s²: 75=½a_Tt². Despejando, t=√(150/2)=√75=8.66 s."},
+    {title: "Separación inicial", body: "En los mismos 8.66 s, el automóvil recorre x_A=½(3)(8.66²)=112.5 m. Para llegar al camión que avanzó 75 m, inicialmente estaba 112.5−75=37.5 m detrás."}
   ],
   answer: "(a) 8.66 s. (b) 37.5 m.",
   diagram: "uaslp_pursuit"
@@ -2435,8 +2435,8 @@ const exercises = {
   tips: "Usa R = v₀²sin(2θ)/g para alturas inicial y final iguales, con g = 32.2 ft/s².",
   videos: [],
   steps: [
-    {title: "Rapidez inicial", body: "v₀ = √[Rg/sin(2θ)] = √[400(32.2)/sin60°] = 122 ft/s."},
-    {title: "Altura máxima", body: "H = (v₀sin30°)²/(2g) = 57.7 ft. Esto equivale a 37.2 m/s y 17.6 m."}
+    {title: "Usar el alcance para hallar v₀", body: "La pelota se atrapa a la misma altura desde donde se bateó, así que R=v₀²sin(2θ)/g. Despejando con R=400 ft, θ=30° y g=32.2 ft/s²: v₀=√[400(32.2)/sin60°]=122 ft/s."},
+    {title: "Calcular la altura máxima y convertir unidades", body: "La componente vertical inicial es v₀sin30°. La subida es H=(v₀sin30°)²/(2g)=57.7 ft. Con 1 ft=0.3048 m y 1 ft/s=0.3048 m/s, esto equivale a 17.6 m y 37.2 m/s."}
   ],
   answer: "(a) 122 ft/s (37.2 m/s). (b) 57.7 ft (17.6 m).",
   diagram: "uaslp_projectile"
@@ -2448,8 +2448,8 @@ const exercises = {
   tips: "La componente vertical inicial determina la altura máxima y el tiempo total de vuelo.",
   videos: [],
   steps: [
-    {title: "Componente vertical", body: "vᵧ₀ = 15sin33° = 8.17 m/s."},
-    {title: "Altura y tiempo", body: "H = vᵧ₀²/(2g) = 3.41 m; t = 2vᵧ₀/g = 1.67 s."}
+    {title: "Descomponer el lanzamiento", body: "La componente vertical que controla la subida y bajada es vᵧ₀=15sin33°=8.17 m/s. La componente horizontal no afecta estas dos respuestas."},
+    {title: "Calcular la altura y el tiempo total", body: "En el punto más alto vᵧ=0, por lo que H=vᵧ₀²/(2g)=8.17²/(2·9.80)=3.41 m. Como el balón aterriza a la misma altura, el descenso tarda lo mismo que la subida: t_total=2vᵧ₀/g=1.67 s."}
   ],
   answer: "(a) 3.41 m. (b) 1.67 s.",
   diagram: "uaslp_projectile"
@@ -2461,8 +2461,8 @@ const exercises = {
   tips: "La masa no cambia la rapidez. Usa el desplazamiento vertical de 45 m con el eje positivo hacia abajo.",
   videos: [],
   steps: [
-    {title: "Ecuación de velocidad", body: "v² = v₀² + 2gΔy = 15² + 2(9.80)(45) = 1107 m²/s²."},
-    {title: "Rapidez de impacto", body: "v = √1107 = 33.3 m/s."}
+    {title: "Aplicar cinemática con el eje hacia abajo", body: "Tomo hacia abajo como positivo. La piedra parte con v₀=15 m/s y cae Δy=45 m con aceleración g=9.80 m/s². La masa no interviene en esta relación."},
+    {title: "Calcular la rapidez de impacto", body: "Uso v²=v₀²+2gΔy=15²+2(9.80)(45)=1107 m²/s². La rapidez es v=√1107=33.3 m/s hacia abajo."}
   ],
   answer: "33.3 m/s hacia abajo.",
   diagram: "uaslp_projectile"
@@ -2474,9 +2474,9 @@ const exercises = {
   tips: "La altura de 15 m se alcanza una vez al subir y otra al bajar.",
   videos: [],
   steps: [
-    {title: "Vuelo total y altura máxima", body: "t_vuelo = 2v₀/g = 4.08 s. H = v₀²/(2g) = 20.4 m."},
-    {title: "Resolver y(t) = 15 m", body: "15 = 20t − 4.90t², por lo que 4.90t² − 20t + 15 = 0."},
-    {title: "Instantes", body: "t = [20 ± √106]/9.80 = 0.990 s o 3.09 s."}
+    {title: "Tiempo total y altura máxima", body: "Con +y hacia arriba y origen en el lanzamiento, vᵧ=v₀−gt. En la altura máxima vᵧ=0, así que t_subida=20/9.80=2.04 s y el vuelo simétrico dura 2t_subida=4.08 s. La altura máxima es H=v₀²/(2g)=20²/19.6=20.4 m."},
+    {title: "Plantear los dos cruces por y=15 m", body: "La posición es y(t)=20t−½(9.80)t²=20t−4.90t². Al fijar y=15 m se obtiene 4.90t²−20t+15=0; aparecen dos soluciones porque el objeto pasa por esa altura al subir y al bajar."},
+    {title: "Elegir e interpretar las raíces", body: "La fórmula cuadrática da t=[20±√(400−4·4.90·15)]/9.80=[20±√106]/9.80. Por tanto t=0.990 s al subir y t=3.09 s al bajar; ambos instantes están dentro del vuelo de 4.08 s."}
   ],
   answer: "(a) 4.08 s. (b) 20.4 m. (c) 0.990 s al subir y 3.09 s al bajar.",
   diagram: "uaslp_projectile"
@@ -2488,8 +2488,8 @@ const exercises = {
   tips: "En el punto más alto vᵧ = 0; sin resistencia del aire, vx no cambia.",
   videos: [],
   steps: [
-    {title: "Rapidez en el punto más alto", body: "Como vᵧ = 0, la rapidez allí es |vₓ|."},
-    {title: "Conservar la componente horizontal", body: "vₓ inicial = vₓ en el punto más alto = 20 m/s."}
+    {title: "Analizar la velocidad en la altura máxima", body: "En el punto más alto la componente vertical se anula momentáneamente: vᵧ=0. La rapidez indicada de 20 m/s es entonces únicamente |vₓ|."},
+    {title: "Usar que no hay aceleración horizontal", body: "Al despreciar el aire, aₓ=0 y vₓ no cambia durante el vuelo. Por ello la componente horizontal inicial también vale 20 m/s; corresponde a la opción e."}
   ],
   answer: "e) 20 m/s.",
   diagram: "uaslp_projectile"
@@ -2502,8 +2502,8 @@ const exercises = {
   warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [],
   steps: [
-    {title: "Aplicar cinemática", body: "v_f² = v_i² + 2aΔx. Con v_f = 0 y a = −5 m/s²: 0 = 15² − 10Δx."},
-    {title: "Despejar", body: "Δx = 225/10 = 22.5 m."}
+    {title: "Elegir signos y ecuación", body: "Tomo positivo el sentido inicial del vehículo. Entonces v_i=15 m/s, v_f=0 y la aceleración de frenado es a=−5 m/s². Como no se da el tiempo, uso v_f²=v_i²+2aΔx."},
+    {title: "Despejar la distancia", body: "0=15²+2(−5)Δx=225−10Δx, de donde Δx=225/10=22.5 m. La distancia es positiva y está en la dirección inicial."}
   ],
   answer: "22.5 m.",
   diagram: "uaslp_braking"
@@ -2516,9 +2516,9 @@ const exercises = {
   warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [],
   steps: [
-    {title: "Componentes y ascenso", body: "vₓ = 52cos75° = 13.46 m/s; vᵧ₀ = 52sin75° = 50.23 m/s. t_subida = 50.23/9.80 = 5.13 s."},
-    {title: "Altura máxima", body: "H = 1.9 + vᵧ₀²/(2g) = 130.6 m sobre el suelo."},
-    {title: "Tiempo total y alcance", body: "0 = 1.9 + 50.23t − 4.90t² da t = 10.29 s. x = 13.46(10.29) = 138.5 m."}
+    {title: "Descomponer la velocidad y hallar la subida", body: "Con +x horizontal y +y hacia arriba, vₓ=52cos75°=13.46 m/s y vᵧ₀=52sin75°=50.23 m/s. En el punto más alto vᵧ=0, así que t_subida=vᵧ₀/g=50.23/9.80=5.13 s."},
+    {title: "Calcular la altura máxima sobre el suelo", body: "La subida desde la boca de la escopeta es Δh=vᵧ₀²/(2g)=50.23²/19.6=128.7 m. Sumando la altura inicial de 1.9 m: H=130.6 m sobre el suelo."},
+    {title: "Calcular el tiempo de vuelo y el alcance", body: "El suelo está 1.9 m debajo del lanzamiento: 0=1.9+50.23t−4.90t². La raíz positiva es t=10.29 s. El movimiento horizontal es uniforme, por lo que x=vₓt=13.46(10.29)=138.5 m."}
   ],
   answer: "(a) 5.13 s. (b) 130.6 m sobre el suelo. (c) 138.5 m.",
   diagram: "uaslp_projectile"
@@ -2530,8 +2530,8 @@ const exercises = {
   tips: "La velocidad vertical inicial es cero. Calcula el tiempo de caída antes de obtener las componentes de velocidad.",
   videos: [],
   steps: [
-    {title: "Tiempo de caída", body: "0 = 0.860 − ½gt², así que t = √[2(0.860)/9.80] = 0.419 s."},
-    {title: "Velocidad al salir y antes del impacto", body: "vₓ = 1.40/0.419 = 3.34 m/s. Antes del impacto vᵧ = −gt = −4.11 m/s, por lo que θ = tan⁻¹(4.11/3.34) = 50.8° bajo la horizontal."}
+    {title: "Encontrar cuánto tarda en caer", body: "El tarro sale horizontalmente, así que vᵧ₀=0. Con +y hacia arriba: 0=0.860−½gt², de donde t=√[2(0.860)/9.80]=0.419 s."},
+    {title: "Hallar rapidez de salida y dirección de impacto", body: "El movimiento horizontal es uniforme: vₓ=1.40/0.419=3.34 m/s, que es la rapidez al salir. Justo antes de tocar el suelo vᵧ=−gt=−4.11 m/s; por tanto la dirección es tan⁻¹(4.11/3.34)=50.8° bajo la horizontal."}
   ],
   answer: "(a) 3.34 m/s horizontalmente. (b) 50.8° bajo la horizontal.",
   diagram: "uaslp_projectile"
@@ -2543,9 +2543,9 @@ const exercises = {
   tips: "El bloque de 9 kg desciende y el de 5 kg se mueve hacia la polea. La fricción cinética se opone al movimiento del bloque sobre la mesa.",
   videos: [{title: "Problema 6.65 — sistema de dos bloques y polea", url: "https://www.youtube.com/watch?v=Eei_805fsLc"}],
   steps: [
-    {title: "Fricción y ecuaciones", body: "fₖ = μₖm₁g = 0.20(5)(9.80) = 9.80 N. Para la mesa: T − fₖ = 5a. Para el bloque colgante: 9g − T = 9a."},
-    {title: "Aceleración", body: "Al sumar las ecuaciones, a = (9g − fₖ)/(5 + 9) = (88.2 − 9.80)/14 = 5.60 m/s²."},
-    {title: "Tensión", body: "T = 5a + fₖ = 5(5.60) + 9.80 = 37.8 N."}
+    {title: "Determinar la fricción y dibujar fuerzas", body: "El bloque de 9 kg es más pesado y desciende; el de 5 kg se acelera hacia la polea. Para el bloque sobre la mesa, N=m₁g=49.0 N y fₖ=μₖN=0.20(49.0)=9.80 N, dirigida contra el movimiento."},
+    {title: "Escribir las ecuaciones de Newton", body: "Para el bloque de 5 kg, en el sentido de su aceleración: T−fₖ=m₁a, es decir T−9.80=5a. Para el bloque colgante, tomando abajo como positivo: m₂g−T=m₂a, o 9(9.80)−T=9a."},
+    {title: "Resolver a y luego T", body: "Al sumar se elimina T: 9g−fₖ=(5+9)a, así que a=(88.2−9.80)/14=5.60 m/s². Sustituyendo en la ecuación del bloque de mesa, T=5a+fₖ=5(5.60)+9.80=37.8 N."}
   ],
   answer: "a = 5.60 m/s² (bloque de 9 kg hacia abajo); T = 37.8 N.",
   diagram: "uaslp_atwood"
@@ -2557,8 +2557,8 @@ const exercises = {
   tips: "El radio es la mitad del diámetro. Relaciona aceleración centrípeta con velocidad angular y convierte de rad/s a rpm.",
   videos: [],
   steps: [
-    {title: "Encontrar la velocidad angular", body: "r = 200 m y a_c = ω²r; por tanto ω = √(9.8/200) = 0.221 rad/s."},
-    {title: "Convertir a revoluciones por minuto", body: "rpm = ω(60)/(2π) = 0.221(60)/(2π) = 2.11 rpm."}
+    {title: "Convertir diámetro a radio y aplicar aceleración centrípeta", body: "Los astronautas están a r=400/2=200 m del eje. Para producir gravedad artificial, la aceleración centrípeta debe ser 9.8 m/s²: a_c=ω²r. De aquí ω=√(a_c/r)=√(9.8/200)=0.221 rad/s."},
+    {title: "Convertir velocidad angular a rpm", body: "Una vuelta equivale a 2π radianes y un minuto a 60 s. Entonces rpm=ω(60)/(2π)=0.221(60)/(2π)=2.11 revoluciones por minuto."}
   ],
   answer: "2.11 rpm.",
   diagram: "uaslp_satellite"
@@ -2570,8 +2570,8 @@ const exercises = {
   tips: "Usa el desplazamiento desde el reposo para hallar la aceleración; la tensión sostiene el peso y acelera el instrumento hacia arriba.",
   videos: [],
   steps: [
-    {title: "Aceleración", body: "276 = ½a(15.0²), así que a = 552/225 = 2.45 m/s²."},
-    {title: "Segunda ley de Newton", body: "T − mg = ma; T = 6.50(9.80 + 2.45) = 79.6 N."}
+    {title: "Obtener la aceleración de la nave", body: "La nave parte del reposo y acelera constantemente; su desplazamiento es Δy=½at². Con Δy=276 m y t=15.0 s, a=2(276)/(15.0²)=2.45 m/s² hacia arriba."},
+    {title: "Aplicar la segunda ley al instrumento", body: "Sobre el instrumento actúan T hacia arriba y mg hacia abajo. Con aceleración ascendente: T−mg=ma, por lo que T=m(g+a)=6.50(9.80+2.45)=79.6 N."}
   ],
   answer: "79.6 N hacia arriba.",
   diagram: "uaslp_spaceship"
@@ -2583,8 +2583,8 @@ const exercises = {
   tips: "En el umbral de deslizamiento, la componente del peso paralela a la sartén iguala la fricción estática máxima.",
   videos: [],
   steps: [
-    {title: "Condición de deslizamiento inminente", body: "mg sinθ = μₛN y N = mg cosθ."},
-    {title: "Despejar el ángulo", body: "tanθ = μₛ = 0.04; θ = tan⁻¹(0.04) = 2.29°."}
+    {title: "Dibujar fuerzas en el instante previo a resbalar", body: "Sobre la sartén inclinada, el peso mg apunta hacia abajo. Sus componentes son mg sinθ cuesta abajo y mg cosθ perpendicular; la normal vale N=mg cosθ. Justo antes de deslizar, la fricción estática alcanza su máximo f_s,max=μₛN y apunta cuesta arriba."},
+    {title: "Igualar fuerzas paralelas y resolver θ", body: "En el umbral no hay aceleración paralela: mg sinθ=μₛN=μₛmg cosθ. Se cancelan m y g, así que tanθ=μₛ=0.04; θ=tan⁻¹(0.04)=2.29°."}
   ],
   answer: "θ_min ≈ 2.3° sobre la horizontal.",
   diagram: "uaslp_incline"
@@ -2596,9 +2596,9 @@ const exercises = {
   tips: "La compresión total al soltarla es 10.2 + 28.6 = 38.8 cm. En el punto más alto, toda la energía inicial del resorte se convirtió en energía gravitatoria.",
   videos: [{title: "Problema 6.47 — trabajo y energía con resorte", url: "https://www.youtube.com/watch?v=qYkhJQ87Dwg"}],
   steps: [
-    {title: "Constante del resorte", body: "En equilibrio mg = kx, de modo que k = (7.94)(9.80)/0.102 = 763 N/m."},
-    {title: "Energía antes de soltar", body: "x_total = 0.102 + 0.286 = 0.388 m. U_s = ½kx_total² = ½(763)(0.388²) = 57.4 J."},
-    {title: "Altura máxima", body: "Tomando la posición más baja como referencia: mgh = U_s. h = 57.4/[7.94(9.80)] = 0.737 m."}
+    {title: "Usar el equilibrio para hallar k", body: "Con la piedra en reposo sobre el resorte, la fuerza elástica hacia arriba equilibra el peso: kx=mg. La compresión de equilibrio es x=0.102 m, así que k=mg/x=7.94(9.80)/0.102=763 N/m."},
+    {title: "Encontrar compresión total y energía elástica", body: "La piedra se empuja otros 0.286 m hacia abajo, por lo que la compresión medida desde la longitud natural es x_total=0.102+0.286=0.388 m. La energía guardada es U_s=½kx_total²=½(763)(0.388²)=57.4 J."},
+    {title: "Convertir la energía en altura", body: "Tomo la posición más baja como U_g=0. En la altura máxima, la piedra se detiene y el resorte ya no almacena energía; por conservación, U_s=mgh. Entonces h=57.4/[7.94(9.80)]=0.737 m sobre la posición más baja."}
   ],
   answer: "(a) k ≈ 763 N/m. (b) U_s ≈ 57.4 J. (c) h ≈ 0.737 m sobre la posición más baja.",
   diagram: "uaslp_spring"
@@ -2610,8 +2610,8 @@ const exercises = {
   tips: "Rapidez es escalar; velocidad y aceleración son vectores. En movimiento circular uniforme cambian sus direcciones.",
   videos: [],
   steps: [
-    {title: "Velocidad", body: "La magnitud de la velocidad (rapidez) es constante, pero su dirección cambia continuamente; por eso el vector velocidad no es constante."},
-    {title: "Aceleración centrípeta", body: "La aceleración apunta hacia el centro. Su dirección también gira con el satélite, así que el vector aceleración cambia aunque su magnitud sea constante."}
+    {title: "Distinguir rapidez de velocidad", body: "En una órbita circular uniforme, la rapidez (magnitud de v) permanece constante. Sin embargo, la dirección de v cambia en cada punto de la órbita; por ello el vector velocidad no es constante."},
+    {title: "Analizar el vector aceleración", body: "La aceleración centrípeta tiene magnitud v²/r constante y apunta hacia el centro. Al moverse el satélite, esa dirección también gira; por eso el vector aceleración cambia aunque su magnitud no cambie. La opción correcta es e."}
   ],
   answer: "e) La aceleración y la velocidad vectorial son ambas no constantes.",
   diagram: "uaslp_satellite"
@@ -2623,8 +2623,8 @@ const exercises = {
   tips: "La tensión es la fuerza horizontal neta sobre el bloque de 4 kg. Para el bloque colgante, el peso supera la tensión.",
   videos: [{title: "Problema 6.65 — sistema de dos bloques y polea", url: "https://www.youtube.com/watch?v=Eei_805fsLc"}],
   steps: [
-    {title: "Aceleración del bloque de 4 kg", body: "T = m₁a, así que a = 10/4 = 2.50 m/s²."},
-    {title: "Masa colgante", body: "mg − T = ma; m(g − a) = T. Entonces m = 10/(9.80 − 2.50) = 1.37 kg."}
+    {title: "Encontrar la aceleración con el bloque sobre la mesa", body: "Para el bloque de 4 kg, la única fuerza horizontal es T; por la segunda ley, T=m₁a. Con T=10 N y m₁=4 kg, a=10/4=2.50 m/s² hacia la polea."},
+    {title: "Usar el bloque colgante para hallar m", body: "El bloque colgante acelera hacia abajo. Tomando abajo positivo: mg−T=ma. Despejando m(g−a)=T y m=10/(9.80−2.50)=1.37 kg."}
   ],
   answer: "(a) 2.50 m/s². (b) m ≈ 1.37 kg.",
   diagram: "uaslp_atwood"
@@ -2636,8 +2636,8 @@ const exercises = {
   tips: "La fuerza de fricción produce una desaceleración de magnitud μₖg. La masa se cancela.",
   videos: [{title: "Problema 6.31 — trabajo y energía al frenar", url: "https://www.youtube.com/watch?v=jSfSGX40xAU"}],
   steps: [
-    {title: "Aceleración por fricción", body: "a = −μₖg = −0.10(9.80) = −0.980 m/s²."},
-    {title: "Distancia de frenado", body: "0 = v₀² + 2aΔx; Δx = 10²/[2(0.980)] = 51.0 m."}
+    {title: "Obtener la desaceleración", body: "En la superficie horizontal, N=mg; la fricción cinética es fₖ=μₖN=μₖmg y apunta contra el movimiento. De ma=−fₖ resulta a=−μₖg=−0.10(9.80)=−0.980 m/s²; la masa se cancela."},
+    {title: "Calcular la distancia hasta detenerse", body: "El disco termina con v_f=0. Uso v_f²=v₀²+2aΔx: 0=10²+2(−0.980)Δx. Entonces Δx=100/1.96=51.0 m."}
   ],
   answer: "51.0 m.",
   diagram: "uaslp_friction"
@@ -2649,8 +2649,8 @@ const exercises = {
   tips: "El peso se descompone en mg sinθ paralelo al plano y mg cosθ perpendicular. La normal cancela la componente perpendicular.",
   videos: [{title: "Problema 6.11 — trabajo sobre un plano inclinado", url: "https://www.youtube.com/watch?v=ljdVokfsvek"}],
   steps: [
-    {title: "Fuerzas paralelas al plano", body: "La componente que acelera el bloque cuesta abajo es mg sin30°. No hay fricción."},
-    {title: "Segunda ley de Newton", body: "ma = mg sin30°, por lo que a = g sin30° = 9.80(0.5) = 4.90 m/s²."}
+    {title: "Dibujar el diagrama de cuerpo libre", body: "Sobre el bloque actúan el peso mg vertical hacia abajo y la normal N perpendicular al plano. Descompongo el peso: mgcos30° perpendicular y mgsin30° paralela cuesta abajo. La normal cancela la componente perpendicular; la superficie no ejerce fricción."},
+    {title: "Aplicar Newton a lo largo del plano", body: "La fuerza neta paralela es mgsin30°. Con ΣF∥=ma, ma=mgsin30° y se cancela la masa: a=gsin30°=9.80(0.5)=4.90 m/s² cuesta abajo."}
   ],
   answer: "4.90 m/s² cuesta abajo. El diagrama de cuerpo libre incluye mg hacia abajo y N perpendicular al plano.",
   diagram: "uaslp_incline"
@@ -2662,8 +2662,8 @@ const exercises = {
   tips: "La rampa forma 30° porque sinθ = 2/4. Compara la componente del peso cuesta abajo con la fricción cuesta arriba.",
   videos: [{title: "Problema 6.23 — trabajo y energía con fricción en una rampa", url: "https://www.youtube.com/watch?v=eyEEV9nT5vI"}],
   steps: [
-    {title: "Componentes del peso y fricción", body: "W∥ = 2000sin30° = 1000 N cuesta abajo. N = 2000cos30° = 1732 N; fₖ = μₖN = 520 N cuesta arriba."},
-    {title: "Fuerza para velocidad constante", body: "Sin intervención, la caja aceleraría cuesta abajo con fuerza neta 1000 − 520 = 480 N. Para mantener velocidad constante hay que aplicar esa fuerza cuesta arriba."}
+    {title: "Encontrar la geometría y las fuerzas de contacto", body: "La rampa tiene longitud 4 m y altura 2 m, así que sinθ=2/4 y θ=30°. El peso paralelo es W∥=2000sin30°=1000 N cuesta abajo. La normal es N=Wcos30°=1732 N, por lo que la fricción cinética fₖ=μₖN=0.30(1732)=520 N apunta cuesta arriba."},
+    {title: "Determinar la fuerza que mantiene velocidad constante", body: "Sin fuerza aplicada, quedaría una fuerza neta 1000−520=480 N cuesta abajo. Para que la velocidad sea constante, la fuerza neta debe ser cero; por tanto se debe retener la caja con aproximadamente 480 N cuesta arriba."}
   ],
   answer: "(a) Hay que retener la caja. (b) 480 N aproximadamente, paralela y cuesta arriba.",
   diagram: "uaslp_incline"
@@ -2675,8 +2675,8 @@ const exercises = {
   tips: "La cuerda superior sostiene ambos objetos; considera el sistema completo o suma las tensiones en equilibrio.",
   videos: [],
   steps: [
-    {title: "Diagrama de cuerpo libre del sistema", body: "La tensión superior T_A equilibra los pesos de A y B: T_A − (m_A + m_B)g = 0."},
-    {title: "Calcular la tensión", body: "T_A = (1 + 2)(9.80) = 29.4 N."}
+    {title: "Relacionar las tensiones y pesos", body: "El bloque B está en reposo, así que su cuerda inferior tira hacia arriba con T_B=m_Bg=2(9.80)=19.6 N. Para el bloque A, la cuerda superior debe sostener tanto su propio peso como la tensión T_B que ejerce el bloque inferior."},
+    {title: "Calcular la tensión superior", body: "En equilibrio para A: T_A−m_Ag−T_B=0. Sustituyendo T_B=m_Bg, T_A=(m_A+m_B)g=(1+2)(9.80)=29.4 N."}
   ],
   answer: "T_A = 29.4 N.",
   diagram: "uaslp_hanging_masses"
@@ -2688,8 +2688,8 @@ const exercises = {
   tips: "La normal equilibra solo la componente del peso perpendicular a la superficie, no necesariamente el peso completo.",
   videos: [],
   steps: [
-    {title: "Descomponer el peso", body: "Para una inclinación θ, la componente perpendicular del peso es mg cosθ."},
-    {title: "Comparar con la normal", body: "Si no hay otras fuerzas perpendiculares, N = mg cosθ. Para θ > 0, cosθ < 1, por lo que N < mg."}
+    {title: "Analizar fuerzas perpendiculares a la superficie", body: "En un plano inclinado de ángulo θ, el peso mg se descompone en mgcosθ perpendicular al plano y mgsinθ paralela cuesta abajo. Si no hay aceleración perpendicular ni otras fuerzas en esa dirección, la normal equilibra solo mgcosθ."},
+    {title: "Decidir si la afirmación es verdadera", body: "La normal es N=mgcosθ, no mg. Para cualquier inclinación θ>0, cosθ<1 y N<mg; solo en un plano horizontal (θ=0) coinciden."}
   ],
   answer: "Falso para un plano inclinado: N = mg cosθ (si no hay otras fuerzas perpendiculares). Solo en una superficie horizontal N = mg.",
   diagram: "uaslp_incline"
@@ -2701,8 +2701,8 @@ const exercises = {
   tips: "Suma las fuerzas como vectores y divide cada componente de la fuerza neta entre la masa.",
   videos: [],
   steps: [
-    {title: "Fuerza neta", body: "F_net = (2 + 4)i + (−3 − 11)j = (6i − 14j) N."},
-    {title: "Aceleración vectorial y magnitud", body: "a = F_net/m = (1.50i − 3.50j) m/s². |a| = √(1.50² + 3.50²) = 3.81 m/s²."}
+    {title: "Sumar las fuerzas por componentes", body: "Las componentes i de F₁ y F₂ son 2 N y 4 N; las componentes j son −3 N y −11 N. Por tanto F_net=(2+4)i+(−3−11)j=(6i−14j) N."},
+    {title: "Dividir entre la masa y calcular la magnitud", body: "Por la segunda ley, a=F_net/m=(6/4)i+(−14/4)j=(1.50i−3.50j) m/s². Su magnitud es √(1.50²+3.50²)=3.81 m/s²."}
   ],
   answer: "(a) a = (1.50i − 3.50j) m/s². (b) |a| = 3.81 m/s².",
   diagram: "uaslp_vectors"
@@ -2714,8 +2714,8 @@ const exercises = {
   tips: "Mientras sube, tanto la componente del peso como la fricción apuntan cuesta abajo.",
   videos: [{title: "Problema 6.23 — trabajo y energía con fricción en una rampa", url: "https://www.youtube.com/watch?v=eyEEV9nT5vI"}],
   steps: [
-    {title: "Aceleración cuesta abajo", body: "a = −g(sin25° + μₖcos25°) = −9.80(0.4226 + 0.23·0.9063) = −6.18 m/s²."},
-    {title: "Distancia hasta detenerse", body: "0 = v₀² + 2aΔx. Δx = 7²/[2(6.18)] = 3.96 m."}
+    {title: "Encontrar las fuerzas que frenan el bloque", body: "El bloque sube, así que tomo cuesta arriba como positivo; tanto mg sin25° como la fricción apuntan cuesta abajo. La normal es N=mgcos25° y fₖ=μₖN. Por ello a=−g(sin25°+μₖcos25°)=−9.80(0.4226+0.23·0.9063)=−6.18 m/s²."},
+    {title: "Usar la velocidad final cero para hallar distancia", body: "Al detenerse v_f=0. En v_f²=v₀²+2aΔx, sustituyo v₀=7 m/s y a=−6.18 m/s²: 0=7²−2(6.18)Δx. Entonces Δx=49/[2(6.18)]=3.96 m cuesta arriba."}
   ],
   answer: "3.96 m cuesta arriba desde el punto de partida.",
   diagram: "uaslp_incline"
@@ -2727,8 +2727,8 @@ const exercises = {
   tips: "Convierte la rapidez a m/s. En una superficie horizontal, la desaceleración de frenado tiene magnitud μₖg.",
   videos: [{title: "Problema 6.31 — trabajo y energía al frenar", url: "https://www.youtube.com/watch?v=jSfSGX40xAU"}],
   steps: [
-    {title: "Convertir rapidez y encontrar desaceleración", body: "v₀ = 100/3.6 = 27.78 m/s. a = −μₖg = −0.25(9.80) = −2.45 m/s²."},
-    {title: "Distancia de frenado", body: "0 = v₀² + 2aΔx; Δx = 27.78²/[2(2.45)] = 157.5 m."}
+    {title: "Convertir la rapidez y determinar la fuerza de frenado", body: "100 km/h ÷ 3.6 = 27.78 m/s. En una carretera horizontal N=mg, de modo que fₖ=μₖN=μₖmg. La segunda ley da a=−fₖ/m=−μₖg=−0.25(9.80)=−2.45 m/s²."},
+    {title: "Calcular la distancia hasta detenerse", body: "El auto se detiene, así que v_f=0. Uso v_f²=v₀²+2aΔx: 0=27.78²+2(−2.45)Δx. Despejando, Δx=27.78²/[2(2.45)]=157.5 m, aproximadamente 158 m."}
   ],
   answer: "Aproximadamente 158 m.",
   diagram: "uaslp_braking"
@@ -2740,9 +2740,9 @@ const exercises = {
   tips: "En el nudo, T₁ tira hacia la pared (abajo-izquierda), la fuerza de 80 N apunta arriba-derecha y T₂ tira hacia abajo.",
   videos: [],
   steps: [
-    {title: "Equilibrio horizontal", body: "80cos60° − T₁sin60° = 0; por tanto T₁ = 40/sin60° = 46.2 N."},
-    {title: "Equilibrio vertical", body: "80sin60° − T₁cos60° − T₂ = 0. T₂ = 69.3 − 23.1 = 46.2 N."},
-    {title: "Masa suspendida", body: "T₂ = mg; m = 46.2/9.80 = 4.71 kg."}
+    {title: "Plantear el equilibrio horizontal del nudo", body: "Tomo +x a la derecha y +y hacia arriba. La fuerza de 80 N aporta 80cos60° hacia la derecha; T₁ apunta hacia la pared, con componente horizontal T₁sin60° a la izquierda. Como el nudo está en reposo, ΣFₓ=0: 80cos60°−T₁sin60°=0, de donde T₁=46.2 N."},
+    {title: "Plantear el equilibrio vertical", body: "La fuerza de 80 N aporta 80sin60° hacia arriba. T₁ tiene una componente T₁cos60° hacia abajo y T₂ también tira hacia abajo. ΣFᵧ=0: 80sin60°−T₁cos60°−T₂=0; usando T₁=46.2 N, resulta T₂=46.2 N."},
+    {title: "Convertir la tensión T₂ en masa", body: "El bloque colgante está en reposo, así que T₂ equilibra su peso: T₂−mg=0. Por tanto m=T₂/g=46.2/9.80=4.71 kg."}
   ],
   answer: "T₁ = 46.2 N; T₂ = 46.2 N; m = 4.71 kg.",
   diagram: "uaslp_reg2_equilibrium"
@@ -2754,8 +2754,8 @@ const exercises = {
   tips: "La energía cinética depende del cuadrado de la rapidez, no de la dirección de la velocidad.",
   videos: [{title: "Energía cinética — concepto, fórmula y problemas", url: "https://www.youtube.com/watch?v=cL4H9Vwd8v4"}],
   steps: [
-    {title: "Comparar las energías", body: "K = ½mv². Con rapidez 2v: K′ = ½m(2v)² = 4(½mv²)."},
-    {title: "Considerar la dirección", body: "Invertir la dirección no hace negativa la energía cinética, porque la rapidez está elevada al cuadrado."}
+    {title: "Escribir la energía cinética inicial y final", body: "Inicialmente K=½mv². Después la partícula va hacia la izquierda, así que su velocidad con derecha positiva es v_f=−2v, pero su rapidez es |v_f|=2v. Por tanto K_f=½m(−2v)²=½m(4v²)=4K."},
+    {title: "Elegir la opción", body: "El signo negativo de la velocidad desaparece al elevarla al cuadrado; la energía cinética no es negativa ni depende de la dirección. Corresponde la opción c), 4K."}
   ],
   answer: "c) 4K.",
   diagram: "uaslp_energy"
@@ -2767,9 +2767,9 @@ const exercises = {
   tips: "Las partes (a) y (b) son energía transferida a los 800 kg de cada minuto. Suma ambas y divide entre 60 s para obtener la potencia media.",
   videos: [{title: "Potencia mecánica y rendimiento", url: "https://www.youtube.com/watch?v=b7xGz-Qqq9s"}],
   steps: [
-    {title: "Trabajo contra la gravedad", body: "W_g = mgh = 800(9.80)(14) = 1.0976 × 10⁵ J por minuto."},
-    {title: "Energía cinética de salida", body: "W_K = ½mv² = ½(800)(18²) = 1.296 × 10⁵ J por minuto."},
-    {title: "Potencia media", body: "W_total = 2.3936 × 10⁵ J por minuto. P = W_total/60 = 3.99 × 10³ W."}
+    {title: "Calcular el trabajo para elevar el agua", body: "En cada minuto salen 800 kg de agua y se elevan 14 m. El trabajo contra la gravedad es el aumento de energía potencial: W_g=mgh=800 kg(9.80 m/s²)(14 m)=1.0976×10⁵ J por minuto."},
+    {title: "Calcular el trabajo para darle rapidez de salida", body: "Suponiendo que el agua parte del reposo en el pozo, la bomba también debe suministrar energía cinética para alcanzar 18 m/s: W_K=ΔK=½m(v_f²−v_i²)=½(800)(18²−0²)=1.296×10⁵ J por minuto."},
+    {title: "Sumar los trabajos y calcular potencia", body: "El trabajo total por minuto es W_total=W_g+W_K=1.0976×10⁵+1.296×10⁵=2.3936×10⁵ J. Como ese trabajo se realiza en 60 s, P=W_total/60=3.99×10³ W=3.99 kW."}
   ],
   answer: "(a) 1.10 × 10⁵ J/min. (b) 1.30 × 10⁵ J/min. (c) 3.99 kW.",
   diagram: "uaslp_pump"
@@ -2781,9 +2781,9 @@ const exercises = {
   tips: "A velocidad constante, la fuerza de tracción equilibra la componente total del peso paralela a la ladera. La longitud de 300 m no cambia la potencia instantánea.",
   videos: [{title: "Ejemplo 6.9 — fuerza y potencia", url: "https://www.youtube.com/watch?v=qHrCIA6GInw"}],
   steps: [
-    {title: "Masa total y rapidez", body: "M = 50(70) = 3500 kg; v = 12/3.6 = 3.33 m/s."},
-    {title: "Fuerza cuesta arriba", body: "F = Mg sin15° = 3500(9.80)sin15° = 8.87 × 10³ N."},
-    {title: "Potencia", body: "P = Fv = (8.87 × 10³)(3.33) = 2.96 × 10⁴ W."}
+    {title: "Calcular la carga total, rapidez y tiempo de subida", body: "La masa total remolcada es M=50 pasajeros(70 kg)=3500 kg. Convierto la velocidad de la cuerda: 12 km/h÷3.6=3.33 m/s. Recorrer 300 m toma t=L/v=300/3.33≈90 s."},
+    {title: "Hallar la fuerza paralela necesaria", body: "A velocidad constante la aceleración es cero. Despreciando fricción, la tracción debe equilibrar la componente del peso cuesta abajo: F=Mg sin15°=3500(9.80)sin15°=8.87×10³ N."},
+    {title: "Calcular la potencia", body: "El trabajo para subir los pasajeros por 300 m de ladera es W=FL=(8.87×10³)(300)≈2.66×10⁶ J. Al dividir por t≈90 s se obtiene P≈2.96×10⁴ W=29.6 kW, igual que con P=Fv."}
   ],
   answer: "P ≈ 29.6 kW.",
   diagram: "uaslp_ski_tow"
@@ -2795,8 +2795,8 @@ const exercises = {
   tips: "Reducir la rapidez en 45% significa que la rapidez final es 55% de la inicial: 1.65 m/s.",
   videos: [{title: "Problema 6.23 — trabajo y energía con fricción", url: "https://www.youtube.com/watch?v=eyEEV9nT5vI"}],
   steps: [
-    {title: "Rapidez final y cambio de energía", body: "v_f = 0.55(3.0) = 1.65 m/s. ΔK = ½m(v_f² − v_i²)."},
-    {title: "Igualar el trabajo de fricción", body: "−0.25mgd = ½m(1.65² − 3.0²). Se cancela m y d = (3.0² − 1.65²)/(0.50g) = 1.28 m."}
+    {title: "Interpretar la reducción de rapidez y calcular ΔK", body: "Reducir la rapidez en 45% deja el 55% de la rapidez inicial: v_f=0.55(3.0)=1.65 m/s. El cambio de energía cinética es ΔK=K_f−K_i=½m(v_f²−v_i²), que es negativo porque la patinadora pierde rapidez."},
+    {title: "Igualar el trabajo de fricción al cambio de energía", body: "La fricción vale 0.25 veces el peso: fₖ=0.25mg, y actúa contra el movimiento, así que W_f=−0.25mgd. Por el teorema trabajo–energía, −0.25mgd=½m(1.65²−3.0²). Se cancela m y d=(3.0²−1.65²)/(0.50g)=1.28 m."}
   ],
   answer: "La zona áspera mide aproximadamente 1.28 m.",
   diagram: "uaslp_friction"
@@ -2808,9 +2808,9 @@ const exercises = {
   tips: "Justo antes y después del rebote la energía mecánica se compara usando las alturas máximas; la energía perdida se transforma principalmente en sonido, calor y deformación.",
   videos: [{title: "Energía mecánica — principio de conservación", url: "https://www.youtube.com/watch?v=f4IWnif1wjs"}],
   steps: [
-    {title: "Energía inicial", body: "K₀ = 0 y U₀ = mgh₀ = 0.650(9.80)(2.50) = 15.9 J."},
-    {title: "Energía después del primer rebote", body: "h₁ = 0.75(2.50) = 1.875 m. E₁ = mgh₁ = 11.9 J."},
-    {title: "Energía disipada", body: "ΔE_perdida = E₀ − E₁ = 15.9 − 11.9 = 3.98 J."}
+    {title: "Calcular la energía mecánica al soltarla", body: "Convierto 650 g a m=0.650 kg. La pelota se suelta desde el reposo, así que K₀=0; tomando el suelo como altura cero, E₀=U₀=mgh₀=0.650(9.80)(2.50)=15.9 J."},
+    {title: "Determinar la energía después del primer rebote", body: "La siguiente altura máxima es h₁=0.75h₀=0.75(2.50)=1.875 m. En esa altura la rapidez vuelve a ser cero, por lo que E₁=mgh₁=0.650(9.80)(1.875)=11.9 J."},
+    {title: "Encontrar la energía cinética transformada", body: "La energía mecánica perdida durante el rebote es E₀−E₁=15.9−11.9=3.98 J. Esa cantidad se transformó principalmente en energía interna por deformación, sonido y calor."}
   ],
   answer: "(a) 15.9 J. (b) 3.98 J perdidos en el primer rebote.",
   diagram: "uaslp_bounce"
@@ -2822,8 +2822,8 @@ const exercises = {
   tips: "Solo la componente de la fuerza paralela al desplazamiento realiza trabajo.",
   videos: [{title: "Ejemplo 6.1 — trabajo realizado por una fuerza constante", url: "https://www.youtube.com/watch?v=onufZlYktDQ"}],
   steps: [
-    {title: "Componente en la dirección del movimiento", body: "F∥ = 35cos25° = 31.7 N."},
-    {title: "Trabajo", body: "W = Fd cosθ = 35(60)cos25° = 1.90 × 10³ J. La componente vertical no realiza trabajo porque el desplazamiento es horizontal."}
+    {title: "Identificar el ángulo que forma la fuerza con el movimiento", body: "El carrito se desplaza 60 m horizontalmente; la fuerza aplicada de 35 N apunta 25° debajo de esa dirección. Su componente paralela es F∥=35cos25°=31.7 N, mientras su componente vertical es perpendicular al desplazamiento."},
+    {title: "Calcular el trabajo y su signo", body: "Por definición W=F·Δr=Fdcosθ. Sustituyendo W=35(60)cos25°=1.90×10³ J, positivo porque la componente horizontal de la fuerza apunta en el mismo sentido del desplazamiento. La componente vertical no hace trabajo porque no hay desplazamiento vertical."}
   ],
   answer: "W ≈ 1.90 × 10³ J.",
   diagram: "uaslp_cart_work"
@@ -2835,10 +2835,10 @@ const exercises = {
   tips: "Distingue energía mecánica de energía total; el trabajo no conservativo puede ser positivo o negativo, y un resorte ideal es simétrico respecto a su equilibrio.",
   videos: [{title: "Energía mecánica — principio de conservación", url: "https://www.youtube.com/watch?v=f4IWnif1wjs"}],
   steps: [
-    {title: "a) Energía en un sistema conservativo", body: "Verdadero si se refiere a la energía mecánica: con solo fuerzas conservativas, K + U permanece constante."},
-    {title: "b) Trabajo del suelo al saltar", body: "Falso en el modelo usual: durante el impulso el pie no se desliza sobre el suelo, de modo que la normal no realiza trabajo en el punto de contacto. La energía química de los músculos aumenta la energía mecánica."},
-    {title: "c) Trabajo de fuerzas no gravitatorias", body: "Falso. W_no conservativo = ΔE_mecánica; ese trabajo puede aumentar o disminuir la energía mecánica."},
-    {title: "d) Compresión y extensión", body: "Falso. Para ambos desplazamientos de magnitud x desde equilibrio, el trabajo externo es W = ½kx²."}
+    {title: "a) Energía de un sistema conservativo", body: "Verdadero para la energía mecánica: si solo actúan fuerzas conservativas, la energía puede intercambiarse entre cinética K y potencial U, pero su suma E_mec=K+U se mantiene constante."},
+    {title: "b) Trabajo del suelo al saltar", body: "Falso en el modelo habitual. Mientras el pie empuja el suelo sin deslizarse, el punto de contacto no se desplaza, así que la fuerza normal del suelo no realiza trabajo sobre ese punto. La energía química de los músculos se transforma en energía mecánica y potencial gravitatoria."},
+    {title: "c) Trabajo de fuerzas distintas de la gravedad", body: "Falso. El trabajo no conservativo cumple W_nc=ΔE_mec=E_mec,f−E_mec,i. Si la fuerza aporta energía, W_nc>0 y aumenta E_mec; si disipa energía, W_nc<0 y la disminuye."},
+    {title: "d) Comprimir frente a estirar un resorte", body: "Falso. Desde el equilibrio, para comprimir o estirar una distancia de magnitud x se realiza W=∫₀ˣ kx dx=½kx². El signo del desplazamiento cambia, pero el trabajo necesario para almacenar esa energía tiene la misma magnitud."}
   ],
   answer: "(a) Verdadero (energía mecánica). (b) Falso. (c) Falso. (d) Falso.",
   diagram: "uaslp_energy"
@@ -2851,8 +2851,8 @@ const exercises = {
   warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [{title: "Ejemplo 6.1 — trabajo realizado por una fuerza constante", url: "https://www.youtube.com/watch?v=onufZlYktDQ"}],
   steps: [
-    {title: "Empujar y tirar", body: "Al empujar, fuerza y desplazamiento apuntan hacia adelante: W = Fd > 0. Al tirar hacia atrás, ambos apuntan hacia atrás: W = Fd > 0."},
-    {title: "Sierra inmóvil", body: "Si no hay desplazamiento, W = F·Δr = 0 aunque se aplique una fuerza."}
+    {title: "Analizar el trabajo durante cada carrera", body: "El trabajo es W=Fdcosθ. Al empujar hacia adelante, la fuerza sobre la sierra y su desplazamiento apuntan ambos hacia adelante (θ≈0°), así que el trabajo hecho por usted es positivo. Al tirar hacia atrás, fuerza y desplazamiento apuntan ambos hacia atrás; también realiza trabajo positivo sobre la sierra."},
+    {title: "Caso en que la sierra no se mueve", body: "Si la sierra permanece inmóvil, Δr=0. Entonces W=F·Δr=0 aunque usted ejerza una fuerza; puede cansarse, pero esa fuerza no transfiere trabajo mecánico a la sierra durante ese intervalo."}
   ],
   answer: "(a) Sí, trabajo positivo. (b) Sí, trabajo positivo. (c) Trabajo cero mientras no hay desplazamiento.",
   diagram: "uaslp_saw"
@@ -2865,8 +2865,8 @@ const exercises = {
   warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [{title: "Ejemplo 6.9 — fuerza y potencia", url: "https://www.youtube.com/watch?v=qHrCIA6GInw"}],
   steps: [
-    {title: "Masa y trabajo", body: "m = 6000(1000) = 6.00 × 10⁶ kg. W = mgh = (6.00 × 10⁶)(9.80)(1.2) = 7.056 × 10⁷ J."},
-    {title: "Potencia media", body: "P = W/t = (7.056 × 10⁷)/60 = 1.176 × 10⁶ W."}
+    {title: "Convertir la carga y calcular el trabajo", body: "Una tonelada equivale a 1000 kg, así que m=6000(1000)=6.00×10⁶ kg. Como la carga se eleva 1.2 m a velocidad constante, la grúa debe realizar trabajo contra la gravedad: W=mgh=(6.00×10⁶)(9.80)(1.2)=7.056×10⁷ J."},
+    {title: "Calcular la potencia media durante el minuto", body: "La potencia es trabajo dividido entre tiempo. Un minuto son 60 s, por lo que P=W/t=(7.056×10⁷)/60=1.176×10⁶ W≈1.18 MW."}
   ],
   answer: "(a) 7.06 × 10⁷ J. (b) 1.18 MW.",
   diagram: "uaslp_crane"
@@ -2878,8 +2878,8 @@ const exercises = {
   tips: "La energía potencial inicial se reparte entre el trabajo perdido por fricción y la energía almacenada en el resorte.",
   videos: [{title: "Problema 6.47 — trabajo y energía con resorte en una rampa", url: "https://www.youtube.com/watch?v=qYkhJQ87Dwg"}],
   steps: [
-    {title: "Energía inicial y del resorte", body: "E_i = mgh = 10.0(9.80)(3.00) = 294 J. U_s = ½kx² = ½(2250)(0.300²) = 101.25 J."},
-    {title: "Trabajo de fricción", body: "E_i − μₖmgL = U_s, con L = 6.00 m. Entonces μₖ = (294 − 101.25)/[10.0(9.80)(6.00)] = 0.328."}
+    {title: "Identificar energías al inicio y al final", body: "Tomo el nivel del tramo rugoso y del resorte como U_g=0. En A, el bloque parte del reposo a h=3.00 m, así que E_i=mgh=10.0(9.80)(3.00)=294 J. Al detenerse momentáneamente, la energía almacenada es U_s=½kx²=½(2250)(0.300²)=101.25 J."},
+    {title: "Aplicar energía con el trabajo de fricción", body: "Solo en B–C actúa fricción: W_f=−fₖL=−μₖmg(6.00). El balance es E_i+W_f=U_s, es decir 294−μₖ(10.0)(9.80)(6.00)=101.25. Despejando, μₖ=(294−101.25)/[10.0(9.80)(6.00)]=0.328."}
   ],
   answer: "μₖ ≈ 0.328.",
   diagram: "uaslp_spring_track"
@@ -2891,10 +2891,10 @@ const exercises = {
   tips: "Conserva el momento por componentes. La energía cinética no se conserva en una colisión perfectamente inelástica.",
   videos: [{title: "Colisiones en 2D — Ejemplo 1", url: "https://www.youtube.com/watch?v=RY67wrD5jTs"}],
   steps: [
-    {title: "Momento inicial", body: "pₓ = 90(5) = 450 kg·m/s; pᵧ = 95(3) = 285 kg·m/s. La masa conjunta es 185 kg."},
-    {title: "Velocidad conjunta", body: "vₓ = 450/185 = 2.43 m/s; vᵧ = 285/185 = 1.54 m/s. |v| = 2.88 m/s a 32.3° al norte del este."},
-    {title: "Energía cinética perdida", body: "K_i = ½(90)(5²) + ½(95)(3²) = 1552.5 J. K_f = ½(185)(2.88²) ≈ 766.5 J; ΔK ≈ 786 J."},
-    {title: "Interpretar la pérdida", body: "La energía cinética convertida en deformación, sonido y energía interna no desaparece de la energía total del sistema."}
+    {title: "Definir ejes y conservar momento por componentes", body: "Tomo +x al este y +y al norte. Como tras la tacleada los jugadores se mueven juntos, la masa final es 90+95=185 kg. Los momentos iniciales son pₓ=90(5)=450 kg·m/s y pᵧ=95(3)=285 kg·m/s."},
+    {title: "Encontrar la velocidad común", body: "El momento total se conserva en cada eje: 185vₓ=450 y 185vᵧ=285. Así vₓ=2.43 m/s al este y vᵧ=1.54 m/s al norte. La rapidez es √(2.43²+1.54²)=2.88 m/s, a 32.3° al norte del este."},
+    {title: "Comparar energías cinéticas", body: "Antes del choque K_i=½(90)(5²)+½(95)(3²)=1552.5 J. Después K_f=½(185)(2.88²)≈766.5 J; la diferencia es aproximadamente 786 J."},
+    {title: "Explicar la energía cinética que disminuye", body: "Como los jugadores quedan unidos, el choque es perfectamente inelástico y K no se conserva. Los ≈786 J de energía cinética se transforman en deformación, sonido y energía interna; no desaparece la energía total."}
   ],
   answer: "(a) v ≈ 2.88 m/s a 32.3° al norte del este. (b) Se pierden ≈ 786 J de energía cinética.",
   diagram: "uaslp_collision_2d"
@@ -2906,8 +2906,8 @@ const exercises = {
   tips: "Elige la derecha como positiva y conserva el momento lineal total.",
   videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
   steps: [
-    {title: "Momento antes del choque", body: "p_i = 3(4) + 8(−1.5) = 12 − 12 = 0 kg·m/s."},
-    {title: "Velocidad común", body: "p_f = (3 + 8)v_f = 0; por tanto v_f = 0 m/s."}
+    {title: "Asignar signos y sumar el momento inicial", body: "Tomo la derecha como positiva. El bloque de 3 kg tiene p₁=3(4)=12 kg·m/s; el de 8 kg va a la izquierda, así que p₂=8(−1.5)=−12 kg·m/s. El momento total inicial es cero."},
+    {title: "Aplicar conservación al conjunto unido", body: "Después del choque se mueven juntos con masa total 3+8=11 kg. Como no hay fuerza horizontal externa, 11v_f=p_i=0, por lo que v_f=0 m/s."}
   ],
   answer: "Los dos cuerpos quedan en reposo inmediatamente después del choque.",
   diagram: "uaslp_collision_1d"
@@ -2919,8 +2919,8 @@ const exercises = {
   tips: "En un choque elástico frontal entre masas idénticas, las velocidades se intercambian.",
   videos: [{title: "Colisiones — Ejemplos", url: "https://www.youtube.com/watch?v=95GzlW2_-Eg"}],
   steps: [
-    {title: "Aplicar conservación", body: "Para masas iguales, conservar momento y energía cinética equivale a intercambiar las velocidades iniciales."},
-    {title: "Velocidades finales", body: "La canica que llegaba se detiene; la canica inicialmente en reposo sale con la rapidez de 30 cm/s."}
+    {title: "Aplicar las condiciones de choque elástico", body: "Las canicas tienen la misma masa y el choque es frontal y elástico; por eso se conservan tanto el momento como la energía cinética. En un choque 1D entre masas iguales, esas dos relaciones implican que intercambian sus velocidades."},
+    {title: "Asignar las velocidades intercambiadas", body: "La canica que inicialmente tenía 30 cm/s entrega esa rapidez a la canica que estaba en reposo: termina con 0 m/s y la otra sale a 30 cm/s en la dirección original."}
   ],
   answer: "Canica inicial: 0 m/s. Canica golpeada: 30 cm/s en la dirección original.",
   diagram: "uaslp_marbles"
@@ -2932,9 +2932,9 @@ const exercises = {
   tips: "Antes del choque la Tierra está en reposo. Conserva el momento total y usa la hipótesis de que el meteorito queda unido al planeta.",
   videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
   steps: [
-    {title: "Momento inicial", body: "p_i = (2000)(120) = 2.40 × 10⁵ kg·m/s en la dirección del meteorito."},
-    {title: "Velocidad común tras el impacto", body: "v_f = p_i/(M_T + m) ≈ (2.40 × 10⁵)/(5.98 × 10²⁴) = 4.01 × 10⁻²⁰ m/s."},
-    {title: "Dirección del movimiento conjunto", body: "El momento total inicial apunta en la dirección del meteorito. Como el meteorito queda incorporado, la Tierra y el meteorito se mueven juntos en esa misma dirección."}
+    {title: "Definir el sistema y el sentido positivo", body: "Supongo, como indica la solución estándar, que el meteorito queda incorporado a la Tierra. Elijo como positivo su dirección de llegada. Antes del choque la Tierra está en reposo, así que p_i=mv=(2000 kg)(120 m/s)=2.40×10⁵ kg·m/s."},
+    {title: "Conservar el momento para hallar la velocidad común", body: "Después del impacto se mueven unidos con masa M_T+m=5.98×10²⁴+2000 kg. De (M_T+m)v_f=p_i resulta v_f=2.40×10⁵/(5.98×10²⁴+2000)=4.01×10⁻²⁰ m/s."},
+    {title: "Interpretar signo y dirección", body: "El resultado es positivo respecto al eje elegido; por eso la Tierra y el meteorito avanzan juntos en la dirección original del meteorito, no en la opuesta."}
   ],
   answer: "La Tierra y el meteorito avanzan juntos a aproximadamente 4.01 × 10⁻²⁰ m/s en la dirección original del meteorito.",
   diagram: "uaslp_recoil"
@@ -2946,9 +2946,9 @@ const exercises = {
   tips: "Convierte ambas velocidades a m/s y conserva el momento por separado en los ejes oeste y sur.",
   videos: [{title: "Colisiones en 2D — Ejemplo 1", url: "https://www.youtube.com/watch?v=RY67wrD5jTs"}],
   steps: [
-    {title: "Velocidades y momento", body: "v_auto = 9.72 m/s al oeste; v_camión = 13.89 m/s al sur. p_x = 1400(−9.72), p_y = 2800(−13.89)."},
-    {title: "Velocidad común", body: "M_total = 4200 kg. vₓ = −3.24 m/s; vᵧ = −9.26 m/s. |v| = √(3.24² + 9.26²) = 9.81 m/s."},
-    {title: "Dirección", body: "θ = tan⁻¹(3.24/9.26) = 19.3° hacia el oeste desde el sur."}
+    {title: "Convertir velocidades y asignar ejes", body: "Tomo +x al este y +y al norte. 35 km/h=9.72 m/s hacia el oeste, de modo que vₓ,auto=−9.72 m/s. 50 km/h=13.89 m/s hacia el sur, así que vᵧ,camión=−13.89 m/s."},
+    {title: "Conservar momento en ambas direcciones", body: "Como quedan enganchados, la masa conjunta es 1400+2800=4200 kg. vₓ=(1400·−9.72)/4200=−3.24 m/s; vᵧ=(2800·−13.89)/4200=−9.26 m/s. La rapidez conjunta es √(3.24²+9.26²)=9.81 m/s."},
+    {title: "Expresar la dirección", body: "Ambos componentes son negativos, así que la dirección está en el cuadrante suroeste. El ángulo medido desde el sur hacia el oeste es tan⁻¹(|vₓ|/|vᵧ|)=tan⁻¹(3.24/9.26)=19.3°."}
   ],
   answer: "9.81 m/s a 19.3° al oeste del sur.",
   diagram: "uaslp_collision_2d"
@@ -2960,8 +2960,8 @@ const exercises = {
   tips: "Durante el choque conserva el momento; después, la energía mecánica determina la altura de subida.",
   videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
   steps: [
-    {title: "Choque inelástico", body: "m_b = 0.030 kg, m_p = 0.150 kg. v_f = m_bv_b/(m_b + m_p) = 0.030(200)/0.180 = 33.3 m/s hacia arriba."},
-    {title: "Subida después del choque", body: "½v_f² = gh; h = 33.3²/[2(9.80)] = 56.7 m."}
+    {title: "Convertir masas y conservar momento durante el choque", body: "Convierto 30 g=0.030 kg y 150 g=0.150 kg. Durante el brevísimo choque el impulso externo de la gravedad es despreciable; al quedar incrustada la bala, ambas masas comparten velocidad: (0.030)(200)+(0.150)(0)=(0.180)v_f. Así v_f=33.3 m/s hacia arriba."},
+    {title: "Usar energía para hallar la altura de subida", body: "Después del choque, desprecio el aire: la energía cinética inicial de la combinación se transforma en potencial gravitatoria. ½m v_f²=mgh; se cancela m y h=v_f²/(2g)=33.3²/[2(9.80)]=56.7 m sobre el punto del choque."}
   ],
   answer: "(a) 33.3 m/s hacia arriba. (b) 56.7 m sobre el punto del choque.",
   diagram: "uaslp_bullet_ball"
@@ -2973,9 +2973,9 @@ const exercises = {
   tips: "Es una colisión perfectamente inelástica: conserva el momento, pero no la energía cinética.",
   videos: [{title: "Colisiones — Ejemplos", url: "https://www.youtube.com/watch?v=95GzlW2_-Eg"}],
   steps: [
-    {title: "Velocidad final", body: "v_f = (10 000·2 + 20 000·0)/(30 000) = 0.667 m/s hacia adelante."},
-    {title: "Cambio de energía cinética", body: "K_i = ½(10 000)(2²) = 20 000 J. K_f = ½(30 000)(0.667²) = 6667 J."},
-    {title: "Disminución", body: "ΔK_perdida = K_i − K_f = 13 333 J."}
+    {title: "Conservar el momento para hallar la velocidad común", body: "Tomo hacia adelante como positivo. Antes del choque p_i=10 000(2)+20 000(0)=20 000 kg·m/s. Unidos, la masa es 30 000 kg, así que v_f=p_i/M=20 000/30 000=0.667 m/s hacia adelante."},
+    {title: "Calcular la energía cinética antes y después", body: "Antes, solo se mueve el camión vacío: K_i=½(10 000)(2²)=20 000 J. Después, K_f=½(30 000)(0.667²)≈6667 J."},
+    {title: "Encontrar la disminución de energía cinética", body: "La energía cinética perdida es K_i−K_f=20 000−6667≈13 333 J; esa energía se transforma en deformación, sonido y energía interna durante el choque."}
   ],
   answer: "(a) 0.667 m/s hacia adelante. (b) Disminuye aproximadamente 1.33 × 10⁴ J.",
   diagram: "uaslp_collision_1d"
@@ -2987,9 +2987,9 @@ const exercises = {
   tips: "El momento es vectorial; su magnitud nunca es negativa y los componentes perpendiculares se combinan con Pitágoras.",
   videos: [{title: "Momento lineal", url: "https://www.youtube.com/watch?v=SMeiUbshy6I"}],
   steps: [
-    {title: "a) Signo de la magnitud", body: "pₓ = mvₓ = −20 kg·m/s y pᵧ = 0, pero |p| = 20 kg·m/s; el signo negativo solo indica dirección."},
-    {title: "b) Suma vectorial", body: "p_total = (−10, 20) kg·m/s. |p_total| = √(10² + 20²) = 22.4 kg·m/s, no 30."},
-    {title: "c) Masa", body: "m = p/v = 5/10 = 0.5 kg; la afirmación es correcta."}
+    {title: "a) Distinguir componente y magnitud", body: "Con −x hacia el oeste, pₓ=mvₓ=2(−10)=−20 kg·m/s y pᵧ=0. La componente puede ser negativa, pero la magnitud es |p|=√(pₓ²+pᵧ²)=20 kg·m/s; el signo solo expresa dirección."},
+    {title: "b) Sumar momentos perpendiculares como vectores", body: "Norte es +y y oeste es −x, así que p_total=(−10,20) kg·m/s. Como los componentes son perpendiculares, su magnitud es √[(-10)²+20²]=√500=22.4 kg·m/s, no la suma escalar 30."},
+    {title: "c) Comprobar la masa", body: "De p=mv, m=p/v=5 kg·m/s ÷ 10 m/s=0.5 kg. Las unidades se reducen a kg, por lo que este enunciado es correcto."}
   ],
   answer: "(a) Incorrecto: la magnitud es +20 kg·m/s. (b) Incorrecto: la magnitud es 22.4 kg·m/s. (c) Correcto: m = 0.5 kg.",
   diagram: "uaslp_momentum_vectors"
@@ -3001,9 +3001,9 @@ const exercises = {
   tips: "Ambos autos se mueven en la misma dirección. Conserva el momento y compara las energías cinéticas antes y después.",
   videos: [{title: "Colisiones — Ejemplos", url: "https://www.youtube.com/watch?v=95GzlW2_-Eg"}],
   steps: [
-    {title: "Velocidad común", body: "v_f = (2000·30 + 2000·10)/(4000) = 20 m/s hacia la derecha."},
-    {title: "Energía inicial y final", body: "K_i = ½(2000)(30² + 10²) = 1.00 × 10⁶ J. K_f = ½(4000)(20²) = 8.00 × 10⁵ J."},
-    {title: "Energía perdida", body: "K_i − K_f = 2.00 × 10⁵ J."}
+    {title: "Conservar el momento para hallar la velocidad común", body: "Tomo la derecha como positiva. p_i=2000(30)+2000(10)=80 000 kg·m/s. Después de unirse, la masa total es 4000 kg, así que v_f=p_i/4000=20 m/s hacia la derecha."},
+    {title: "Calcular la energía cinética inicial y final", body: "Antes del choque K_i=½(2000)(30²)+½(2000)(10²)=1.00×10⁶ J. Después K_f=½(4000)(20²)=8.00×10⁵ J."},
+    {title: "Restar para obtener la energía perdida", body: "K_i−K_f=1.00×10⁶−8.00×10⁵=2.00×10⁵ J. La disminución corresponde a energía convertida en deformación, sonido y energía interna."}
   ],
   answer: "(a) 20 m/s hacia la derecha. (b) 2.00 × 10⁵ J de energía cinética perdida.",
   diagram: "uaslp_collision_1d"
@@ -3016,8 +3016,8 @@ const exercises = {
   warning: "La calidad de la imagen puede causar errores de lectura; verifica los datos originales.",
   videos: [{title: "Conservación del momento lineal — Ejemplos", url: "https://www.youtube.com/watch?v=_57BLfpyTLc"}],
   steps: [
-    {title: "Momento inicial", body: "p_i = 5(4) + 10(−3) = −10 kg·m/s."},
-    {title: "Usar el estado final conocido", body: "−10 = 5v_f + 10(0), por lo que v_f = −2.0 m/s."}
+    {title: "Elegir sentido y calcular el momento inicial", body: "Defino como positivo el sentido inicial del cuerpo de 5 kg. El cuerpo de 10 kg viene hacia él, así que su velocidad es −3 m/s. El momento total inicial es p_i=5(4)+10(−3)=−10 kg·m/s."},
+    {title: "Aplicar conservación al estado final", body: "Después del choque, el bloque de 10 kg queda en reposo, por lo que su momento final es cero. Entonces −10=5v_f+10(0), de donde v_f=−2.0 m/s; el signo negativo indica que el bloque de 5 kg rebota hacia la izquierda."}
   ],
   answer: "2.0 m/s en sentido contrario a la velocidad inicial del cuerpo de 5 kg.",
   diagram: "uaslp_collision_1d"

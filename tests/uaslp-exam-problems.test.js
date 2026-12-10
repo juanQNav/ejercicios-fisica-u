@@ -56,6 +56,10 @@ test("UASLP cards are complete, unique, and connected to registered diagrams", (
       assert.ok(field in exercise, `${exercise.id} has ${field}`);
     }
     assert.ok(exercise.steps.length > 0, `${exercise.id} has worked solution steps`);
+    exercise.steps.forEach((step, index) => {
+      assert.equal(typeof step.body, "string", `${exercise.id} step ${index + 1} has explanatory text`);
+      assert.ok(step.body.trim().length > 0, `${exercise.id} step ${index + 1} is explained`);
+    });
     assert.match(
       diagramMapSource,
       new RegExp(`\\b${exercise.diagram}\\s*:`),
