@@ -38,10 +38,10 @@ Checks: Confirm every problem subpart is addressed by the steps and answer; chec
 - T7 — S2: Replace visible machine IDs with readable exam/problem labels while retaining the internal IDs; route: inline; status: complete; commit: `12abfcf`.
 - T8 — S2: Omit tit2 P5 per user direction and add an image-quality warning to all six implemented Título 2 cards; route: inline; status: complete; commit: `153a842`.
 - T9 — S4: Order UASLP exercise cards as Extraordinario, Título, then Regularización; preserve IDs and card content; route: inline; status: complete; commit: `28e6509`.
-- T10 — S5: Expand vector, kinematics, and projectile solution steps (30 cards); route: inline; status: in progress; commit: pending.
-- T11 — S5: Expand dynamics, equilibrium, friction, work, energy, power, and spring solution steps (26 cards); route: inline; status: pending; commit: pending.
-- T12 — S5: Expand momentum and collision solution steps (10 cards); route: inline; status: pending; commit: pending.
-- T13 — S5: Independently audit all 66 revised solutions for omitted subparts, reasoning gaps, calculations, signs, units, and rendered/test integrity; route: delegated verifier + inline checks; status: pending; commit: pending.
+- T10 — S5: Expand vector, kinematics, and projectile solution steps (30 cards); route: inline; status: complete; commit: `672e87a`.
+- T11 — S5: Expand dynamics, equilibrium, friction, work, energy, power, and spring solution steps (26 cards); route: inline; status: complete; commit: `672e87a`.
+- T12 — S5: Expand momentum and collision solution steps (10 cards); route: inline; status: complete; commit: `672e87a`.
+- T13 — S5: Independently audit all 66 revised solutions for omitted subparts, reasoning gaps, calculations, signs, units, and rendered/test integrity; route: delegated verifier + inline checks; status: complete; commit: `672e87a`.
 
 ## Log
 
@@ -154,3 +154,24 @@ T10 is in progress; all 66 implemented solution sets are in scope, with omitted 
 
 ### L35 — User scope confirmation
 User response: "sí es así, pues continua". Confirmed that the 66 cards are the exam problems from the supplied images, with no textbook problem set added.
+
+### L36 — T10 verified
+Expanded the vector, kinematics, and projectile solutions in 30 cards, clarifying reference axes, equations, substitutions, signs, units, and every requested subpart. The 7 regression tests, inline JavaScript syntax check, and `git diff --check` pass. Test-first exception: explanation depth has no deterministic RED oracle; final independent review of all revised steps remains planned.
+
+### L37 — T11 verified
+Expanded the force, equilibrium, friction, work, energy, power, and spring solutions in 26 cards with explicit force balances, energy changes, and sign conventions. The 7 regression tests, inline JavaScript syntax check, and `git diff --check` pass. Final independent review remains planned.
+
+### L38 — T12 started
+T12 is in progress; expand the self-contained steps for all 10 momentum and collision cards.
+
+### L39 — T12 verified
+Expanded the ten momentum/collision solutions to show sign conventions, component equations, the inelastic/elastic conservation law, post-collision energy conversion, and the conclusion for each subpart. The 7 regression tests, inline JavaScript syntax, and `git diff --check` pass.
+
+### L40 — T13 started
+The final independent audit will inspect every revised solution and check for skipped subparts or missing reasoning; no changes to answers or assumptions are intended without evidence.
+
+### L41 — T13 independent audit complete
+The independent read-only audit reviewed all 66 implemented cards against the supplied scans and found no S5 blockers or answer inconsistencies. S1, S2, and S4 were met. It reported S3 as unverified because its scratch-only audit could not retrieve NotebookLM sources; the parent resolved this evidence gap by calling `get_source` for all 14 unique video URLs used by the 28 suggestions. Each exact URL in `index.html` matched the NotebookLM source URL, including sources from “Videos FISICA” and “FISICA MOMENTO LINEAL COLISIONES”; S3 is therefore met. The verifier noted one non-blocking clarity advisory for the numerical substitution in `uaslp-reg3-p01`; no blocker or correction was required. The 7 regression tests, inline JavaScript syntax check, and `git diff --check` had passed after the solution edits. Test-first exception: prose-detail changes have no meaningful deterministic RED oracle. Scratch copies: `/tmp/opencode/t13-audit-candidate`, `/tmp/opencode/t13-audit-baseline` (parent must remove).
+
+### L42 — T10–T13 commit and native assessment
+Committed the expanded worked steps and their regression test as `672e87a` (`docs: expand UASLP worked solutions`). Native assessment against `main` returned high risk and `review_due: true` due item 6 and the pre-existing branch `.gitignore` change. The user declined consent to review this exact candidate; no review record or reviewer run was created, and no global or clone-local RDD setting was changed. The exact candidate-scoped decline permits ordinary repository delivery.
