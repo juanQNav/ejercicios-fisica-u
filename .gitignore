@@ -1,2 +1,7 @@
 # ignore agent
 .atl/
+odd/*
+sdd/*
+tdd/*
+# ignore docs folder
+docs/
