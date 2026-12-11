@@ -269,6 +269,11 @@ main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
 <nav id="chapterNav"></nav>
 <div class="stats" id="statsBar"></div>
 <main id="mainContent"></main>
+<main id="studyContent" hidden>
+  <div class="mnemo-section" id="mnemoSection"></div>
+  <div class="flashcard-section" id="flashcardSection"></div>
+  <div class="formula-ref-section" id="formulaRef"></div>
+</main>
 
 <script>
 // ====== EXERCISE DATA ======
@@ -5742,9 +5747,14 @@ function renderNav() {
       nav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.chapter-section').forEach(s => s.classList.remove('active'));
+      const mainContent = document.getElementById('mainContent');
+      const studyContent = document.getElementById('studyContent');
       const formSection = document.getElementById('formulaRef');
       const flashSection = document.getElementById('flashcardSection');
       const mnemoSection = document.getElementById('mnemoSection');
+      const isStudySection = ['form', 'flashcards', 'mnemos'].includes(btn.dataset.chapter);
+      if (mainContent) mainContent.hidden = isStudySection;
+      if (studyContent) studyContent.hidden = !isStudySection;
       if (formSection) formSection.classList.remove('active');
       if (flashSection) flashSection.classList.remove('active');
       if (mnemoSection) mnemoSection.classList.remove('active');
@@ -5863,7 +5873,7 @@ function renderAll() {
     return `<div class="chapter-section ${ch===chapters[0]?'active':''}" id="ch-${ch.replace(/ /g,'_')}">
       ${chapterExercises.map((ex, i) => renderExercise(ex, i)).join('')}
     </div>`;
-  }).join('') + `<div class="mnemo-section" id="mnemoSection"></div>` + `<div class="flashcard-section" id="flashcardSection"></div>` + `<div class="formula-ref-section" id="formulaRef"></div>`;
+  }).join('');
   renderMnemos();
   renderFlashcards();
   renderFormulaRef();
